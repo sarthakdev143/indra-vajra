@@ -53,7 +53,16 @@ A second owner-authorized lease ran `dev10-replay-001` to completion on pod `jup
 - **Hash chain PASS:** `complete.json` pairs_sha256 `56a75465d3393720e870b942523ddfff1a13f95a38e28d6fffaaa1a9a87dd249`, run_sha256 `c878b3860a72cb7c180d162a8572f26e7ea9fa817efbe578a8a7f7992c95326f`; manifest `8d52ccc6…`; controls bound to image `sha256:d550f799…` and the `dev10-check-002` receipt (release `af43697e…`).
 - Evidence (ignored local): `vajra_mi300x_out/dev10-replay-001/{start.json,run.json,pairs.jsonl,complete.json,replay.log}`.
 - `legacy_revision_unknown: true` — the Exp 09 exact base revision is still unproven; this is a fresh pinned-base comparison, not a reconstruction.
-- **No score yet.** CPU scoring §C in the exact image is the next step; the adapter remains rejected and no development result may promote. The pod auto-releases at `cleanup_at`; outputs were pulled and verified before expiry.
+- The pod auto-releases at `cleanup_at`; outputs were pulled and verified before expiry.
+
+## CPU scoring completed (2026-12-30)
+
+`dev10-replay-001` was scored in the exact worker image `sha256:d550f799…` on a disposable GitHub Actions `ubuntu-latest` CPU worker via the gated `Exp10 CPU scoring` workflow (run `52813344292`). The workflow downloaded the retained `dev10-check-002-image` artifact, `docker load`ed it and verified its ID against the control receipt, fetched the three replay inputs (transferred via a temporary secret gist, deleted immediately after), and ran `worker.sh score` offline in the isolated container.
+
+- **Result (proper EvalPlus MBPP+, original + extended):** fresh pinned base **24/40**, rejected Exp 09 adapter **20/40**; **0 rescued, 4 regressed** (tasks 20, 57, 606, 781; each base pass → adapter fail), delta **−10.0 pp**, `strict_win=false`. Exact two-sided McNemar **p=0.125** (descriptive on reused development tasks). **0 per-input/outer timeouts, 0 token-limit hits** in both arms.
+- `promote_adapter=false`, reason "Previously seen development tasks". The adapter stays rejected; this is the first proper MBPP+ paired comparison and is **not** comparable to the historical 32/40 custom example-visible score.
+- Because the replay is timeout-free, a `replay_receipt` (8 fields) was emitted and saved alone as `vajra_mi300x_out/dev10-replay-001/replay-receipt.json` — the only artifact a later, separately approved training job may receive.
+- Score evidence (ignored local): `vajra_mi300x_out/dev10-replay-001/score/dev10-replay-001.json` (also retained as the 30-day Actions artifact `dev10-replay-001-score`). No training, no blind access, no promotion.
 
 ## Interface provenance
 

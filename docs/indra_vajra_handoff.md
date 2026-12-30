@@ -25,7 +25,7 @@ One laptop-sized open-weight model, currently `Qwen/Qwen3.5-4B`, plus determinis
 | 008.1 | Same ten failures | Greedy 1/10 → Verify-K 5/10 | Prior handoff only, selected subset |
 | 009 S1 | T4 Q4 HumanEval+ 0–139 | A 118/140 (84.29%); B and C 126/140 (90%); 10 rescued, 2 lost | Counts recomputed, not independently regraded. 24 tasks not in this report |
 | 009 S2/S3 | MI300X BF16, 40 custom MBPP tasks | Base 32/40 → LoRA 27/40; 0 rescued, 5 lost, −12.5 pp | Report/log/diagnostics agree; adapter rejected. Not full MBPP+ |
-| 010 | Development controls | Live isolated EvalPlus controls passed (40/40 reference + empty, both suites); 40 public prompts reviewed; no model score | Run `dev10-check-002` receipt + review (ignored local); image `sha256:d550f799…`; replay pending separate GPU authorization |
+| 010 | Development replay + scoring | Fresh pinned base 24/40 → rejected Exp 09 adapter 20/40 under proper EvalPlus MBPP+ (original+extended); 0 rescued, 4 regressed (20,57,606,781), −10 pp; McNemar p=0.125 descriptive; 0 timeouts/limit hits. Adapter stays rejected; no promotion (development) | `dev10-check-002` controls + `dev10-replay-001` replay/score (ignored local); exact image `sha256:d550f799…` |
 
 [Registry with paths](../experiments/registry.json) · [009 audit](../reports/009/README.md) · [010 runbook](../experiments/010/README.md)
 
@@ -38,4 +38,4 @@ One laptop-sized open-weight model, currently `Qwen/Qwen3.5-4B`, plus determinis
 
 ## 4. Next action
 
-Follow [GOAL.md](../GOAL.md). CPU validation and the 40-prompt review are **done** (run `dev10-check-002`). The next external step is a **separately authorized MI300X lease** for the fresh-base replay (§B), then CPU scoring in the exact worker image (§C). Keep development replay, a later fresh training run, and any future confirmation distinct. No automatic launch.
+Follow [GOAL.md](../GOAL.md). CPU controls + 40-prompt review (`dev10-check-002`), the fresh-base GPU replay (`dev10-replay-001`, 40/40 pairs, hash-verified) and CPU scoring in the exact image are **done**: base 24/40 vs adapter 20/40, 0 rescued / 4 regressed, adapter rejected, no promotion. The replay is timeout-free, so a `replay_receipt` exists for a **separately approved** fresh pinned-base recipe experiment (§C) — not started. Keep development replay, a later fresh training run, and any future confirmation distinct. No automatic launch; no blind access.
