@@ -10,7 +10,7 @@ on:
       run_id:
         description: "Fresh unique control run id (new directory; never reuse a prior id)"
         required: true
-        default: dev10-check-001
+        default: dev10-check-002
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
       DOCKER_BUILDKIT: "1"
       RUN_ID: ${{ inputs.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Run isolated smoke controls
         run: bash benchmarks/exp10/worker.sh smoke "$RUN_ID"
