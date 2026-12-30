@@ -1,0 +1,38 @@
+name: Exp11 bank controls
+
+# Gated live bank/worker validation on a disposable Linux CPU worker (no GPU).
+# Manual dispatch only. Rebuilds the trusted bank from public author code, binds it to the
+# public freeze fingerprint (preflight11), then runs known-good/empty/mutant controls.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Fresh unique control run id (new directory; never reuse a prior id)"
+        required: true
+        default: dev11-check-001
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    name: Isolated 011 bank controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run isolated bank controls
+        run: bash benchmarks/exp11/worker.sh "$RUN_ID"
+
+      - name: Export control bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.run_id }}-controls
+          path: |
+            ${{ inputs.run_id }}/preflight.json
+            ${{ inputs.run_id }}/controls.json
+          if-no-files-found: error
+          retention-days: 30
