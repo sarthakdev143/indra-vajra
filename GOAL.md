@@ -8,7 +8,7 @@ Build one laptop-runnable model that learns from execution-verified experience. 
 - Registry, methodology, reproducible evidence, exposure exclusions, promotion policy and exact next command documented. No new model result implied.
 
 ## Constraints
-Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No teacher models, hidden-test feedback, per-task overrides, paid runs, or benchmark execution on this machine. Publishing: the public-safe core lives in the public repo `github.com/sarthakdev143/indra-vajra` (owner-authorized 2026-12-30 to enable GitHub Actions); private research files, weights, datasets and credentials are never uploaded.
+Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No parent-model runtime dependency in production; R&D teacher/oracle use (architecture advice, distillation data) is owner-authorized (2026-12-31) but never a benchmark oracle. No hidden-test feedback, per-task overrides, paid runs, or benchmark execution on this machine. Publishing: the public-safe core lives in the public repo `github.com/sarthakdev143/indra-vajra` (owner-authorized 2026-12-30 to enable GitHub Actions); private research files, weights, datasets and credentials are never uploaded.
 
 ## Plan
 - Reconcile the kit against desktop evidence and migrate by hash into numbered experiments, datasets, checkpoints, private docs and archives.

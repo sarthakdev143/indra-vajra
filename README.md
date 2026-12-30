@@ -1,6 +1,6 @@
 # Indra Vajra 1.0
 
-Research on a single laptop-runnable model that solves unfamiliar problems, checks its own work and learns from verified experience. Current base: `Qwen/Qwen3.5-4B`. **Keep the base. No adapter is promoted.** There is no verified frontier comparison or laptop gain for the coding system.
+Research on a single laptop-runnable "cognitive core" that solves unfamiliar problems, checks its own work and learns from verified experience. Current base: `Qwen/Qwen3.5-4B`. **North star:** compete with — and ultimately beat — much larger frontier models (targets: DeepSeek V4 Flash, Kimi K3) on coding and general capability, while staying self-contained in production (no parent-model runtime dependency). Frontier teachers/oracles may advise R&D and supply distillation data (owner-authorized 2026-12-31); they are never a benchmark oracle or a runtime dependency. **Keep the base. No adapter is promoted.** There is no verified frontier comparison or laptop gain yet.
 
 | Evidence | Matched outcome | Interpretation |
 |---|---|---|

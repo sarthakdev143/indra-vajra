@@ -4,7 +4,9 @@
 
 One laptop-sized open-weight model, currently `Qwen/Qwen3.5-4B`, plus deterministic tools. Learn from execution-verified experience. Frontier performance is a target, not an observed property. The last model decision is **retain the base**.
 
-1. No larger-model inference, synthetic test generation, distillation, ranking or repair. Only the target model and deterministic tools may produce research candidates, tests and training targets. Keep model-agnostic JSONL.
+**North star (owner, 2026-12-31):** a few-billion-param "cognitive core" (Karpathy-style: capability over encyclopedic knowledge) that competes with — and ultimately beats — much larger frontier models on coding and general capability. Named targets: DeepSeek V4 Flash and Kimi K3 on the Artificial Analysis index. The shipped model must be self-contained in production (no parent-model runtime dependency).
+
+1. No parent/larger-model **runtime dependency** in production. During R&D, frontier teachers/oracles may advise architecture and supply distillation/training targets (owner-authorized 2026-12-31); the target model plus deterministic tools remain the core learning loop. Teachers are never a benchmark oracle in selection/grading and never see blind tasks. Keep model-agnostic JSONL.
 2. Separate generation, selection, grading and learning. Only public prompt anchors and small-model synthetic tests inform selection. No hidden checks, expected answers, canonical solutions or grade-derived hints in generation/repair. Never train on blind tasks. Keep benchmark code off the desktop and training host.
 3. No fabricated scores. Distinguish original reports, independently recomputed counts, and fresh execution. Preserve failures, per-task pairs, configuration, revisions, costs and checksums. A malformed or missing run is not a zero.
 4. Never promote from development, a tie, partial evidence or a reused holdout. Require a frozen, disjoint, complete paired win with uncertainty and resource checks, then independent confirmation. See [decision policy](roadmap.md#promotion-policy).
