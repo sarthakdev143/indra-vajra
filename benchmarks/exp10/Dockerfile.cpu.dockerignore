@@ -1,0 +1,11 @@
+**
+!src/
+!src/vajra/
+!src/vajra/protocol.py
+!src/vajra/dev.py
+!src/vajra/run10.py
+!configs/
+!configs/exp10.json
+!benchmarks/
+!benchmarks/exp10/
+!benchmarks/exp10/Dockerfile.cpu

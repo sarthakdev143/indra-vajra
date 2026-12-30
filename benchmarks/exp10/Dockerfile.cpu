@@ -1,0 +1,22 @@
+# Build only on the authorized, disposable Linux CPU worker, from the project root.
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+# Only the evaluation imports; no LLM provider, model or GPU stack.
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip install --no-cache-dir appdirs==1.4.4 numpy==1.26.4 psutil==6.1.1 \
+       datasets==3.6.0 pyarrow==19.0.1 tree-sitter==0.23.2 tree-sitter-python==0.23.6 \
+       rich==13.9.4 termcolor==2.5.0 tqdm==4.67.1 tempdir==0.7.1 wget==3.2 multipledispatch==1.0.0 \
+    && echo 'evalplus==0.3.1 --hash=sha256:cd601debb67419113d10ac5c3317689d847f27de5d8cf3837975f3cab571b75d' \
+       | python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /dev/stdin \
+    && useradd --create-home --uid 10001 worker
+ENV HOME=/home/worker MBPP_OVERRIDE_PATH=/home/worker/dev-only.jsonl
+USER 10001
+WORKDIR /home/worker
+COPY src/vajra/protocol.py src/vajra/dev.py src/vajra/run10.py configs/exp10.json ./
+RUN --mount=type=tmpfs,target=/tmp \
+    python -c "from evalplus.evaluate import check_correctness, get_groundtruth; from dev import fetch_subset; fetch_subset()" \
+    && VAJRA_BUILD=1 python dev.py prepare \
+    && python -m pip freeze > /home/worker/packages.txt
+ENV HF_HOME=/tmp/worker-hf MPLCONFIGDIR=/tmp/mpl VAJRA_DISPOSABLE=1 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+ENTRYPOINT ["python","-u","dev.py"]
