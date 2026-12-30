@@ -1,0 +1,17 @@
+{
+  "schema": "vajra-10-dev-v2",
+  "evalplus": "0.3.1",
+  "mbpp_release": "v0.2.0",
+  "dev_ids": [6, 9, 20, 57, 86, 92, 100, 103, 145, 255, 276, 284, 306, 312, 413, 415, 435, 439, 451, 462, 465, 479, 557, 558, 580, 585, 606, 629, 630, 644, 728, 731, 734, 752, 759, 763, 775, 781, 792, 797],
+  "base": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "adapter09_sha256": "854bc4be3bef1ee1e200bce834f88bb291bf64cdad8bd8915065bb269c10cae2",
+  "adapter_parameters": 21233664,
+  "training_file_sha256": "d097c866ec2c187adb4720ac881717aab00a784ca2fc6f7227f26475440b8cc5",
+  "training_rows_sha256": "c14411c5f88bfa1687a6edb35b2173669762172c85eb9489d5eaf78ad9fb122b",
+  "encoding_sha256": "9e38a6c76744495609f8630f921d9cbea87b5a167fd4106e94469fcc66d813fc",
+  "seed": 41090,
+  "max_new_tokens": 1024,
+  "accum": 4,
+  "lr": 0.00005
+}
