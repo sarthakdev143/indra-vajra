@@ -14,10 +14,9 @@ Read the [consultation and proposed experiments](consultation.md) and [training 
 The [original brief](../../docs/consult_astra_011.md) is not evidence that a method works at 4B.
 MindForge and s1 used much larger students. Neither extra reasoning nor LoRA retention is guaranteed.
 
-## Data gate — v2 boundary implemented
-`src/vajra/ingest.py` now enforces the [trace contract](trace-v2.md): three independent writers
-joined by fingerprint; verdicts accepted only from the isolated worker bound to a pre-run control
-receipt; seal-before-independent-grading; exact check-set binding; all-public-and-independent-pass
+## Data gate — v2 admission fixtures implemented, not ready for SFT
+`src/vajra/ingest.py` implements part of the [trace contract](trace-v2.md): fingerprint joins,
+control/image fields, required seal field on independent receipts, check-set matching, pass-only
 admission; conflict quarantine; empty/timeout/truncation exclusion; linked-probe requirement;
 same-context preference pairs; write-once export. 21 gate tests (`tests/test_ingest.py`) cover the
 three reproduced v1 bugs plus forged/missing receipts, ID aliases, unapproved splits, swapped code,
@@ -26,16 +25,134 @@ timeout, truncation and empty generations. `src/vajra/distill.py` remains a **v1
 training evidence**. Worker-side sandbox isolation and the family/exposure custodian still require
 live controls before any collection; do not send unapproved tasks to teachers.
 
-## Plan
-1. v2 fixtures implemented (`ingest.py`); validate the new worker and runner, then clear a train-only pilot.
-2. **011-S:** on separate development contracts, measure base greedy vs actual selection vs
-   post-grading coverage from one fixed candidate bank. No training.
-3. **011-W:** only on a separate authorized lease, test one conservative verified SFT pass
-   vs a fresh matched base. Preserve 010 grading semantics under new 011 controls, not 010C's
-   fixed training manifest. Defer preferences, online RL and continual updates.
-4. Measure transfer, resources and quantization loss. Require a [strict disjoint win and
-   independent confirmation](../../docs/roadmap.md#promotion-policy); no cross-leaderboard extrapolation.
+## Follow-up decision · proposed, not run
+
+**Spend the first authorized lease on 011-S, not SFT.** This refines the initial 16-task design
+before registration. It is not the independent Gemini review. Keep 010 and any already sealed
+bank unchanged. Require fresh authorized isolated CPU controls before GPU use.
+
+### 011-S: refute rather than vote
+
+Use 20 independently authored, anchor-free development functions from 20 disjoint families.
+Freeze the public contracts, input domains, generator, seeds, rules, budgets and a separate
+independently authored acceptance suite before inference. No teacher or benchmark tasks.
+
+1. Freeze a small library of necessary conditions tied to **explicit public clauses**.
+   “Reorder all input elements” entails multiset preservation, not ascending order. Start
+   with three in-domain inputs (boundary, typical, seeded random) from the public spec and
+   run seed. Ask the frozen 4B once, **before seeing solutions**, for up to three additional
+   typed probes and property IDs in 192 tokens. Deduplicate. Reject ambiguous bindings,
+   guessed answers and arbitrary test code. Only the deterministic library can certify a
+   violation. If no clause binds, inputs may reveal disagreement but cannot resolve it.
+2. Generate greedy `g` plus three seeded draws, each with the same 512-token cap, thinking
+   off and otherwise the [initial sampler](consultation.md). Record cutoff and parse failures.
+   On the isolated CPU worker, **reject** invalid outputs/interfaces and reproducible
+   violations of certified constraints on valid inputs. **Survive** means valid with all
+   applicable checks complete and no refutation. **Inconclusive** (worker fault, missing
+   receipt, inconsistent replay) is neither. No switch or vote on an incomplete prefix;
+   withhold its result and the lease decision rather than treating missing data as a loss.
+3. **K2:** switch from `g` to the alternative only if `g` is eliminated and the alternative
+   survives. Both survive → keep `g`; both rejected → record unsolved. Agreement between
+   two cannot break a disagreement. For K3/K4, use the same elimination rule and prefer `g`
+   if it survives, otherwise the first survivor. Separately test an agreement override:
+   group **survivors only** by identical complete, successful, contract-normalized output
+   vectors on nonempty shared probes. Pick the lowest index in a cluster only if its size
+   exceeds half the **original** K, otherwise keep the initial choice. Never count crashes
+   or reinstate a rejected candidate. Do not deploy the override on faith.
+4. Recompute every selector using **only its prefix**. Store probes, candidates, decisions,
+   reasons, costs and timings. Seal all choices before independent offline grading of every
+   candidate, including rejected and unselected ones. No hints, retries or updates from
+   grading. Compare greedy, validity-only, seeded properties, seeded + 4B probes and
+   the K3/K4 agreement override on the same bank. Keep grades separate from generation logs.
+
+**Deployment implication:** for the conservative policy, check greedy before buying another
+draw. If it survives, even a perfect alternative cannot change that selection. With no
+applicable property, also skip the probe call. Still generate the full bank in the study:
+otherwise we cannot measure what was missed. Charge each arm for all probes it uses.
+
+Report `G` (greedy), `Ck` (any passing candidate, post-grade only), `Sk` (selected pass),
+`Ck−G` (available rescues), `Ck−Sk` (missed opportunities including regressions), `Sk−G`
+(net benefit), switches, rescues/regressions, inconclusive checks, truncation, actual tokens
+and wall time per solve. Show raw counts out of 20. Audit any veto of an independently passing
+candidate; a conflict can indicate a bad rule or a weak grader. Without separate checks one can
+report disagreement, not accuracy. The additive [selector fixture](../../src/vajra/selector.py)
+is not this policy.
+
+The ceiling is `20 × (4 × 512 + 192) = 44,800` generated tokens versus 44,032 originally.
+At **hypothetical** 25 decode tok/s this is 29.9 minutes before overhead. Time the actual
+generator independently of training. The new `G512` is not the historical `G1024` score.
+
+**One lease-allocation trigger:** if greedy misses at least nine of the 20 and **none**
+is rescued anywhere in K4 (`C4 = G`), prioritize a weight experiment. No selector could
+add a solve from that bank. Require complete evidence, no cutoff in any of the four draws
+on any miss, and a runnable greedy plus two runnable, pairwise structurally distinct
+alternatives on **every** miss. Freeze the diversity check before generation: all three
+must return normally on at least one common valid seeded input and have distinct Python
+function-body AST shapes, ignoring locations, identifier spelling, docstrings and literal
+values, preserving operators and control flow. This screens out cosmetic copies; it cannot
+prove algorithmic diversity. If the checks fail, diagnose the bank, don't drop rows.
+
+I would pay for more of this sampler if it could recover one in four greedy misses.
+At nine independent misses with that conditional recovery rate the chance of zero is
+`0.75^9 = 7.51%`. This is a spending heuristic, not a powered claim of negligible headroom:
+even zero recoveries in 20 independent tasks gives a one-sided 95% upper bound of **13.9%**
+on per-task recovery under an iid model. If `C4` rises but `S4` does not, study selection on
+the cached bank instead. Post-grade changes are exploratory; retest on fresh data.
+
+### 011-W: breadth first, depth only for distinct decisions
+
+512 is a pilot, not a sample-complexity claim. **128 families is a floor, not a quota.**
+For 256 windows, give each of 128 families one direct task and one different task requiring either
+a real failure-conditioned repair (96) or a discriminating probe (32). For the other 256
+use separate families: 128 varied direct tasks, 32 composition tasks and 96 verified replay
+windows. Total: 288 direct, 96 repairs, 32 probes, 96 replay. Keep siblings together, ≤4
+windows per family, one supervised next action per task. A second example should change a
+decision (e.g. preserve vs coalesce duplicates), not paraphrase the same solution. Interleave
+the groups, don't train on each in succession. If capped at exactly 128 families, the same
+counts fit: 96 × (two direct, repair, replay) + 32 × (two direct, probe, composition).
+Never manufacture a failed draft or duplicate a win to fill a slot.
+
+**Later matched test (uncapped design):** replace only the focal 256 with 64 families × 4: two distinct
+direct tasks each, plus two repairs in 32 families and a repair and a probe in the other
+32. Same action counts, more lifecycle depth. Hold the other 256 fixed and disjoint.
+Match difficulty, supervised tokens by role, updates and evaluation cost. Compare paired
+fresh-family greedy gain in points per 100k actual unmasked tokens, subject to retention,
+and report separate recovery accuracy and GPU time. No optimal ratio is established.
+
+**Throughput fallback:** at 200 **total training** tok/s the original 20-minute block
+allows `(1,200−240) × 0.8 × 200 = 153,600` input-plus-target tokens. A 256-window tier
+fits only at ≤600 tokens/window on average. At 625, prefreeze 240 complete windows:
+128 direct + 16 contrastive + 40 repairs + 8 probes + 48 replay = 150k tokens at that
+mean, 30 updates at batch eight. This adds a tier **before** registration, never a mid-run
+cut. Include padding and optimizer time in calibration; if nothing fits, abort. Drop redundant
+windows before narrowing context; never truncate feedback or targets. With microbatch one and
+dynamic lengths, lowering a maximum above the actual lengths saves no tokens.
+
+**Pre-SFT blocker:** in [ingest.py](../../src/vajra/ingest.py#L165-L183), fixtures reproduced
+repair windows with only prompt and answer, and probe links without supervised probe windows.
+Validate causal prefixes, worker observations, target-only masks and per-action counts after
+export before calling this a lifecycle corpus. The 011-S development bank never enters ingestion.
+Any 011-W lease requires separate approval, validated training data and fresh controls.
+Keep the [strict disjoint promotion policy](../../docs/roadmap.md#promotion-policy).
 
 ## Integrity
 No fabricated scores; no benchmark oracle in selection/grading; no hidden-test feedback; no
 training on blind tasks; preserve failures, pairs, configs, costs, checksums in fresh run dirs.
+
+## Follow-up decision (reconciled Astra + Gemini, proposed not run)
+Both advisors converge on **search-first**; Gemini cross-check recorded in [gemini.md](gemini.md).
+Reconciled first lease = a **4-arm base-only diagnostic** on ~100 fresh, family-disjoint,
+execution-verified tasks with **batched** inference (vLLM/SGLang) on MI300X:
+`G-nothink` (1x1024), `G-think` (T0.6, 1x4096), `K8-nothink` (8x1024), `K4-think` (4x4096).
+Native thinking is an arm, not deferred (Gemini); equal per-candidate budgets (Astra). Measure
+G / Ck / Sk per arm plus headroom, regret, delivered gain, false vetoes and cost; grade every
+candidate only AFTER selections freeze. Calibrate decode AND training throughput in-lease;
+verify the DeltaNet chunked-kernel path; abort training if kernels are broken.
+Selector + metrics implemented deterministically in `src/vajra/search.py` (hard filter →
+spec-derived properties → CodeT dual-agreement clusters → greedy-first / injected differential
+trace), tested in `tests/test_search.py`. Ingestion v2.1 fixes the five Gemini-found bugs
+(repair context, zero-anchor admission, public-pass/independent-fail pairs, non-fatal unlinked
+probe + ancestor chain, turn-history invariants); 27 ingestion gate tests.
+Weight transfer (011-W) and RLVR stay conditional on the diagnostic; corpus scales to hard-mined
+thousands of compact-reasoning windows only after the pipeline is validated. No training, GPU or
+score in this pass.

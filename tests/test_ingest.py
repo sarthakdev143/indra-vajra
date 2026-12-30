@@ -29,11 +29,11 @@ def task(prompt="Return the sum of two integers.", tid="synth/f1", **kw):
 
 
 def attempt(t, output=GOOD, out_tokens=20, render="1" * 64, action="solve", turn=0,
-            episode="ep1", prior=None, stop="eos", extracted="3" * 64):
+            episode="ep1", prior=None, stop="eos", extracted="3" * 64, msgs=None, obs=None):
     return dict(v=2, task_h=fingerprint(t), episode=episode, turn=turn, prior_attempt_h=prior,
-                observation_h=None, actor="teacher", model="gemini-4-neon", revision="rev",
+                observation_h=obs, actor="teacher", model="gemini-4-neon", revision="rev",
                 template_h="f" * 64, render_h=render, seed=41090, decode_h="2" * 64,
-                input=[{"role": "user", "content": t["prompt"]}], action=action, output=output,
+                input=msgs or [{"role": "user", "content": t["prompt"]}], action=action, output=output,
                 extracted_h=extracted, stop=stop, in_tokens=10, out_tokens=out_tokens,
                 elapsed_ms=100, cost_microusd=None)
 
@@ -168,11 +168,14 @@ class Ingest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_admit([t], [a], v)
 
-    def test_unlinked_probe_rejected(self):
+    def test_unlinked_probe_excluded_not_fatal(self):
         t = task()
+        good = attempt(t)
         p = attempt(t, action="probe", output="probe: boundary")
-        with self.assertRaises(ValueError):
-            self.run_admit([t], [p], pair_rec(p))
+        d = self.run_admit([t], [good, p], pair_rec(good) + pair_rec(p))
+        self.assertEqual(d["probes"], [])
+        self.assertIn({"attempt_h": fingerprint(p), "reason": "unlinked_probe"}, d["exclusions"])
+        self.assertEqual(len(d["windows"]), 1)
 
     def test_linked_probe_positive(self):
         t = task()
@@ -205,8 +208,12 @@ class Ingest(unittest.TestCase):
 
     def test_repair_positive(self):
         t = task()
-        r = attempt(t, action="repair", turn=1)
-        d = self.run_admit([t], [r], pair_rec(r))
+        bad = attempt(t, output=BAD)
+        r = attempt(t, action="repair", turn=1, prior=fingerprint(bad), obs="5" * 64)
+        v = pair_rec(r) + [rec(bad, "public"),
+                           rec(bad, "independent", results=[{"check_id": "i1", "passed": False},
+                                                             {"check_id": "i2", "passed": True}])]
+        d = self.run_admit([t], [bad, r], v)
         self.assertEqual(d["windows"][0]["kind"], "repair")
 
     def test_export_write_once(self):
@@ -217,6 +224,61 @@ class Ingest(unittest.TestCase):
             ingest.export(path, [t], [a], pair_rec(a), CTRL, SUITES)
             with self.assertRaises(FileExistsError):
                 ingest.export(path, [t], [a], pair_rec(a), CTRL, SUITES)
+
+
+    def test_zero_public_checks_admits(self):
+        t = task(anchors=[])
+        a = attempt(t)
+        suites = dict(SUITES, public={"solve": [], "probe": ["ps1"], "repair": []})
+        v = [rec(a, "public", results=[]), rec(a, "independent")]
+        d = ingest.admit([t], [a], v, CTRL, suites)
+        self.assertEqual(len(d["windows"]), 1)
+
+    def test_empty_independent_excluded(self):
+        t = task()
+        a = attempt(t)
+        suites = dict(SUITES, independent={"solve": [], "probe": ["is1"], "repair": []})
+        v = [rec(a, "public"), rec(a, "independent", results=[])]
+        with self.assertRaises(ValueError):
+            ingest.admit([t], [a], v, CTRL, suites)
+
+    def test_repair_preserves_context(self):
+        t = task()
+        msgs = [{"role": "user", "content": t["prompt"]},
+                {"role": "assistant", "content": BAD},
+                {"role": "tool", "content": "assert add(1,2)==3 failed"}]
+        bad = attempt(t, output=BAD)
+        r = attempt(t, action="repair", turn=1, msgs=msgs, obs="5" * 64, prior=fingerprint(bad))
+        v = pair_rec(r) + [rec(bad, "public"),
+                           rec(bad, "independent", results=[{"check_id": "i1", "passed": False},
+                                                             {"check_id": "i2", "passed": True}])]
+        d = self.run_admit([t], [bad, r], v)
+        w = d["windows"][0]
+        self.assertEqual(w["kind"], "repair")
+        self.assertEqual(w["messages"][:-1], msgs)
+        self.assertEqual(w["messages"][-1]["content"], GOOD)
+
+    def test_pair_public_pass_independent_fail(self):
+        t = task()
+        good, near = attempt(t), attempt(t, output=BAD)
+        v = pair_rec(good) + [rec(near, "public"),
+                              rec(near, "independent", results=[{"check_id": "i1", "passed": False},
+                                                                {"check_id": "i2", "passed": True}])]
+        d = self.run_admit([t], [good, near], v)
+        self.assertEqual(len(d["pairs"]), 1)
+        self.assertEqual(d["pairs"][0]["rejected"], BAD)
+
+    def test_turn0_history_rejected(self):
+        t = task()
+        a = attempt(t, prior="6" * 64)
+        with self.assertRaises(ValueError):
+            self.run_admit([t], [a], pair_rec(a))
+
+    def test_orphan_turn_rejected(self):
+        t = task()
+        a = attempt(t, turn=1, prior="6" * 64)
+        with self.assertRaises(ValueError):
+            self.run_admit([t], [a], pair_rec(a))
 
 
 if __name__ == "__main__":

@@ -52,6 +52,9 @@ def check_attempt(a):
     need(a["actor"] in {"teacher", "student", "frozen_replay"} and a["action"] in ACTIONS,
          "Invalid actor/action")
     need(type(a["episode"]) is str and a["episode"].strip() and u(a["turn"]), "Invalid episode/turn")
+    if a["turn"] == 0:
+        need(a["prior_attempt_h"] is None and a["observation_h"] is None,
+             "Turn 0 must carry no prior attempt or observation")
     need(type(a["model"]) is str and a["model"].strip() and type(a["revision"]) is str
          and a["revision"].strip(), "Unknown model provenance")
     need(a["stop"] in {"eos", "length", "error"}, "Invalid stop")
@@ -78,8 +81,19 @@ def check_verdict(v):
     return v
 
 
-def _passes(v):
-    return v["status"] == "complete" and bool(v["results"]) and all(r["passed"] for r in v["results"])
+def _passes(v, allow_empty=False):
+    return v["status"] == "complete" and (bool(v["results"]) or allow_empty) \
+        and all(r["passed"] for r in v["results"])
+
+
+def _ancestors(a, A):
+    chain, cur = [], a
+    while cur["prior_attempt_h"] is not None:
+        cur = A.get(cur["prior_attempt_h"])
+        if cur is None:
+            break
+        chain.append(fingerprint(cur))
+    return chain
 
 
 def admit(tasks, attempts, verdicts, control, suites):
@@ -101,6 +115,11 @@ def admit(tasks, attempts, verdicts, control, suites):
         check_attempt(a)
         need(a["task_h"] in T, "Orphan attempt task reference")
         A[fingerprint(a)] = a
+    for a in A.values():
+        if a["turn"] > 0:
+            need(a["prior_attempt_h"] in A
+                 and A[a["prior_attempt_h"]]["episode"] == a["episode"],
+                 "Orphan turn history; prior attempt must exist in the same episode")
     for v in verdicts:
         check_verdict(v)
         need(v["controls_h"] == controls_h and v["image_h"] == control["image_h"]
@@ -148,7 +167,7 @@ def admit(tasks, attempts, verdicts, control, suites):
                 if sorted(got_p) != sorted(want_p) or sorted(got_i) != sorted(want_i) \
                         or len(got_p) != len(set(got_p)) or len(got_i) != len(set(got_i)):
                     reason = "partial_or_empty_check_set"
-                elif not (_passes(pub) and _passes(ind)):
+                elif not (_passes(pub, allow_empty=not want_p) and _passes(ind)):
                     reason = "failed_check"
         if reason:
             exclusions.append(dict(attempt_h=aid, reason=reason))
@@ -169,18 +188,23 @@ def admit(tasks, attempts, verdicts, control, suites):
             sorted(repair, key=lambda x: x["out_tokens"])[:1]
         if pick:
             a = pick[0]
-            windows.append(dict(task_id=t["id"], kind="direct" if direct else "repair",
+            windows.append(dict(task_id=t["id"], kind="direct" if a["action"] == "solve" else "repair",
                                 teacher=a["model"],
-                                messages=[{"role": "user", "content": t["prompt"]},
-                                          {"role": "assistant", "content": a["output"]}],
+                                messages=a["input"] + [{"role": "assistant", "content": a["output"]}],
                                 mask="assistant_only", attempt_h=fingerprint(a)))
         for a in ok:
             if a["action"] != "probe":
                 continue
+            ph = fingerprint(a)
             desc = [b for b in ok if b["action"] == "solve" and b["episode"] == a["episode"]
-                    and b["prior_attempt_h"] == fingerprint(a)]
-            need(desc, "Unlinked probe; no admissible descendant solution")
-            probes.append(dict(probe_h=fingerprint(a), solution_h=fingerprint(desc[0])))
+                    and ph in _ancestors(b, A)]
+            if not desc:
+                exclusions.append(dict(attempt_h=ph, reason="unlinked_probe"))
+                continue
+            probes.append(dict(probe_h=ph, solution_h=fingerprint(desc[0])))
+            windows.append(dict(task_id=t["id"], kind="probe", teacher=a["model"],
+                                messages=a["input"] + [{"role": "assistant", "content": a["output"]}],
+                                mask="assistant_only", attempt_h=ph))
         for c in succ0:
             for r in group:
                 rid = fingerprint(r)
@@ -191,8 +215,13 @@ def admit(tasks, attempts, verdicts, control, suites):
                 if (r["render_h"], r["decode_h"], r["template_h"]) != \
                         (c["render_h"], c["decode_h"], c["template_h"]):
                     continue
-                rv = V.get((rid, "public"))
-                if rv is None or rv["status"] != "complete" or _passes(rv):
+                rv, ri = V.get((rid, "public")), V.get((rid, "independent"))
+                if rv is None or rv["status"] != "complete":
+                    continue
+                pub_fail = not all(x["passed"] for x in rv["results"])
+                ind_fail = ri is not None and ri["status"] == "complete" \
+                    and not all(x["passed"] for x in ri["results"])
+                if not (pub_fail or ind_fail):
                     continue
                 ratio = r["out_tokens"] / max(1, c["out_tokens"])
                 if not 0.67 <= ratio <= 1.5:

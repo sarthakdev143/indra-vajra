@@ -1,19 +1,19 @@
 # Indra Vajra 1.0 — Experiment 011 consultation
 
 ## Objective
-Specify the next falsifiable coding-first experiments for one laptop-sized core. This consultation ends before implementation, data generation, GPU use, training or any blind evaluation.
+Resolve the 011 follow-up: anchor-free selection, breadth versus depth, a hypothetical 200 training tokens/s budget and one second-lease trigger. Advice only; no data generation, GPU, training or blind evaluation.
 
 ## Definition of done
-- `python -B tools/verify.py` and `git diff --check` pass; six concrete recommendations with sources, proposed budgets, disjoint evaluation gates and the next falsification test recorded under `experiments/011/`. No new model result implied.
+- `python -B tools/verify.py` and `git diff --check` pass. Check K2 ties, corpus totals, budget math and the lease decision against the proposal. No new model result implied.
 
 ## Constraints
 Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No parent-model runtime dependency in production; R&D teacher/oracle use (architecture advice, distillation data) is owner-authorized (2026-12-31) but never a benchmark oracle. No hidden-test feedback, per-task overrides, paid runs, or benchmark execution on this machine. Publishing: the public-safe core lives in the public repo `github.com/sarthakdev143/indra-vajra` (owner-authorized 2026-12-30 to enable GitHub Actions); private research files, weights, datasets and credentials are never uploaded.
 
 ## Plan
-- Check the 009/010 evidence, 011 scaffold and primary sources; record the consultation and proposed data contract in `experiments/011/` with local research notes.
-- Align the experiment index, registry, handoff and entry-point status; keep the 010 protocol and evidence untouched.
-- Acceptance: `python -B tools/verify.py` (baseline 40 current tests + 14 restored), `git diff --check`, verify numerical examples and independent review.
-- Risks: teacher or grade leakage, conflating selected-system performance with pass@1, treating hypotheses or paper results as measured 4B performance.
+- Record the follow-up decision in `experiments/011/README.md`, keeping the original consultation and 010 intact. Align registry, handoff and the stale root README 011 status while preserving other existing edits.
+- Check selector and export behavior with non-executing fixtures and verify lease/corpus calculations; distinguish training and generation throughput.
+- Acceptance: `python -B tools/verify.py` (baseline 61 current + 14 restored), `git diff --check`, review the proposed decision against all four questions.
+- Risks: circular validation, K4 evidence leaking into K2, losing repair prefixes and overinterpreting a tiny pilot.
 
 ## Current state
 - 2026-12-30: supplied audit matched, 14/14 tests passed; 42 pre-migration files hash-checked during relocation. Stage 1 Q4 118→126/140, Exp 09 BF16 32→27/40 under custom scoring; adapter rejected.
@@ -32,19 +32,24 @@ Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No parent-model runtime depe
 
 - 2026-12-31 (later): trusted trace-v2 ingestion boundary **implemented** in `src/vajra/ingest.py` (fingerprint join, worker-bound receipts, seal-before-grading, exact check sets, all-public+independent-pass admission, conflict quarantine, linked probes, same-context pairs, write-once export) with 21 gate tests in `tests/test_ingest.py` covering the three reproduced v1 bugs plus forged/missing receipts, aliases, unapproved splits, swapped code, wrong suite/image, partial/empty checks, pre-seal grading, hidden feedback, unlinked probes, timeout, truncation and empty generations. `distill.py` marked **v1 fixture only**. `tools/verify.py`: 61 tests, 14 registry entries. Gemini cross-check bundle `artifacts/indra_gemini_consult_011.zip` prepared. No collection, GPU, training or score.
 
+- 2026-12-31: [Follow-up proposal](experiments/011/README.md) refines the unrun 011-S design to 20 anchor-free families with equal 512-token draws; conditional 011-W fallback at hypothetical 200 train tok/s. Non-executing v2 fixtures reproduced missing repair context and probe targets in exported windows. No experiment launched.
+- Follow-up review addressed three findings: exclude rejected candidates from votes, withhold incomplete prefixes and predefine runnable/structurally distinct alternatives. In-memory decision-table checks on 6,561 symbolic banks, corpus totals, bounds and budget arithmetic passed. `python -B tools/verify.py` passed 42 originals, 14 restored and 61 current tests; `git diff --check` clean. No implemented 011-S selector, live controls or training evidence implied.
+
+- 2026-12-31 (latest): Gemini cross-check recorded (`experiments/011/gemini.md`); reconciled first lease = 4-arm base-only **batched** diagnostic (G-nothink / G-think / K8-nothink / K4-think) on ~100 fresh family-disjoint tasks, native thinking as an arm. Ingestion **v2.1** fixes all five Gemini-found lifecycle bugs (repair context preserved, zero-anchor admission, public-pass/independent-fail pairs, non-fatal unlinked probe + ancestor chain, turn-history invariants); 27 ingestion gate tests. Selector + G/C/S metrics implemented in `src/vajra/search.py` (8 tests). `tools/verify.py`: 75 tests. No collection, GPU, training or score.
+
 ## Next 3 tasks
-1. Validate the new isolated worker + runner controls, then clear a train-only pilot through `ingest.export` (v2 boundary implemented; v1 never used as evidence).
-2. Propose a cleared 32-task training pilot and a separate 16-task base-only development bank (011-S). Measure greedy, selected and post-grade any-correct rates before scaling data or search.
-3. Only after those gates, a separately authorized 011-W single-pass SFT screen vs fresh matched base. Do not use 010C as an 011 runner. No development promotion, automatic training or blind access.
+1. Selector + metrics implemented (`search.py`); next specify independent 011-S worker controls and freeze one development bank before any generation.
+2. After authorization and successful worker controls, run 011-S (20 × four draws + probes). Seal selections before independent grading. Use the predeclared coverage trigger for lease allocation, never promotion.
+3. Before any 011-W request, re-verify causal repair/probe exports and masks (fixed in v2.1, 27 gate tests); clear a separate 32-task train-only pilot. Do not use 010C as an 011 runner. No development promotion, automatic training or blind access.
 
 ## Blocked on
 None for advice. Execution requires a new validated 011 protocol, authorized isolated CPU controls and separate permission for each GPU run. Exp 09 exact base revision remains unknown (`legacy_revision_unknown: true`).
 
 ## Handoff
-- Done: 010 paired replay and isolated scoring (24/40 vs 20/40, adapter rejected); [011 consultation](experiments/011/consultation.md) and [data gate](experiments/011/trace-v2.md) are advice, not a run.
+- Done: 010 paired replay and isolated scoring (24/40 vs 20/40, adapter rejected); [011 consultation](experiments/011/consultation.md) and [four follow-up decisions](experiments/011/README.md) complete. [Trace contract](experiments/011/trace-v2.md) implemented as v2.1 (`ingest.py`, 27 gate tests) with lifecycle exports fixed; live worker controls still required before collection.
 - Evidence: [009 audit](reports/009/README.md), [010 report](reports/010/README.md), `.jarvis/research/exp11/{sources.md,references/checks.md}` (ignored); consultation acceptance and independent review complete.
 - Control evidence (ignored local): `experiments/010/runs/dev10-check-002/{dev40.json,packages.txt,release.sha256,image-id.txt,smoke.json,review.json}`. Image `sha256:d550f7990309c1b5738270463616b6c9cb6d0b54b65e718d5d13784f634b5d01`; manifest `8d52ccc60d10a115ced09f8f587676e701c6c33829b3a4fe91263aedea4607a8`.
 - Replay + score evidence (ignored local): `vajra_mi300x_out/dev10-replay-001/{start.json,run.json,pairs.jsonl,complete.json,replay.log,replay-receipt.json,score/dev10-replay-001.json}`; pairs `56a75465d3393720e870b942523ddfff1a13f95a38e28d6fffaaa1a9a87dd249`, run `c878b3860a72cb7c180d162a8572f26e7ea9fa817efbe578a8a7f7992c95326f`.
-- Next engineering action: v2 boundary implemented (`ingest.py`, 21 gate tests; `python -B tools/verify.py` 61 tests). Next: live 011 worker controls + the 16-task 011-S bank; relay the Gemini cross-check. Keep 010 immutable.
+- Next engineering action: add non-executing K2 tie, counterexample, both-invalid and K4-prefix-independence fixtures before implementing the [011-S policy](experiments/011/README.md). Separate Gemini cross-check still pending. Keep 010 immutable.
 - Open: future run approval, representative device, comparable same-version index results; none required for advice.
-- Git: 011 ingestion + consultation updates committed and pushed to `origin/main`; 010 evidence untouched.
+- Git: prior 011 ingestion + consultation updates at `c12cfaf`. Follow-up edits `README.md` and `docs/indra_vajra_handoff.md` (both had pre-existing changes), `GOAL.md`, `experiments/011/README.md` and `experiments/registry.json`. No commit or publication.
