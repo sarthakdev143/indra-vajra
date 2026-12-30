@@ -39,9 +39,11 @@ Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No parent-model runtime depe
 
 - 2026-12-31 (bank): authored + validated + **frozen a 100-family** anchor-free 011-S task bank (`src/vajra/bank.py`, 5 tests; every mutant caught, >=36 checks/task, disjoint from dev/blind; JSON-safe suites). Freeze `experiments/011/bank/freeze.json` + config bind fingerprint `d5970478…`. `src/vajra/preflight11.py` (+6 tests) enforces rebuild/freeze/config agreement + separation; worker controls `benchmarks/exp11/{controls.py,worker.sh}` passed locally (trusted) and syntax-checked. `tools/verify.py`: 86 tests. No generation, GPU, training or score.
 
+- 2026-12-31 (live controls): **PASSED** on a disposable GitHub Actions Linux CPU worker, gated `Exp11 bank controls` workflow run `52840627766`, run id `dev11-check-001`: worker rebuilt the trusted bank, preflight bound fingerprint `d5970478…` (100 tasks, 3600 checks), controls `all_pass=True` (reference passes / empty fails / every mutant caught). Receipts ignored-local `experiments/011/runs/dev11-check-001/{preflight,controls}.json`. Selection-evidence chain complete locally: probes/properties (`probes.py`) → selector (`search.py`) → freeze (`grade11.freeze`) → post-hoc grade/aggregate. No GPU, generation, training or score.
+
 ## Next 3 tasks
-1. Run the 011 worker controls on an authorized disposable offline CPU worker; freeze selections pipeline (`grade11`) before any generation.
-2. After authorization and successful worker controls, run the 4-arm batched diagnostic (G-nothink / G-think / K8-nothink / K4-think). Seal selections before independent grading; grade rejected candidates. Use the predeclared coverage trigger for lease allocation, never promotion.
+1. **Authorize one MI300X lease** and run the 4-arm batched diagnostic (G-nothink / G-think / K8-nothink / K4-think) on the frozen 100-family bank; calibrate decode throughput + DeltaNet chunked kernel in-lease.
+2. Seal selections before independent grading; grade rejected candidates; report G/C/S + headroom/regret/delivered + vetoes/overrides. Use the predeclared coverage trigger for lease allocation, never promotion.
 3. Before any 011-W request, re-verify causal repair/probe exports and masks (fixed in v2.1, 27 gate tests); clear a separate 32-task train-only pilot. Do not use 010C as an 011 runner. No development promotion, automatic training or blind access.
 
 ## Blocked on

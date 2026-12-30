@@ -174,5 +174,10 @@ suite-hash integrity and public/private separation before generation. Worker con
 (`benchmarks/exp11/controls.py` + `worker.sh`, syntax-checked) assert known-good reference passes,
 empty fails and every mutant caught on the isolated worker; trusted controls passed locally.
 Config fixes the 4 arms, batched vLLM serving and in-lease calibration gates; private runner
-scaffold `tools/run011s.py` (gitignored, not live-tested). Next: live worker controls on an
-authorized disposable CPU worker, then the diagnostic on an authorized MI300X lease.
+scaffold `tools/run011s.py` (gitignored, not live-tested). **Live worker controls PASSED**
+2026-12-31 on a disposable Actions CPU worker (gated `Exp11 bank controls`, run `52840627766`,
+id `dev11-check-001`): rebuild + preflight fingerprint bind + `all_pass=True` over 100 tasks /
+3600 checks. Selection-evidence chain complete: `probes.py` (spec-derived inputs + metamorphic
+properties, distinct seed from the suite) → `search.select` → `grade11.freeze` (write-once) →
+post-hoc `grade11.aggregate` (G/C/S + vetoes/overrides). Only remaining gate: an authorized
+MI300X lease for the batched generation.
