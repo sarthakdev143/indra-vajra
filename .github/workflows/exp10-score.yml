@@ -1,0 +1,75 @@
+name: Exp10 CPU scoring
+
+# Gated CPU scoring (experiments/010/README.md C) on a disposable Linux CPU worker.
+# Loads the EXACT worker image retained from the smoke run (scoring refuses any
+# other image ID), fetches the replay inputs, and grades them offline in the
+# isolated container. Manual dispatch only. No model, no training, no blind data.
+on:
+  workflow_dispatch:
+    inputs:
+      gist_id:
+        description: "Secret gist holding run.json / pairs.jsonl / complete.json"
+        required: true
+        default: "670fe177dbeeb18c37c5b2b824fc1538"
+      check_run_id:
+        description: "Actions run id that produced the exact worker image artifact"
+        required: true
+        default: "52748730036"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  score:
+    name: Isolated EvalPlus scoring
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GIST_ID: ${{ inputs.gist_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download exact worker image artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dev10-check-002-image
+          run-id: ${{ inputs.check_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: image-dl
+
+      - name: Download control bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dev10-check-002-controls
+          run-id: ${{ inputs.check_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: controls-dl
+
+      - name: Load and verify the exact worker image
+        run: |
+          docker load -i image-dl/worker-image.tar.gz
+          image="$(cat controls-dl/image-id.txt)"
+          test "$(docker image inspect --format '{{.Id}}' "$image")" = "$image"
+          echo "Loaded exact image $image"
+
+      - name: Fetch replay inputs into a minimal directory
+        run: |
+          mkdir -p input
+          base="https://gist.githubusercontent.com/sarthakdev143/$GIST_ID/raw"
+          for f in run.json pairs.jsonl complete.json; do
+            curl -fsSL "$base/$f" -o "input/$f"
+          done
+          ls -l input
+
+      - name: Score in the isolated worker image
+        run: |
+          bash benchmarks/exp10/worker.sh score "$GITHUB_WORKSPACE/controls-dl" "$GITHUB_WORKSPACE/input" dev10-replay-001.json
+
+      - name: Upload scored result
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev10-replay-001-score
+          path: dev10-replay-001.json
+          if-no-files-found: error
+          retention-days: 30
