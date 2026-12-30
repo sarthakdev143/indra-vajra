@@ -19,10 +19,21 @@ A fresh read-only reviewer found five must-fix and one should-fix issues in the 
 4. `load_run` now requires elapsed time, peak allocated/reserved bytes, runtime/package metadata (including template and model class), per-arm seconds, and training adapter hash/loss bounds.
 5. `tools/pod_exec.py` now requires a matching `execute_reply` status `ok` and an `idle` status; errors, disconnects and timeouts exit nonzero. It was refactored into `execute()` for fixture testing. No live connection tested.
 6. `tools/check_masks.py` now exits nonzero when archived and pinned tokenizer encodings differ.
-| Live development controls | **Blocked**: no authorized disposable Linux Docker worker connected | No worker image, `dev40.json`, control receipt or reviewed prompt digest |
+| Live development controls | **Passed** (run `dev10-check-002`, disposable GitHub Actions Linux CPU worker): 40/40 reference + 40/40 empty on both suites, no timeouts; preflight clean; 40 prompts reviewed | Image `sha256:d550f799…`, manifest `8d52ccc6…`; receipt + review in ignored `experiments/010/runs/dev10-check-002/` |
 | Generation and training | Not authorized in this pass | No replay, score, adapter, blind access or laptop result |
 
 Use `python -B tools/verify.py`, `python -B tools/check_masks.py` and `bash -n benchmarks/exp10/worker.sh` to reproduce local checks. The full preflight requires the private research files. See [next action](../../experiments/010/README.md).
+
+## Live control validation (2026-12-30)
+
+The first live evaluator validation ran on a disposable GitHub Actions `ubuntu-latest` Linux CPU worker via the gated `Exp10 smoke controls` workflow (repo `github.com/sarthakdev143/indra-vajra`, public, owner-authorized). The container ran offline, non-root, read-only, capability-dropped and resource-bounded; the runner is disposable.
+
+- Attempt `dev10-check-001` failed: EvalPlus `get_groundtruth` writes its cache pickle to `/tmp`, which exceeded the 512 MB tmpfs (`OSError: Errno 28`). Fix: enlarge the bounded `/tmp` tmpfs to 3 GB in `worker.sh` (still within the 6 GB memory cap; isolation unchanged).
+- Run `dev10-check-002` passed: 40/40 reference successes and 40/40 empty failures on both original and extended suites, no per-input or outer timeouts.
+- Image `sha256:d550f7990309c1b5738270463616b6c9cb6d0b54b65e718d5d13784f634b5d01`; manifest digest `8d52ccc60d10a115ced09f8f587676e701c6c33829b3a4fe91263aedea4607a8`; dataset hash `9eca64d49051196305e74aac99c905fe`; release SHA-256 `af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63`.
+- `python -B tools/preflight.py experiments/010/runs/dev10-check-002` passed with zero overlap flags. All 40 public prompts manually reviewed and cleared (`review.json`); inherent MBPP terseness noted, no hidden-test leakage.
+- The exact image is retained as the 30-day Actions artifact `dev10-check-002-image` for later scoring (§C). If it expires, rebuild and re-run controls under a new run id before scoring.
+- Still no GPU, training, model inference or score. Replay requires a separately authorized MI300X lease.
 
 ## Interface provenance
 

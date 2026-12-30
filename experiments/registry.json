@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "010", "status": "prepared-not-run", "scope": "Development only: isolated controls → replay → separately authorized fresh recipe",
-      "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md"]
+      "id": "010", "status": "controls-passed", "scope": "Development only: live isolated controls passed (40/40) → replay pending separate GPU authorization → separately authorized fresh recipe",
+      "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md", "experiments/010/runs/dev10-check-002/smoke.json", "experiments/010/runs/dev10-check-002/dev40.json", "experiments/010/runs/dev10-check-002/review.json"]
     }
   ]
 }
