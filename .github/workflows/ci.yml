@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  public-checks:
+    name: Public-safe checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile tracked Python
+        run: python -B -m compileall -q src tests tools
+
+      - name: Validate registry and frozen config
+        run: |
+          python -B - <<'PY'
+          import json, pathlib
+          reg = json.loads(pathlib.Path("experiments/registry.json").read_text("utf-8-sig"))
+          ids = [e["id"] for e in reg["experiments"]]
+          assert len(ids) == len(set(ids)), "duplicate experiment ids"
+          assert {"009", "010"} <= set(ids), "missing 009/010 entries"
+          cfg = json.loads(pathlib.Path("configs/exp10.json").read_text("utf-8-sig"))
+          dev = cfg["dev_ids"]
+          assert len(dev) == 40 and sorted(set(dev)) == dev, "invalid development cohort"
+          assert cfg["evalplus"] == "0.3.1"
+          print(f"registry + config OK: {len(ids)} experiments, {len(dev)} development IDs")
+          PY
+
+      - name: Worker launcher shell syntax
+        run: bash -n benchmarks/exp10/worker.sh
+
+      - name: Acceptance gate notice
+        run: |
+          echo "Full acceptance gate (42-file rollback, restored-kit audit, 31 tests, mask check)"
+          echo "runs LOCALLY via: python -B tools/verify.py"
+          echo "It requires private research files that are intentionally never committed."
+          echo "Live EvalPlus controls run only via the gated 'Exp10 smoke controls' workflow."

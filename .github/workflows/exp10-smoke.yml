@@ -1,0 +1,61 @@
+name: Exp10 smoke controls
+
+# Gated live evaluator validation on a disposable Linux CPU worker.
+# Manual dispatch only: this is the first external action of Experiment 010.
+# Build has network; the scoring container runs offline, non-root, read-only,
+# capability-dropped and resource-bounded (see benchmarks/exp10/worker.sh).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Fresh unique control run id (new directory; never reuse a prior id)"
+        required: true
+        default: dev10-check-001
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Isolated EvalPlus smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DOCKER_BUILDKIT: "1"
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run isolated smoke controls
+        run: bash benchmarks/exp10/worker.sh smoke "$RUN_ID"
+
+      - name: Export control bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.run_id }}-controls
+          path: |
+            ${{ inputs.run_id }}/dev40.json
+            ${{ inputs.run_id }}/packages.txt
+            ${{ inputs.run_id }}/release.sha256
+            ${{ inputs.run_id }}/image-id.txt
+            ${{ inputs.run_id }}/smoke.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # Best effort: retain the exact image for later scoring (experiments/010/README.md C).
+      # If the artifact exceeds the repo storage quota, scoring must rebuild + re-run controls.
+      - name: Save worker image
+        continue-on-error: true
+        run: |
+          image="$(cat "$RUN_ID/image-id.txt")"
+          docker save "$image" | gzip > worker-image.tar.gz
+          ls -lh worker-image.tar.gz
+
+      - name: Upload worker image
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.run_id }}-image
+          path: worker-image.tar.gz
+          if-no-files-found: error
+          retention-days: 30
