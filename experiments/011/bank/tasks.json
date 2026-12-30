@@ -1,0 +1,170 @@
+[
+  {
+    "anchors": [],
+    "entry": "dedup",
+    "family": "dedup_order",
+    "id": "vajra/011/dedup_order",
+    "prompt": "Return the distinct elements of the input list in first-occurrence order."
+  },
+  {
+    "anchors": [],
+    "entry": "dedup_sorted",
+    "family": "dedup_sorted",
+    "id": "vajra/011/dedup_sorted",
+    "prompt": "Return the distinct elements of the input list in ascending order."
+  },
+  {
+    "anchors": [],
+    "entry": "stable_sort",
+    "family": "stable_sort",
+    "id": "vajra/011/stable_sort",
+    "prompt": "Stably sort a list of [key, value] pairs by key ascending, preserving input order for equal keys."
+  },
+  {
+    "anchors": [],
+    "entry": "reverse",
+    "family": "reverse",
+    "id": "vajra/011/reverse",
+    "prompt": "Return the input list reversed."
+  },
+  {
+    "anchors": [],
+    "entry": "rotate",
+    "family": "rotate_left",
+    "id": "vajra/011/rotate_left",
+    "prompt": "Rotate the list left by k positions (k may exceed length; empty list stays empty)."
+  },
+  {
+    "anchors": [],
+    "entry": "chunk",
+    "family": "chunk",
+    "id": "vajra/011/chunk",
+    "prompt": "Split the list into consecutive chunks of size n (n>=1); keep a final partial chunk."
+  },
+  {
+    "anchors": [],
+    "entry": "flatten",
+    "family": "flatten_one",
+    "id": "vajra/011/flatten_one",
+    "prompt": "Flatten a list of lists by exactly one level."
+  },
+  {
+    "anchors": [],
+    "entry": "interleave",
+    "family": "interleave",
+    "id": "vajra/011/interleave",
+    "prompt": "Interleave two lists alternating elements, appending any remainder of the longer list."
+  },
+  {
+    "anchors": [],
+    "entry": "is_palindrome",
+    "family": "palindrome",
+    "id": "vajra/011/palindrome",
+    "prompt": "Return True iff the string reads the same forwards and backwards, case-sensitive."
+  },
+  {
+    "anchors": [],
+    "entry": "is_anagram",
+    "family": "anagram",
+    "id": "vajra/011/anagram",
+    "prompt": "Return True iff the two strings contain exactly the same characters with the same counts."
+  },
+  {
+    "anchors": [],
+    "entry": "caesar",
+    "family": "caesar",
+    "id": "vajra/011/caesar",
+    "prompt": "Shift each ASCII letter forward by k with wraparound within its case; leave other characters unchanged."
+  },
+  {
+    "anchors": [],
+    "entry": "title_case",
+    "family": "title_case",
+    "id": "vajra/011/title_case",
+    "prompt": "Uppercase the first letter of each space-separated word and lowercase the rest; preserve single spaces."
+  },
+  {
+    "anchors": [],
+    "entry": "gcd",
+    "family": "gcd",
+    "id": "vajra/011/gcd",
+    "prompt": "Return the greatest common divisor of two non-negative integers (gcd(0,0)=0)."
+  },
+  {
+    "anchors": [],
+    "entry": "primes_below",
+    "family": "primes_below",
+    "id": "vajra/011/primes_below",
+    "prompt": "Return the ascending list of primes strictly less than n."
+  },
+  {
+    "anchors": [],
+    "entry": "fib",
+    "family": "fib",
+    "id": "vajra/011/fib",
+    "prompt": "Return the n-th Fibonacci number with fib(0)=0 and fib(1)=1."
+  },
+  {
+    "anchors": [],
+    "entry": "collatz_steps",
+    "family": "collatz",
+    "id": "vajra/011/collatz",
+    "prompt": "Return the number of Collatz steps to reach 1 from n>=1 (even: n/2, odd: 3n+1)."
+  },
+  {
+    "anchors": [],
+    "entry": "digit_sum",
+    "family": "digit_sum",
+    "id": "vajra/011/digit_sum",
+    "prompt": "Return the sum of the decimal digits of the absolute value of n."
+  },
+  {
+    "anchors": [],
+    "entry": "invert",
+    "family": "invert_dict",
+    "id": "vajra/011/invert_dict",
+    "prompt": "Invert a dict with unique values to {value: key}."
+  },
+  {
+    "anchors": [],
+    "entry": "merge_sum",
+    "family": "merge_sum",
+    "id": "vajra/011/merge_sum",
+    "prompt": "Merge two int-valued dicts, summing values for shared keys."
+  },
+  {
+    "anchors": [],
+    "entry": "group_parity",
+    "family": "group_parity",
+    "id": "vajra/011/group_parity",
+    "prompt": "Group integers into {'even': [...], 'odd': [...]} preserving input order within each group."
+  },
+  {
+    "anchors": [],
+    "entry": "count_vowels",
+    "family": "count_vowels",
+    "id": "vajra/011/count_vowels",
+    "prompt": "Count vowels (a,e,i,o,u) in the string, case-insensitive."
+  },
+  {
+    "anchors": [],
+    "entry": "running_max",
+    "family": "running_max",
+    "id": "vajra/011/running_max",
+    "prompt": "Return the running maximum of the input list (empty in, empty out)."
+  },
+  {
+    "anchors": [],
+    "entry": "bsearch",
+    "family": "bsearch",
+    "id": "vajra/011/bsearch",
+    "prompt": "Return the index of target in the ascending sorted list, or -1 if absent."
+  },
+  {
+    "anchors": [],
+    "entry": "transpose",
+    "family": "transpose",
+    "id": "vajra/011/transpose",
+    "prompt": "Transpose a non-empty rectangular matrix (list of equal-length rows)."
+  }
+]

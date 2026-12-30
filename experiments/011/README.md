@@ -156,3 +156,16 @@ probe + ancestor chain, turn-history invariants); 27 ingestion gate tests.
 Weight transfer (011-W) and RLVR stay conditional on the diagnostic; corpus scales to hard-mined
 thousands of compact-reasoning windows only after the pipeline is validated. No training, GPU or
 score in this pass.
+
+## Task bank (authored, validated; scaling to 100)
+`src/vajra/bank.py` authors fresh, family-disjoint, **anchor-free** coding tasks aimed at real
+laptop utility (list/string/math/dict manipulation), each with an independent acceptance suite
+(>=4 boundary + >=32 seeded cases + metamorphic properties) and >=2 plausible mutants that the
+suite must catch. First cohort: **24 families**, all validated (reference passes own suite; every
+mutant caught); ids `vajra/011/<family>`, disjoint from the MBPP dev/blind cohorts. Public specs
+exported to `experiments/011/bank/tasks.json`; suites/references stay in `bank/private/`
+(gitignored). `tests/test_bank.py` (5 tests) covers validation, decontamination, hash stability,
+write-once export and lease-budget math. Config `configs/exp011s.json` fixes the 4 arms, batched
+vLLM serving and in-lease calibration gates; private runner scaffold `tools/run011s.py`
+(gitignored, not live-tested). Next: extend to ~100 families, freeze the bank, validate worker
+controls, then run the diagnostic on an authorized lease.
