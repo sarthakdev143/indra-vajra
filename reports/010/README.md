@@ -20,7 +20,7 @@ A fresh read-only reviewer found five must-fix and one should-fix issues in the 
 5. `tools/pod_exec.py` now requires a matching `execute_reply` status `ok` and an `idle` status; errors, disconnects and timeouts exit nonzero. It was refactored into `execute()` for fixture testing. No live connection tested.
 6. `tools/check_masks.py` now exits nonzero when archived and pinned tokenizer encodings differ.
 | Live development controls | **Passed** (run `dev10-check-002`, disposable GitHub Actions Linux CPU worker): 40/40 reference + 40/40 empty on both suites, no timeouts; preflight clean; 40 prompts reviewed | Image `sha256:d550f799…`, manifest `8d52ccc6…`; receipt + review in ignored `experiments/010/runs/dev10-check-002/` |
-| Generation and training | Not authorized in this pass | No replay, score, adapter, blind access or laptop result |
+| Generation and training | Replay attempted under one authorized lease; **failed (pod lost)**, no score | Adapter transfer + SHA-256 verified on pod; no generation completed; see GPU replay attempt below |
 
 Use `python -B tools/verify.py`, `python -B tools/check_masks.py` and `bash -n benchmarks/exp10/worker.sh` to reproduce local checks. The full preflight requires the private research files. See [next action](../../experiments/010/README.md).
 
@@ -34,6 +34,16 @@ The first live evaluator validation ran on a disposable GitHub Actions `ubuntu-l
 - `python -B tools/preflight.py experiments/010/runs/dev10-check-002` passed with zero overlap flags. All 40 public prompts manually reviewed and cleared (`review.json`); inherent MBPP terseness noted, no hidden-test leakage.
 - The exact image is retained as the 30-day Actions artifact `dev10-check-002-image` for later scoring (§C). If it expires, rebuild and re-run controls under a new run id before scoring.
 - Still no GPU, training, model inference or score. Replay requires a separately authorized MI300X lease.
+
+## GPU replay attempt (2026-12-30, failed — pod lost)
+
+One owner-authorized ~1 h MI300X lease was consumed for the fresh-base replay `dev10-replay-001`. Pod `jupyter-user-261230131729-76c026ae` was launched from the AI Academy dashboard (`mi300x-vllm-serving`). Because in-browser script execution was unavailable, the transfer and launch were driven locally by the private helper `tools/replay_gpu.py` (gitignored), reusing `tools/pod_exec.py` for the kernel WebSocket.
+
+- **Checked:** the five-file transfer set uploaded; the 82,494,920-byte adapter ZIP uploaded in three 32 MB chunks, reassembled in `/workspace`, and SHA-256-verified on the pod as `854bc4be3bef1ee1e200bce834f88bb291bf64cdad8bd8915065bb269c10cae2` (matches the frozen contract). A kernel was created.
+- **Failed:** the replay-launch kernel WebSocket closed abnormally (`ConnectionClosedError: no close frame received or sent`). The pod then became unreachable (HTTP 502 on all contents/kernels calls) and `/get_url` returned all-null — the pod was gone well before its stamped `cleanup_at` (`2026-12-30T14:17:29Z`). Cause unconfirmed; consistent with platform-side pod loss, not a protocol action.
+- **No result:** `vajra_mi300x_out/dev10-replay-001/` is empty; no `start.json/run.json/pairs.jsonl/complete.json` were produced or pulled. No model score exists. ROCm/PEFT runtime compatibility of the new pipeline remains unverified (the model was never loaded).
+- Evidence: ignored `vajra_mi300x_out/orchestrator.log` (token-redacted).
+- A retry requires a **fresh, separately authorized lease** (respect the one-launch-per-session / no-churn rule). Before retrying, harden the helper: tolerate a launch-WebSocket drop and confirm the job over HTTP, pull outputs incrementally, and monitor pod liveness via `/get_url` so outputs are retrieved before any unexpected expiry.
 
 ## Interface provenance
 

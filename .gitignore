@@ -10,6 +10,7 @@
 *token*.json
 GPU_ACCESS*
 tools/pod_exec.py
+tools/replay_gpu.py
 **/private/
 .jarvis/
 .opencode/
