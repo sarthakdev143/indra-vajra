@@ -6,7 +6,8 @@ umask 077
 [[ $(uname -s) == Linux ]] || { echo 'Disposable Linux CPU worker required' >&2; exit 1; }
 cd "$(dirname "$0")/../.."
 limits=(--network none --read-only --user 10001 --cap-drop ALL --security-opt no-new-privileges
-        --cpus 2 --memory 6g --memory-swap 6g --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,size=512m)
+        --cpus 2 --memory 6g --memory-swap 6g --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,size=3g)
+# /tmp must hold EvalPlus's ground-truth cache pickle for all 40 MBPP+ tasks; 512m hit ENOSPC.
 id=
 cleanup() {
   if [[ -n $id ]]; then
