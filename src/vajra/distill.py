@@ -1,9 +1,8 @@
-"""Capability-distillation data pipeline (Exp 011). Deterministic; no model or benchmark execution.
+"""V1 FIXTURE ONLY (Exp 011). Superseded by the trusted trace-v2 boundary in `ingest.py`.
 
-Teacher traces are research inputs (owner-authorized 2026-12-31). Only execution-verified
-traces on public/synthetic tasks become training targets. Benchmark oracles, numeric MBPP
-ids and the development/blind cohorts are excluded; verdicts must come from isolated
-execution, never from a benchmark grader.
+Do NOT use v1 exports as training evidence: it accepts caller-supplied verdict booleans,
+checks only synth_pass, groups by task ID rather than rendered context, and can hide
+conflicting verdicts during dedup (Astra review, 2026-12-31). Kept for regression fixtures.
 """
 import math
 import re

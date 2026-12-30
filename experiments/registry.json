@@ -63,8 +63,8 @@
       "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md", "experiments/010/runs/dev10-check-002/smoke.json", "experiments/010/runs/dev10-check-002/dev40.json", "experiments/010/runs/dev10-check-002/review.json", "vajra_mi300x_out/dev10-replay-001/run.json", "vajra_mi300x_out/dev10-replay-001/pairs.jsonl", "vajra_mi300x_out/dev10-replay-001/complete.json", "vajra_mi300x_out/dev10-replay-001/score/dev10-replay-001.json"]
     },
     {
-      "id": "011", "status": "proposal", "scope": "Capability distillation + cognitive core: oracle-free teacher-trace distillation pipeline scaffolded and unit-tested; test-time compute + test-time self-improvement lever set; Astra/Gemini consult pending; no training, GPU or score",
-      "evidence": ["experiments/011/README.md", "src/vajra/distill.py", "tests/test_distill.py", "docs/consult_astra_011.md"]
+      "id": "011", "status": "proposal", "scope": "Consultation recorded: separate base search from weight transfer. V1 ingestion gaps reproduced and FIXED by implemented trusted trace-v2 boundary (ingest.py, 21 gate tests); v1 kept as fixture; 011-S/011-W screens proposed; Gemini cross-check bundle prepared. No 011 training, GPU or score",
+      "evidence": ["experiments/011/README.md", "experiments/011/consultation.md", "experiments/011/trace-v2.md", "src/vajra/ingest.py", "tests/test_ingest.py", "src/vajra/distill.py", "tests/test_distill.py", "docs/consult_astra_011.md", "docs/consult_gemini_011.md"]
     }
   ]
 }

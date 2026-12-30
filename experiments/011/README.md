@@ -1,6 +1,6 @@
 # Experiment 011 — capability distillation + cognitive core (PROPOSAL, not run)
 
-Status: **proposal / scaffolding only.** No training, no GPU, no model score. Owner authorized
+Status: **consultation recorded; proposal only.** No 011 training, GPU or model score. Owner authorized
 open R&D and frontier-teacher use on 2026-12-31 (see `docs/indra_vajra_handoff.md` §1). A GPU
 lease for training still requires separate authorization.
 
@@ -9,33 +9,32 @@ Close the capability gap between the pinned base `Qwen/Qwen3.5-4B` and the named
 targets (DeepSeek V4 Flash, Kimi K3) on coding first, then general capability, while keeping
 the shipped artifact self-contained (no parent-model runtime dependency).
 
-## Lever set (grounded, 2026-12-31 literature pass)
-1. **Capability distillation** — MindForge (arXiv:2607.27146): a small model matches much
-   larger frontier models via a data + SFT recipe over whole-life-cycle program-synthesis
-   trajectories. Distill teacher *reasoning + tool-use + self-correction* traces, not answers.
-2. **Test-time compute** — s1 (arXiv:2501.19393): ~1k curated examples + budget forcing give
-   strong reasoning; a reasoning dial buys capability at inference without more weights.
-3. **Test-time self-improvement / learning-to-learn** — TT-SI (ACL 2026 Findings),
-   Online-SDFT (NeurIPS 2026), LoRA-TTT (ICML 2025): on-device LoRA updates from
-   execution-verified hindsight, with LoRA mitigating catastrophic forgetting.
+## Research decision
+Read the [consultation and proposed experiments](consultation.md) and [training trace contract](trace-v2.md).
+The [original brief](../../docs/consult_astra_011.md) is not evidence that a method works at 4B.
+MindForge and s1 used much larger students. Neither extra reasoning nor LoRA retention is guaranteed.
 
-## Pipeline (local, deterministic, oracle-free)
-`src/vajra/distill.py` ingests model-agnostic teacher traces, rejects benchmark oracles and
-the dev/blind cohorts, keeps only execution-verified traces, and exports SFT targets plus
-verified-vs-rejected preference pairs with a corpus fingerprint. Unit-tested in
-`tests/test_distill.py`. Execution verdicts must come from the isolated CPU worker, never a
-benchmark grader; teachers never see blind tasks.
+## Data gate — v2 boundary implemented
+`src/vajra/ingest.py` now enforces the [trace contract](trace-v2.md): three independent writers
+joined by fingerprint; verdicts accepted only from the isolated worker bound to a pre-run control
+receipt; seal-before-independent-grading; exact check-set binding; all-public-and-independent-pass
+admission; conflict quarantine; empty/timeout/truncation exclusion; linked-probe requirement;
+same-context preference pairs; write-once export. 21 gate tests (`tests/test_ingest.py`) cover the
+three reproduced v1 bugs plus forged/missing receipts, ID aliases, unapproved splits, swapped code,
+wrong suite/image, partial/empty check sets, pre-seal grading, hidden feedback, unlinked probes,
+timeout, truncation and empty generations. `src/vajra/distill.py` remains a **v1 fixture, never
+training evidence**. Worker-side sandbox isolation and the family/exposure custodian still require
+live controls before any collection; do not send unapproved tasks to teachers.
 
 ## Plan
-1. Consult `gpt-astra-6.3` / `gemini-4-neon` on architecture + recipe (`docs/consult_astra_011.md`);
-   relay response, finalize recipe.
-2. Generate teacher traces on public/synthetic tasks; execution-verify in the isolated worker;
-   build the distill corpus (`distill.export`).
-3. SFT + preference-tune a LoRA on the pinned base (authorized MI300X lease, native ROCm BF16).
-4. Add the reasoning dial / Verify-K at inference; measure tokens, latency, peak RAM.
-5. Score against the frozen 010 protocol on development; promotion only via a frozen disjoint
-   holdout with uncertainty + resource checks (roadmap promotion policy). Compare to the two
-   targets only under compatible protocols; no cross-leaderboard extrapolation.
+1. v2 fixtures implemented (`ingest.py`); validate the new worker and runner, then clear a train-only pilot.
+2. **011-S:** on separate development contracts, measure base greedy vs actual selection vs
+   post-grading coverage from one fixed candidate bank. No training.
+3. **011-W:** only on a separate authorized lease, test one conservative verified SFT pass
+   vs a fresh matched base. Preserve 010 grading semantics under new 011 controls, not 010C's
+   fixed training manifest. Defer preferences, online RL and continual updates.
+4. Measure transfer, resources and quantization loss. Require a [strict disjoint win and
+   independent confirmation](../../docs/roadmap.md#promotion-policy); no cross-leaderboard extrapolation.
 
 ## Integrity
 No fabricated scores; no benchmark oracle in selection/grading; no hidden-test feedback; no
