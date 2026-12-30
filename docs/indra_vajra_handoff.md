@@ -28,6 +28,7 @@ One laptop-sized open-weight model, currently `Qwen/Qwen3.5-4B`, plus determinis
 | 009 S1 | T4 Q4 HumanEval+ 0–139 | A 118/140 (84.29%); B and C 126/140 (90%); 10 rescued, 2 lost | Counts recomputed, not independently regraded. 24 tasks not in this report |
 | 009 S2/S3 | MI300X BF16, 40 custom MBPP tasks | Base 32/40 → LoRA 27/40; 0 rescued, 5 lost, −12.5 pp | Report/log/diagnostics agree; adapter rejected. Not full MBPP+ |
 | 010 | Development replay + scoring | Fresh pinned base 24/40 → rejected Exp 09 adapter 20/40 under proper EvalPlus MBPP+ (original+extended); 0 rescued, 4 regressed (20,57,606,781), −10 pp; McNemar p=0.125 descriptive; 0 timeouts/limit hits. Adapter stays rejected; no promotion (development) | `dev10-check-002` controls + `dev10-replay-001` replay/score (ignored local); exact image `sha256:d550f799…` |
+| 011 | Proposal: capability distillation + cognitive core | Not run. Oracle-free distill pipeline scaffolded + unit-tested; MindForge/s1/TT-SI lever set; Astra/Gemini consult pending; no training/GPU/score | `experiments/011/README.md`, `src/vajra/distill.py`, `docs/consult_astra_011.md` |
 
 [Registry with paths](../experiments/registry.json) · [009 audit](../reports/009/README.md) · [010 runbook](../experiments/010/README.md)
 
