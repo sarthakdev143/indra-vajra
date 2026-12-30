@@ -161,11 +161,18 @@ score in this pass.
 `src/vajra/bank.py` authors fresh, family-disjoint, **anchor-free** coding tasks aimed at real
 laptop utility (list/string/math/dict manipulation), each with an independent acceptance suite
 (>=4 boundary + >=32 seeded cases + metamorphic properties) and >=2 plausible mutants that the
-suite must catch. First cohort: **24 families**, all validated (reference passes own suite; every
-mutant caught); ids `vajra/011/<family>`, disjoint from the MBPP dev/blind cohorts. Public specs
-exported to `experiments/011/bank/tasks.json`; suites/references stay in `bank/private/`
-(gitignored). `tests/test_bank.py` (5 tests) covers validation, decontamination, hash stability,
-write-once export and lease-budget math. Config `configs/exp011s.json` fixes the 4 arms, batched
-vLLM serving and in-lease calibration gates; private runner scaffold `tools/run011s.py`
-(gitignored, not live-tested). Next: extend to ~100 families, freeze the bank, validate worker
-controls, then run the diagnostic on an authorized lease.
+suite must catch. **Frozen cohort: 100 families**, all validated (reference passes own suite;
+every mutant caught); ids `vajra/011/<family>`, disjoint from the MBPP dev/blind cohorts. Public
+specs `experiments/011/bank/tasks.json`; suites/references in `bank/private/` (gitignored);
+freeze record `bank/freeze.json` binds the bank fingerprint (`d5970478…`), family list and
+per-task check counts, and `configs/exp011s.json` carries the same fingerprint. Dict-valued
+outputs are JSON-safe (string keys / pair lists) so suites survive serialization.
+`tests/test_bank.py` (5 tests) covers validation, decontamination, hash stability, write-once
+export and lease-budget math. `src/vajra/preflight11.py` (+6 tests) re-derives the trusted bank
+and requires fingerprint agreement across rebuild/freeze/config, anchor-free public tasks,
+suite-hash integrity and public/private separation before generation. Worker controls
+(`benchmarks/exp11/controls.py` + `worker.sh`, syntax-checked) assert known-good reference passes,
+empty fails and every mutant caught on the isolated worker; trusted controls passed locally.
+Config fixes the 4 arms, batched vLLM serving and in-lease calibration gates; private runner
+scaffold `tools/run011s.py` (gitignored, not live-tested). Next: live worker controls on an
+authorized disposable CPU worker, then the diagnostic on an authorized MI300X lease.

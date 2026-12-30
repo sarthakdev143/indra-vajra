@@ -37,10 +37,10 @@ Read `AGENTS.md` and `docs/indra_vajra_handoff.md`. No parent-model runtime depe
 
 - 2026-12-31 (latest): Gemini cross-check recorded (`experiments/011/gemini.md`); reconciled first lease = 4-arm base-only **batched** diagnostic (G-nothink / G-think / K8-nothink / K4-think) on ~100 fresh family-disjoint tasks, native thinking as an arm. Ingestion **v2.1** fixes all five Gemini-found lifecycle bugs (repair context preserved, zero-anchor admission, public-pass/independent-fail pairs, non-fatal unlinked probe + ancestor chain, turn-history invariants); 27 ingestion gate tests. Selector + G/C/S metrics implemented in `src/vajra/search.py` (8 tests). `tools/verify.py`: 75 tests. No collection, GPU, training or score.
 
-- 2026-12-31 (bank): authored + validated the first **24-family** anchor-free 011-S task bank (`src/vajra/bank.py`, 5 tests; every mutant caught, >=36 checks/task, disjoint from dev/blind). Public specs `experiments/011/bank/tasks.json`; suites private. Config `configs/exp011s.json` (4 arms, batched vLLM, calibration gates); private runner scaffold `tools/run011s.py`. `tools/verify.py`: 80 tests. No generation, GPU, training or score.
+- 2026-12-31 (bank): authored + validated + **frozen a 100-family** anchor-free 011-S task bank (`src/vajra/bank.py`, 5 tests; every mutant caught, >=36 checks/task, disjoint from dev/blind; JSON-safe suites). Freeze `experiments/011/bank/freeze.json` + config bind fingerprint `d5970478…`. `src/vajra/preflight11.py` (+6 tests) enforces rebuild/freeze/config agreement + separation; worker controls `benchmarks/exp11/{controls.py,worker.sh}` passed locally (trusted) and syntax-checked. `tools/verify.py`: 86 tests. No generation, GPU, training or score.
 
 ## Next 3 tasks
-1. Extend the bank to ~100 families and freeze it; specify independent 011-S worker controls before any generation.
+1. Run the 011 worker controls on an authorized disposable offline CPU worker; freeze selections pipeline (`grade11`) before any generation.
 2. After authorization and successful worker controls, run the 4-arm batched diagnostic (G-nothink / G-think / K8-nothink / K4-think). Seal selections before independent grading; grade rejected candidates. Use the predeclared coverage trigger for lease allocation, never promotion.
 3. Before any 011-W request, re-verify causal repair/probe exports and masks (fixed in v2.1, 27 gate tests); clear a separate 32-task train-only pilot. Do not use 010C as an 011 runner. No development promotion, automatic training or blind access.
 
