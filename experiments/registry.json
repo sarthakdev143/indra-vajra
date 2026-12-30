@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "010", "status": "controls-passed", "scope": "Development only: live isolated controls passed (40/40) → replay pending separate GPU authorization → separately authorized fresh recipe",
-      "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md", "experiments/010/runs/dev10-check-002/smoke.json", "experiments/010/runs/dev10-check-002/dev40.json", "experiments/010/runs/dev10-check-002/review.json"]
+      "id": "010", "status": "replay-complete", "scope": "Development only: live isolated controls passed (40/40) → fresh-base GPU replay complete (40/40 pairs, hash-verified) → CPU scoring pending → separately authorized fresh recipe",
+      "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md", "experiments/010/runs/dev10-check-002/smoke.json", "experiments/010/runs/dev10-check-002/dev40.json", "experiments/010/runs/dev10-check-002/review.json", "vajra_mi300x_out/dev10-replay-001/run.json", "vajra_mi300x_out/dev10-replay-001/pairs.jsonl", "vajra_mi300x_out/dev10-replay-001/complete.json"]
     }
   ]
 }
