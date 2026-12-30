@@ -1,0 +1,41 @@
+# Indra Vajra 1.0 — technical handoff · 2026-12-30
+
+## 1. Mission and hard rules
+
+One laptop-sized open-weight model, currently `Qwen/Qwen3.5-4B`, plus deterministic tools. Learn from execution-verified experience. Frontier performance is a target, not an observed property. The last model decision is **retain the base**.
+
+1. No larger-model inference, synthetic test generation, distillation, ranking or repair. Only the target model and deterministic tools may produce research candidates, tests and training targets. Keep model-agnostic JSONL.
+2. Separate generation, selection, grading and learning. Only public prompt anchors and small-model synthetic tests inform selection. No hidden checks, expected answers, canonical solutions or grade-derived hints in generation/repair. Never train on blind tasks. Keep benchmark code off the desktop and training host.
+3. No fabricated scores. Distinguish original reports, independently recomputed counts, and fresh execution. Preserve failures, per-task pairs, configuration, revisions, costs and checksums. A malformed or missing run is not a zero.
+4. Never promote from development, a tie, partial evidence or a reused holdout. Require a frozen, disjoint, complete paired win with uncertainty and resource checks, then independent confirmation. See [decision policy](roadmap.md#promotion-policy).
+
+## 2. Current performance and decisions
+
+| ID | Scope | Recorded outcome | Evidence status |
+|---|---|---|---|
+| 001 | 3 retrieval pairs | Each arm 2/6 answers; pages 3/3 | Local JSON |
+| 002 | 24 cases | Direct 0, bound 17, tool 19 | Local JSON |
+| 003 | 24 cases | Arithmetic 12, meaning 13, examples 12 | Local JSON / earlier handover |
+| 004 | 48 attempts per variant | Original 27, renamed 30; robust 1 vs 2 of 12 | Local JSON |
+| 005 | No confirmed mapping | Unknown | Never infer an experiment number from a ZIP date |
+| Pilots | Legacy routing, not current base | GPU 100→104/120; CPU transfer 39→38/48. Example routing 112→97/192 | Archived `RESULTS.md`; neither promoted |
+| 006 | Source-first | Direct 77→97/144 | Reported in DOCX only |
+| 007 | 1,000 synthetic routing decisions | Fixed 23.0%, model-check 98.4% | Reported in newer handoff; raw report absent |
+| 008 | T4 Q4 HumanEval+ | Greedy 30/40; synthetic test starvation | Prior handoff only |
+| 008.1 | Same ten failures | Greedy 1/10 → Verify-K 5/10 | Prior handoff only, selected subset |
+| 009 S1 | T4 Q4 HumanEval+ 0–139 | A 118/140 (84.29%); B and C 126/140 (90%); 10 rescued, 2 lost | Counts recomputed, not independently regraded. 24 tasks not in this report |
+| 009 S2/S3 | MI300X BF16, 40 custom MBPP tasks | Base 32/40 → LoRA 27/40; 0 rescued, 5 lost, −12.5 pp | Report/log/diagnostics agree; adapter rejected. Not full MBPP+ |
+| 010 | Preparation only | No inference, training, live controls or score | 126 static masks checked; independent review fixes applied (31 local tests); replay blocked pending isolated CPU worker controls and public prompt review |
+
+[Registry with paths](../experiments/registry.json) · [009 audit](../reports/009/README.md) · [010 runbook](../experiments/010/README.md)
+
+## 3. What transfers
+
+- Historical A used greedy generation, B added three samples (K=4) and scored visible anchors, small-model assertions and agreement. The prior handoff describes `2 × anchors + synth + 0.35 × (cluster size − 1)`. C used at most one bounded repair. The original selector implementation and full candidate matrices are not present. `src/vajra/selector.py` is prospective instrumentation, not evidence of historical tie-breaking.
+- Keep thinking disabled for bounded structured synthesis and the 010 protocol. Verify template alignment; never let truncation erase the target. Former `python -I` was interpreter isolation, **not** security containment. The current generator never executes completions.
+- `docs/private/GPU_ACCESS.md` is an unchanged, private historical runbook. Its legacy command-line credential example, path inventory, automatic upgrades and 009 launcher are superseded. `tools/pod_exec.py BASE KERNEL_ID LOCAL_FILE` now requests a credential interactively without echo and exits nonzero unless the kernel reports both a successful reply and idle state; no live connection was tested. Keep access material out of argv, URLs in logs, shared files and training artifacts.
+- Only after separate authorization: one authorized MI300X lease, native ROCm BF16, no torch replacement, bitsandbytes or CUDA utilities. Capture actual installed versions; do not assume the old image or upgrade blindly. Track `cleanup_at`, pull incrementally to `vajra_mi300x_out/<unique-id>/`, validate hashes and release before expiry. Preserve the candidate even if scoring is pending.
+
+## 4. Next action
+
+Follow [GOAL.md](../GOAL.md). The next external step is **CPU validation**, not a GPU launch. Keep development replay, a later fresh training run, and any future confirmation distinct.

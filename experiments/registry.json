@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "experiments": [
+    {
+      "id": "001", "status": "historical", "scope": "Retrieval and preview pilot, three pairs",
+      "evidence": ["archive/001/Indra-Vajra-01.ipynb", "experiments/001/evidence/indra-run-20261227-232501-821947.json"]
+    },
+    {
+      "id": "002", "status": "historical", "scope": "Direct, bound and calculator arms",
+      "evidence": ["archive/002/Indra-Vajra-02.ipynb", "experiments/002/evidence/indra-02-20261228-071702-085546.json"]
+    },
+    {
+      "id": "003", "status": "historical", "scope": "Arithmetic, meaning and examples",
+      "evidence": ["archive/003/Indra-Vajra-03.ipynb", "experiments/003/evidence/indra-03-20261228-073519-164319.json"]
+    },
+    {
+      "id": "004", "status": "historical", "scope": "Menu-order and naming effects",
+      "evidence": ["archive/004/Indra-Vajra-04.ipynb", "experiments/004/evidence/indra-04-20261228-075028-225619.json"]
+    },
+    {
+      "id": "005", "status": "unresolved", "scope": "No confirmed numbered artifact; do not assign pilot runs by date",
+      "evidence": []
+    },
+    {
+      "id": "pilot", "status": "not-promoted", "scope": "Unnumbered routing and laptop pilot bundles",
+      "evidence": ["archive/pilots/Indra-Vajra-Research-Run.zip", "archive/pilots/Vajra-Pilot-20261228-082338-156549.zip", "archive/pilots/VajraCPU.zip", "archive/pilots/Indra-Vajra-Laptop-Pilot.zip"]
+    },
+    {
+      "id": "examples", "status": "not-promoted", "scope": "Unnumbered example routing",
+      "evidence": ["archive/pilots/VajraExamples.zip", "archive/pilots/Indra-Vajra-Laptop-Pilot.zip"]
+    },
+    {
+      "id": "006", "status": "reported-only", "scope": "Source-first routing",
+      "evidence": ["archive/pre10/Indra-Vajra-Handover.docx"]
+    },
+    {
+      "id": "007", "status": "reported-only", "scope": "Synthetic routing; later handoff supersedes DOCX in-progress state",
+      "evidence": ["archive/pre10/indra_vajra_handoff.md"]
+    },
+    {
+      "id": "008", "status": "reported-only", "scope": "Q4 HumanEval+ 40-task pilot",
+      "evidence": ["archive/pre10/indra_vajra_handoff.md"]
+    },
+    {
+      "id": "008.1", "status": "reported-only", "scope": "Retest of ten selected failures, not a random sample",
+      "evidence": ["archive/pre10/indra_vajra_handoff.md"]
+    },
+    {
+      "id": "009", "status": "rejected", "scope": "Partial Q4 selector harvest; BF16 adapter lost on custom MBPP protocol",
+      "evidence": [
+        "archive/009/Indra-Vajra-MI300X.ipynb", "archive/009/run_exp09.py",
+        "datasets/009/stage1_verified_trajectories.jsonl",
+        "experiments/009/evidence/stage1/stage1_humaneval_plus_report.json",
+        "experiments/009/evidence/mi300x/mi300x_exp09_report.json",
+        "experiments/009/evidence/mi300x/diag_exp09_regressions.json",
+        "experiments/009/evidence/mi300x/exp09_run.log",
+        "checkpoints/009/rejected/vajra_lora_rft_exp09.zip",
+        "reports/009/audit09.json", "reports/009/research.json"
+      ]
+    },
+    {
+      "id": "010", "status": "prepared-not-run", "scope": "Development only: isolated controls → replay → separately authorized fresh recipe",
+      "evidence": ["archive/010/Indra-Vajra-10.zip", "configs/exp10.json", "reports/010/masks.json", "reports/010/README.md", "experiments/010/README.md"]
+    }
+  ]
+}
