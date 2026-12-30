@@ -1,0 +1,18 @@
+{
+  "encoding_sha256": "9e38a6c76744495609f8630f921d9cbea87b5a167fd4106e94469fcc66d813fc",
+  "legacy_differences": [],
+  "n": 126,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "supervised_tokens_range": [
+    54,
+    735
+  ],
+  "total_tokens_range": [
+    171,
+    1216
+  ],
+  "versions": {
+    "jinja2": "3.1.6",
+    "tokenizers": "0.23.3"
+  }
+}

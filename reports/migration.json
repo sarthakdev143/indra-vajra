@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "files": [
+    {
+      "original": "AGENTS.md",
+      "stored": "archive/pre10/AGENTS.md",
+      "bytes": 676,
+      "sha256": "7a764e51e2d0a304f142b01370adfe3311e642fd0ed27264392ff8f8f0043970"
+    },
+    {
+      "original": "GOAL.md",
+      "stored": "archive/pre10/GOAL.md",
+      "bytes": 5331,
+      "sha256": "a4ba579075118750fb5e3687823bb90b3bcfdee144be9afdb705925e974138b5"
+    },
+    {
+      "original": "GPU_ACCESS.md",
+      "stored": "docs/private/GPU_ACCESS.md",
+      "bytes": 10807,
+      "sha256": "56f5cd2f04317841f882d78ad345164e74956c9e4eb635ed7913240b0715c3df"
+    },
+    {
+      "original": "indra-02-20261228-071702-085546.json",
+      "stored": "experiments/002/evidence/indra-02-20261228-071702-085546.json",
+      "bytes": 72024,
+      "sha256": "846b7718ce83276d4ed32cf3bcd799270b55b1c8d55689385b8d56a3d0e90b68"
+    },
+    {
+      "original": "indra-03-20261228-073519-164319.json",
+      "stored": "experiments/003/evidence/indra-03-20261228-073519-164319.json",
+      "bytes": 72065,
+      "sha256": "4228ee0ec4fd975e73691866a5fee6c58aa60cc35ca729a9cc22d99d9a848e9a"
+    },
+    {
+      "original": "indra-04-20261228-075028-225619.json",
+      "stored": "experiments/004/evidence/indra-04-20261228-075028-225619.json",
+      "bytes": 99149,
+      "sha256": "e8990f231cb15e6a62e8ff2dac8562f230a11ae8e98f389c769c58fa6d9b6231"
+    },
+    {
+      "original": "indra-run-20261227-232501-821947.json",
+      "stored": "experiments/001/evidence/indra-run-20261227-232501-821947.json",
+      "bytes": 25529,
+      "sha256": "b6c5e048eef698cddab2f13c53b9186fc78f8dba8569f4685976d87c1000466a"
+    },
+    {
+      "original": "Indra-Vajra-01.ipynb",
+      "stored": "archive/001/Indra-Vajra-01.ipynb",
+      "bytes": 29835,
+      "sha256": "4f57d2ee3a77b4030037194bda323fe8f6bd02d9a31a978ee6b4f5dfe20031d1"
+    },
+    {
+      "original": "Indra-Vajra-02.ipynb",
+      "stored": "archive/002/Indra-Vajra-02.ipynb",
+      "bytes": 35812,
+      "sha256": "affa44b0491a83fcbadeae7f00385386d205546e2feee19ca072c057b9d30d3e"
+    },
+    {
+      "original": "Indra-Vajra-03.ipynb",
+      "stored": "archive/003/Indra-Vajra-03.ipynb",
+      "bytes": 39445,
+      "sha256": "eff62519bb59147de75ddfabf7f435d420d8c6024c8e0508409d0ce198a608e0"
+    },
+    {
+      "original": "Indra-Vajra-04.ipynb",
+      "stored": "archive/004/Indra-Vajra-04.ipynb",
+      "bytes": 55312,
+      "sha256": "727840497ca202ad9b6e7fed19c23f8d7f0ea9c310f74c7b597cfd9eeb639888"
+    },
+    {
+      "original": "Indra-Vajra-10/.dockerignore",
+      "stored": "archive/010/Indra-Vajra-10/.dockerignore",
+      "bytes": 50,
+      "sha256": "53c12edb612b233476eccf10eaf491145d65aff851dfc7b7535ac3a83eafa58f"
+    },
+    {
+      "original": "Indra-Vajra-10/audit.py",
+      "stored": "archive/010/Indra-Vajra-10/audit.py",
+      "bytes": 8481,
+      "sha256": "33887c8181e01cbf28cea033904126f6adbd2c913f24162f291cc89188ffb3eb"
+    },
+    {
+      "original": "Indra-Vajra-10/audit09.json",
+      "stored": "archive/010/Indra-Vajra-10/audit09.json",
+      "bytes": 3470,
+      "sha256": "bf557a735a29fd7398135213f283c103655f9e985b892d40f8bad01a8ed30585"
+    },
+    {
+      "original": "Indra-Vajra-10/dev.py",
+      "stored": "archive/010/Indra-Vajra-10/dev.py",
+      "bytes": 6930,
+      "sha256": "7c430eb7a44c13e4e0ec2a04ef514efd7538de36deea46c593b0d36beddda2fd"
+    },
+    {
+      "original": "Indra-Vajra-10/Dockerfile.cpu",
+      "stored": "archive/010/Indra-Vajra-10/Dockerfile.cpu",
+      "bytes": 902,
+      "sha256": "8cdea19ff83f5476cc5ee492f2c07385a68abc4a0dff25d2d46db774e2bc12f0"
+    },
+    {
+      "original": "Indra-Vajra-10/Indra-Vajra-MI300X-10.ipynb",
+      "stored": "archive/010/Indra-Vajra-10/Indra-Vajra-MI300X-10.ipynb",
+      "bytes": 1876,
+      "sha256": "ce872b6ab9a1f23d2bea83c8b77624d6dced9c83bfdacf2edd99d3a72fe2c7e2"
+    },
+    {
+      "original": "Indra-Vajra-10/OPENCODE.txt",
+      "stored": "archive/010/Indra-Vajra-10/OPENCODE.txt",
+      "bytes": 1240,
+      "sha256": "02f08088a3f809d0a821072f9674e896faf53c8532e9eb554518fa1562020da7"
+    },
+    {
+      "original": "Indra-Vajra-10/proposed/AGENTS.md",
+      "stored": "archive/010/Indra-Vajra-10/proposed/AGENTS.md",
+      "bytes": 1619,
+      "sha256": "246af365eea57bc543891c0238476aec57e3350f4d2edc73e53209943621faeb"
+    },
+    {
+      "original": "Indra-Vajra-10/proposed/GOAL.md",
+      "stored": "archive/010/Indra-Vajra-10/proposed/GOAL.md",
+      "bytes": 4743,
+      "sha256": "15672727b983441b4d3d1bcad0418d5172421c5383ac472249e4e05c96770091"
+    },
+    {
+      "original": "Indra-Vajra-10/proposed/indra_vajra_handoff.md",
+      "stored": "archive/010/Indra-Vajra-10/proposed/indra_vajra_handoff.md",
+      "bytes": 9759,
+      "sha256": "79c5254178131d12cf31836526398c23819322735d6ffe2087529b59dc7e51a3"
+    },
+    {
+      "original": "Indra-Vajra-10/README.md",
+      "stored": "archive/010/Indra-Vajra-10/README.md",
+      "bytes": 7994,
+      "sha256": "c96ec9d2cfe0c02a5fab07a4f2b5fb918cdf7ff37019bb9522bb634f8bf6ce86"
+    },
+    {
+      "original": "Indra-Vajra-10/run10.py",
+      "stored": "archive/010/Indra-Vajra-10/run10.py",
+      "bytes": 9197,
+      "sha256": "6e2f2a867f7453fc6953737581597b10a16372fd49f1550a4ca5481727d73254"
+    },
+    {
+      "original": "Indra-Vajra-10/test_local.py",
+      "stored": "archive/010/Indra-Vajra-10/test_local.py",
+      "bytes": 4834,
+      "sha256": "22a9ce600bcfada0d9bea9fda721b9b932ab2fda8770a01e17608bf2a4cb6bc5"
+    },
+    {
+      "original": "Indra-Vajra-10.zip",
+      "stored": "archive/010/Indra-Vajra-10.zip",
+      "bytes": 28319,
+      "sha256": "2d120cb73929977a2235e8fc5e6db4c5e1f34cd85bd65e48275c22a77636a586"
+    },
+    {
+      "original": "Indra-Vajra-Handover.docx",
+      "stored": "archive/pre10/Indra-Vajra-Handover.docx",
+      "bytes": 43250,
+      "sha256": "4905b1f3f757f49c2ca911fe34984ebf6b22edb9f9d4886348532f1fe48a8ec9"
+    },
+    {
+      "original": "Indra-Vajra-Laptop-Pilot.zip",
+      "stored": "archive/pilots/Indra-Vajra-Laptop-Pilot.zip",
+      "bytes": 11045751,
+      "sha256": "3f3ced0662037eac79fa9e359c616f99064d49eba1f3cadcdc6aa6183179a4bd"
+    },
+    {
+      "original": "Indra-Vajra-MI300X.ipynb",
+      "stored": "archive/009/Indra-Vajra-MI300X.ipynb",
+      "bytes": 17665,
+      "sha256": "025bde46568759d9a5744122dd1094957f557cb6fe95bd5d15560972d765a2c1"
+    },
+    {
+      "original": "Indra-Vajra-Research-Run.zip",
+      "stored": "archive/pilots/Indra-Vajra-Research-Run.zip",
+      "bytes": 16491436,
+      "sha256": "2ee1db914690b0afc89ac63bc15cbae84197fbb69f0d71ad382ca6fd34220598"
+    },
+    {
+      "original": "indra_vajra_handoff.md",
+      "stored": "archive/pre10/indra_vajra_handoff.md",
+      "bytes": 9522,
+      "sha256": "83b7bdb78bc97be2955d9559d95615ab9e7dfa4cd6fd29820d5bfac6c18a14bb"
+    },
+    {
+      "original": "l r.json",
+      "stored": "archive/001/duplicates/l r.json",
+      "bytes": 25529,
+      "sha256": "b6c5e048eef698cddab2f13c53b9186fc78f8dba8569f4685976d87c1000466a"
+    },
+    {
+      "original": "stage1_humaneval_plus_report.json",
+      "stored": "experiments/009/evidence/stage1/stage1_humaneval_plus_report.json",
+      "bytes": 48952,
+      "sha256": "a76e0217b887467e38b93f826d8076cf462960ed10f87f37b2e4cb34fadf15b6"
+    },
+    {
+      "original": "stage1_verified_trajectories.jsonl",
+      "stored": "datasets/009/stage1_verified_trajectories.jsonl",
+      "bytes": 176219,
+      "sha256": "d097c866ec2c187adb4720ac881717aab00a784ca2fc6f7227f26475440b8cc5"
+    },
+    {
+      "original": "tools/pod_exec.py",
+      "stored": "archive/pre10/tools/pod_exec.py",
+      "bytes": 1654,
+      "sha256": "185529e9a834ca9e869d606e17d3fb9ab8aee15e3f231f909c7697b3d4444a89"
+    },
+    {
+      "original": "tools/run_exp09.py",
+      "stored": "archive/009/run_exp09.py",
+      "bytes": 760,
+      "sha256": "cf81cf62b2709f62266cc7d4b4ed3927db3cd07f4eaa39fc89e19575f66577b1"
+    },
+    {
+      "original": "Vajra-Pilot-20261228-082338-156549.zip",
+      "stored": "archive/pilots/Vajra-Pilot-20261228-082338-156549.zip",
+      "bytes": 10958670,
+      "sha256": "cfb7d71aa7a0844ad8d12ba541ee9f8c04e675af1da382b9386d7b34d4f158f6"
+    },
+    {
+      "original": "vajra_mi300x_out/diag_exp09_regressions.json",
+      "stored": "experiments/009/evidence/mi300x/diag_exp09_regressions.json",
+      "bytes": 4997,
+      "sha256": "ce770c26c2b4dc6729f0845f66cd8fe97d94a1332778586b4d383c48984462ee"
+    },
+    {
+      "original": "vajra_mi300x_out/exp09_run.log",
+      "stored": "experiments/009/evidence/mi300x/exp09_run.log",
+      "bytes": 5154,
+      "sha256": "71f8a9b19f9c8a416bfbb5f1a321f55e21e38f0c800999275ed7af4eab3c4c95"
+    },
+    {
+      "original": "vajra_mi300x_out/mi300x_exp09_report.json",
+      "stored": "experiments/009/evidence/mi300x/mi300x_exp09_report.json",
+      "bytes": 4239,
+      "sha256": "a684f13e1c912ac1ee782c4dad4de9ec8de9598c3a3238180f361644ecef5786"
+    },
+    {
+      "original": "vajra_mi300x_out/vajra_lora_rft_exp09.zip",
+      "stored": "checkpoints/009/rejected/vajra_lora_rft_exp09.zip",
+      "bytes": 82494920,
+      "sha256": "854bc4be3bef1ee1e200bce834f88bb291bf64cdad8bd8915065bb269c10cae2"
+    },
+    {
+      "original": "VajraCPU.zip",
+      "stored": "archive/pilots/VajraCPU.zip",
+      "bytes": 14174,
+      "sha256": "e981f26934cf0c7c388aff86a366666ff439f2173acc28fef6918966abf1b384"
+    },
+    {
+      "original": "VajraExamples.zip",
+      "stored": "archive/pilots/VajraExamples.zip",
+      "bytes": 16413686,
+      "sha256": "b723ae70470a60fcc2864d4c4d86b78a004d5219937a715b6444dc5b8b5030b6"
+    }
+  ],
+  "duplicate_groups": {
+    "02f08088a3f809d0a821072f9674e896faf53c8532e9eb554518fa1562020da7": [
+      "Indra-Vajra-10/OPENCODE.txt",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/OPENCODE.txt"
+    ],
+    "04fe612de6637d4cc43f62e9dbd3462c642d3806d91b5d4e16aa140f7532edb0": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/recipe.json",
+      "VajraExamples.zip!/recipe.json"
+    ],
+    "100e6ded5a2d7c18f23140a451f40f960f2dbf643629e467acd25b05ae7848d3": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/engine.json",
+      "Indra-Vajra-Research-Run.zip!/laptop/engine.json"
+    ],
+    "15672727b983441b4d3d1bcad0418d5172421c5383ac472249e4e05c96770091": [
+      "Indra-Vajra-10/proposed/GOAL.md",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/proposed/GOAL.md"
+    ],
+    "17959e5f08f4e57d84f25611d9f3423717a7b90075870a149d82a5ab36084b05": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/train.json",
+      "VajraExamples.zip!/train.json"
+    ],
+    "1d10875c4cc82656fcb97225e1b67b502b1e8e34754b32c01b4bbf4692e7f91c": [
+      "Indra-Vajra-Research-Run.zip!/training/progress.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/progress.json"
+    ],
+    "22a9ce600bcfada0d9bea9fda721b9b932ab2fda8770a01e17608bf2a4cb6bc5": [
+      "Indra-Vajra-10/test_local.py",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/test_local.py"
+    ],
+    "246af365eea57bc543891c0238476aec57e3350f4d2edc73e53209943621faeb": [
+      "Indra-Vajra-10/proposed/AGENTS.md",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/proposed/AGENTS.md"
+    ],
+    "2bb6dfc5c430e7dcfbc8d8de9169aa473449e99de87e29aad12645f82bc40465": [
+      "Indra-Vajra-Research-Run.zip!/training/adapter-24/adapter_config.json",
+      "Indra-Vajra-Research-Run.zip!/training/adapter-48/adapter_config.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-24/adapter_config.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-48/adapter_config.json"
+    ],
+    "2fd87af97cd0791628ca3ce089849f262c1852e7fb3655f02f943f0b202ff019": [
+      "Indra-Vajra-Research-Run.zip!/training/adapter-24/adapter_model.safetensors",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-24/adapter_model.safetensors"
+    ],
+    "33887c8181e01cbf28cea033904126f6adbd2c913f24162f291cc89188ffb3eb": [
+      "Indra-Vajra-10/audit.py",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/audit.py"
+    ],
+    "34e51ba48fe0117d94306c40d24e72089487a2a96f29f87af8c8d1e46fcecc96": [
+      "Indra-Vajra-Research-Run.zip!/training/adapter-48/adapter_model.safetensors",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-48/adapter_model.safetensors"
+    ],
+    "36919d4dfe22a19d40afb47de422e0918b60ecc6f4f25d9562f17a866e16acfa": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/worker02.py",
+      "VajraExamples.zip!/worker02.py"
+    ],
+    "380035da538f4953b21de0223f6d6aa1c1c99568a041a2caa3f3b8161c8c1529": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/recipe.json",
+      "Indra-Vajra-Research-Run.zip!/training/recipe.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/recipe.json"
+    ],
+    "455a6676857fed4bd613fca86397f6032c740ad7b1ae8d810248b1f619d62c5b": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/transfer.json",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/transfer.json",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/transfer.json",
+      "Indra-Vajra-Research-Run.zip!/laptop/transfer.json",
+      "VajraCPU.zip!/transfer.json",
+      "VajraExamples.zip!/transfer.json"
+    ],
+    "53c12edb612b233476eccf10eaf491145d65aff851dfc7b7535ac3a83eafa58f": [
+      "Indra-Vajra-10/.dockerignore",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/.dockerignore"
+    ],
+    "58822a5b0797683589e6ec6044444c59fbeaa3532c0cbb213c649893191236bc": [
+      "VajraExamples.zip!/adapter-48/adapter_config.json",
+      "VajraExamples.zip!/adapter-96/adapter_config.json"
+    ],
+    "5bb82ac82381b35975c2ecc82edd60cbc0cf56fb24c6bfce4da0db1f5638ed33": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/example-test.json",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/test.json",
+      "VajraExamples.zip!/test.json"
+    ],
+    "600617dacadeb8be29040131cd0efd268f7145e710e1e9b3d4abf7214b4b95c6": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/pilot-test.json",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/test.json",
+      "Indra-Vajra-Research-Run.zip!/training/test.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/test.json"
+    ],
+    "6262839298f423a9d1fc251ddb79f09c5386de27ba6b5a4db2f744c33bd46364": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/worker.py",
+      "Indra-Vajra-Research-Run.zip!/training/worker.py",
+      "Vajra-Pilot-20261228-082338-156549.zip!/worker.py"
+    ],
+    "663fda1b5971945b330c17cd5f424a50f2e33e97d75c228a58909b695c136c52": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/selection-q35.json",
+      "Indra-Vajra-Research-Run.zip!/training/selection-q35.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/selection-q35.json"
+    ],
+    "6cee9c43ff596aed2642018938659488279d3fc532179c6ff4ea6c053b51626f": [
+      "Indra-Vajra-Research-Run.zip!/training/error-q3-fit.json",
+      "Indra-Vajra-Research-Run.zip!/training/error-q35-fit.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/error-q3-fit.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/error-q35-fit.json"
+    ],
+    "6e2f2a867f7453fc6953737581597b10a16372fd49f1550a4ca5481727d73254": [
+      "Indra-Vajra-10/run10.py",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/run10.py"
+    ],
+    "6efc16d2db6784c4e827358f18c4cb20253aa8f7df652841f03a5315992dd936": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/select.json",
+      "Indra-Vajra-Research-Run.zip!/training/select.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/select.json"
+    ],
+    "748b0093f884576ab0c6b1b70f9237fa09d219a534c66d6f1a36901d6683a7d2": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/transfer.py",
+      "Indra-Vajra-Research-Run.zip!/laptop/transfer.py",
+      "VajraCPU.zip!/transfer.py"
+    ],
+    "79c5254178131d12cf31836526398c23819322735d6ffe2087529b59dc7e51a3": [
+      "Indra-Vajra-10/proposed/indra_vajra_handoff.md",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/proposed/indra_vajra_handoff.md"
+    ],
+    "7c430eb7a44c13e4e0ec2a04ef514efd7538de36deea46c593b0d36beddda2fd": [
+      "Indra-Vajra-10/dev.py",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/dev.py"
+    ],
+    "8321ff63d4d3a289c8e0410cb8fa456aeb2334bf788e3eef1d06729bebd5462c": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/vajra.gguf",
+      "Indra-Vajra-Research-Run.zip!/laptop/vajra.gguf"
+    ],
+    "8cdea19ff83f5476cc5ee492f2c07385a68abc4a0dff25d2d46db774e2bc12f0": [
+      "Indra-Vajra-10/Dockerfile.cpu",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/Dockerfile.cpu"
+    ],
+    "9a262de56de4a744650604f03aecc0dcede4ec2bdc6ce06bc28e53b6f24beb05": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/tasks.py",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/tasks.py",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/tasks.py",
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/tasks.py",
+      "Indra-Vajra-Research-Run.zip!/training/tasks.py",
+      "Indra-Vajra-Research-Run.zip!/laptop/tasks.py",
+      "Vajra-Pilot-20261228-082338-156549.zip!/tasks.py",
+      "VajraCPU.zip!/tasks.py",
+      "VajraExamples.zip!/tasks.py"
+    ],
+    "a2ff7608a0f1bc6be09771b2b8929abe8d60f282d2432a36b714c015b2080fa6": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/laptop_check.py",
+      "Indra-Vajra-Research-Run.zip!/laptop/laptop_check.py",
+      "VajraCPU.zip!/laptop_check.py"
+    ],
+    "b00f920ef16ff5d735854accb3b34fc5a0cdd023ac77776126292802c88ccb2a": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/pilot-scores.json",
+      "Indra-Vajra-Research-Run.zip!/training/evaluation.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/evaluation.json"
+    ],
+    "b5020303df625b16d5470b0c6cd99c842fbad8e5df6e81c277a39e171ac0c2de": [
+      "Indra-Vajra-Research-Run.zip!/training/initial-report.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/initial-report.json"
+    ],
+    "b6c5e048eef698cddab2f13c53b9186fc78f8dba8569f4685976d87c1000466a": [
+      "indra-run-20261227-232501-821947.json",
+      "l r.json"
+    ],
+    "b98620e4a39d635261db9aeec660b1b6f9597f95fa3ea47c6587587392582a4f": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/examples.py",
+      "VajraExamples.zip!/examples.py"
+    ],
+    "bac97be0cbe484933cac37c8b24e48306e1ecedb9dae0f1a09c1dfec47fb56fc": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/example-router.gguf",
+      "VajraExamples.zip!/example-router.gguf"
+    ],
+    "bf557a735a29fd7398135213f283c103655f9e985b892d40f8bad01a8ed30585": [
+      "Indra-Vajra-10/audit09.json",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/audit09.json"
+    ],
+    "c280f91536af60c483c99b2b1df5b553f34c31442a58558ee816d3bff7aa6d88": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/cpu/vajra.py",
+      "Indra-Vajra-Research-Run.zip!/laptop/vajra.py",
+      "VajraCPU.zip!/vajra.py"
+    ],
+    "c96ec9d2cfe0c02a5fab07a4f2b5fb918cdf7ff37019bb9522bb634f8bf6ce86": [
+      "Indra-Vajra-10/README.md",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/README.md"
+    ],
+    "ce872b6ab9a1f23d2bea83c8b77624d6dced9c83bfdacf2edd99d3a72fe2c7e2": [
+      "Indra-Vajra-10/Indra-Vajra-MI300X-10.ipynb",
+      "Indra-Vajra-10.zip!/Indra-Vajra-10/Indra-Vajra-MI300X-10.ipynb"
+    ],
+    "d039ebfce2660bcf8d21675294ecc4eb7c0a433f5a4cde63548eb3ad32d1c367": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/examples/convert.py",
+      "VajraExamples.zip!/convert.py"
+    ],
+    "d66dd501200b22ba331682d2fefb764f1f04d8017dd8e87e1df37dc0040b76e2": [
+      "Indra-Vajra-Research-Run.zip!/training/adapter-24/README.md",
+      "Indra-Vajra-Research-Run.zip!/training/adapter-48/README.md",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-24/README.md",
+      "Vajra-Pilot-20261228-082338-156549.zip!/adapter-48/README.md",
+      "VajraExamples.zip!/adapter-48/README.md",
+      "VajraExamples.zip!/adapter-96/README.md"
+    ],
+    "d6b6df2d8b9d148dc477d07640a62c00d9923320d72e985ce4af32c0f077b9b0": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/example-scores.json",
+      "VajraExamples.zip!/evaluation.json"
+    ],
+    "d7f9689739e35255402677c6cd359b773ec87e01913269ababbd87b87ba240a1": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/example-regression.json",
+      "VajraExamples.zip!/regression.json"
+    ],
+    "e8d17ee09df867a9b3283769fd03aba32d2305d232b69b23a987b6ec31d3f695": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/evidence/cpu-report.json",
+      "Indra-Vajra-Research-Run.zip!/laptop/cpu-report.json"
+    ],
+    "ed01f9f5471d8595dfc6253835bbce543ba1063d471892dba20bce51490d82d3": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/selection-q3.json",
+      "Indra-Vajra-Research-Run.zip!/training/selection-q3.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/selection-q3.json"
+    ],
+    "f1f10d0c988588514ec2ccbb8c876cc8622acfe09ed6334456bf1a50f7bdf4f6": [
+      "Indra-Vajra-Laptop-Pilot.zip!/Indra-Vajra/reproduce/pilot/train.json",
+      "Indra-Vajra-Research-Run.zip!/training/train.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/train.json"
+    ],
+    "fcf355b91f24adf8ee0d8655ee00c3be4d4c4c5bd7f3cf4ae147082c2baf6c2f": [
+      "Indra-Vajra-Research-Run.zip!/training/report.json",
+      "Vajra-Pilot-20261228-082338-156549.zip!/report.json"
+    ]
+  }
+}

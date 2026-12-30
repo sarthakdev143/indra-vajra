@@ -1,0 +1,31 @@
+# 010 preflight evidence · 2026-12-30
+
+| Gate | Observation | Scope |
+|---|---|---|
+| Preservation | All 42 files reconstructed and checked against the pre-edit inventory; original kit matches its ZIP | Files, not runtime state |
+| Audit | Restored and migrated audit both equal `reports/009/audit09.json`; first-party log pairs and archive CRC match | No regrading |
+| Template boundary | [Mask record](masks.json): 126 complete examples, 171–1,216 total tokens and 54–735 supervised tokens; no archived vs pinned encoding differences | Saved Jinja template + tokenizer, no weights loaded |
+| Adapter structure | 256 FP32 tensors, 21,233,664 parameters from the header, matching the log | Future replay checks exact PEFT state keys and values; runtime load unverified |
+| Checker compatibility | Static wheel hash/CRC and function signatures checked; worker Bash parses; fixture tests cover missing, stale, extended-fail, per-input timeout, incomplete cost, wrong image, adapter key mismatch and partial inputs | Not live EvalPlus |
+| Isolation | The Windows host rejected `dev.py smoke` before loading any dataset or creating a receipt | Expected fail-closed behavior, not a sandbox validation |
+
+## Independent review follow-up (2026-12-30)
+
+A fresh read-only reviewer found five must-fix and one should-fix issues in the preparation code; all were fixed and re-tested (31 tests):
+
+1. EvalPlus 0.3.1 reports per-input `TimeoutException` as `fail`. `dev.py::input_timeouts` observes the exception in the forked child via shared memory without changing timing or grading, marks the verdict `input_timeout`, and `timeout_count` withholds replay receipts for either timeout kind.
+2. `worker.sh` now tracks the container ID, traps exit/interrupt, and `docker rm -f`s the job with a bounded grace period, so a timeout always terminates the container.
+3. Worker image ID is recorded in receipts (`provenance` reads `VAJRA_IMAGE_ID`), required by `check_controls`, compared by `preflight.py` and `dev.load_run`, and verified by `docker image inspect` before every create.
+4. `load_run` now requires elapsed time, peak allocated/reserved bytes, runtime/package metadata (including template and model class), per-arm seconds, and training adapter hash/loss bounds.
+5. `tools/pod_exec.py` now requires a matching `execute_reply` status `ok` and an `idle` status; errors, disconnects and timeouts exit nonzero. It was refactored into `execute()` for fixture testing. No live connection tested.
+6. `tools/check_masks.py` now exits nonzero when archived and pinned tokenizer encodings differ.
+| Live development controls | **Blocked**: no authorized disposable Linux Docker worker connected | No worker image, `dev40.json`, control receipt or reviewed prompt digest |
+| Generation and training | Not authorized in this pass | No replay, score, adapter, blind access or laptop result |
+
+Use `python -B tools/verify.py`, `python -B tools/check_masks.py` and `bash -n benchmarks/exp10/worker.sh` to reproduce local checks. The full preflight requires the private research files. See [next action](../../experiments/010/README.md).
+
+## Interface provenance
+
+- [EvalPlus 0.3.1 wheel](https://pypi.org/pypi/evalplus/0.3.1/json), Apache-2.0, SHA-256 `cd601debb67419113d10ac5c3317689d847f27de5d8cf3837975f3cab571b75d`. Static inspection of [checker](https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/evaluate.py), [statuses](https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/eval/__init__.py) and [data loader](https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/data/mbpp.py) confirmed the public keyword contract, `base`/`plus` keys, fresh cache requirement, `MBPP_OVERRIDE_PATH`, default v0.2.0 release and pass/fail/timeout vocabulary. No provider or model use. The minimal image intentionally omits unused code-generation dependencies; verify installed imports when building.
+- The [HF schema](https://huggingface.co/api/datasets/evalplus/mbppplus) exposes `test` and `test_list`. The historical dataset revision is unknown. The worker uses the EvalPlus release instead; its native dataset identifier is augmented with SHA-256 of the release and actual 40-row input. Rebuilds require new controls.
+- [Pinned model](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) matches the earlier pilot's Qwen3.5 selection pin, not necessarily the exact Exp 09 base. [Transformers scheduling](https://github.com/huggingface/transformers/blob/main/src/transformers/optimization.py) and [PEFT adapter disable](https://github.com/huggingface/peft/blob/main/src/peft/peft_model.py) informed review. Live compatibility remains unverified.

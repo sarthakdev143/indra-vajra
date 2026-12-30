@@ -1,0 +1,185 @@
+{
+  "adapter": {
+    "archive_sha256": "854bc4be3bef1ee1e200bce834f88bb291bf64cdad8bd8915065bb269c10cae2",
+    "base_revision": null,
+    "crc_ok": true,
+    "tensors": 256
+  },
+  "exp09": {
+    "dev_ids": [
+      6,
+      9,
+      20,
+      57,
+      86,
+      92,
+      100,
+      103,
+      145,
+      255,
+      276,
+      284,
+      306,
+      312,
+      413,
+      415,
+      435,
+      439,
+      451,
+      462,
+      465,
+      479,
+      557,
+      558,
+      580,
+      585,
+      606,
+      629,
+      630,
+      644,
+      728,
+      731,
+      734,
+      752,
+      759,
+      763,
+      775,
+      781,
+      792,
+      797
+    ],
+    "optimizer_steps": 111,
+    "paired": {
+      "base": 32,
+      "delta_pp": -12.5,
+      "n": 40,
+      "other": 27,
+      "regressed": [
+        92,
+        100,
+        103,
+        630,
+        752
+      ],
+      "rescued": [],
+      "strict_win": false
+    },
+    "promoted": false,
+    "protocol": "test_list, first example visible",
+    "scheduled_steps": 110
+  },
+  "stage1": {
+    "a_vs_b": {
+      "base": 118,
+      "delta_pp": 5.71,
+      "n": 140,
+      "other": 126,
+      "regressed": [
+        "HumanEval/50",
+        "HumanEval/74"
+      ],
+      "rescued": [
+        "HumanEval/108",
+        "HumanEval/11",
+        "HumanEval/116",
+        "HumanEval/118",
+        "HumanEval/134",
+        "HumanEval/37",
+        "HumanEval/54",
+        "HumanEval/77",
+        "HumanEval/86",
+        "HumanEval/89"
+      ],
+      "strict_win": true
+    },
+    "anchored_a_vs_b": {
+      "base": 59,
+      "delta_pp": 4.35,
+      "n": 69,
+      "other": 62,
+      "regressed": [],
+      "rescued": [
+        "HumanEval/11",
+        "HumanEval/37",
+        "HumanEval/54"
+      ],
+      "strict_win": true
+    },
+    "b_vs_c": {
+      "base": 126,
+      "delta_pp": 0.0,
+      "n": 140,
+      "other": 126,
+      "regressed": [],
+      "rescued": [],
+      "strict_win": false
+    },
+    "fallback_to_a_if_zero_anchors": 121,
+    "missing": [
+      "HumanEval/140",
+      "HumanEval/141",
+      "HumanEval/142",
+      "HumanEval/143",
+      "HumanEval/144",
+      "HumanEval/145",
+      "HumanEval/146",
+      "HumanEval/147",
+      "HumanEval/148",
+      "HumanEval/149",
+      "HumanEval/150",
+      "HumanEval/151",
+      "HumanEval/152",
+      "HumanEval/153",
+      "HumanEval/154",
+      "HumanEval/155",
+      "HumanEval/156",
+      "HumanEval/157",
+      "HumanEval/158",
+      "HumanEval/159",
+      "HumanEval/160",
+      "HumanEval/161",
+      "HumanEval/162",
+      "HumanEval/163"
+    ],
+    "repair_tasks": [
+      "HumanEval/39",
+      "HumanEval/47"
+    ],
+    "zero_anchor_a_vs_b": {
+      "base": 59,
+      "delta_pp": 7.04,
+      "n": 71,
+      "other": 64,
+      "regressed": [
+        "HumanEval/50",
+        "HumanEval/74"
+      ],
+      "rescued": [
+        "HumanEval/108",
+        "HumanEval/116",
+        "HumanEval/118",
+        "HumanEval/134",
+        "HumanEval/77",
+        "HumanEval/86",
+        "HumanEval/89"
+      ],
+      "strict_win": true
+    }
+  },
+  "trajectories": {
+    "canonical_sha256": "c14411c5f88bfa1687a6edb35b2173669762172c85eb9489d5eaf78ad9fb122b",
+    "file_sha256": "d097c866ec2c187adb4720ac881717aab00a784ca2fc6f7227f26475440b8cc5",
+    "n": 126,
+    "potential_pair_ids": [
+      "HumanEval/108",
+      "HumanEval/77",
+      "HumanEval/86"
+    ],
+    "rejected": {
+      "blank": 7,
+      "distinct_nonempty": 3,
+      "null": 116
+    },
+    "rescues": 10
+  }
+}
