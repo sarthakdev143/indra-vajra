@@ -1,0 +1,48 @@
+"""011-S probe/property fixtures. No model, benchmark, execution or device use."""
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src/vajra")]
+import probes
+import search
+import bank
+
+
+def task(family="dedup_sorted"):
+    return next(t for t in bank.build_bank()["tasks"] if t["family"] == family)
+
+
+class Probes(unittest.TestCase):
+    def test_properties_bound_to_spec(self):
+        kws = [kw for kw, _ in probes.properties_for(task("dedup_sorted"))]
+        self.assertIn("distinct", kws)
+        self.assertIn("ascending", kws)
+
+    def test_probe_inputs_distinct_from_suite(self):
+        t = task("dedup_order")
+        pi = probes.probe_inputs(t)
+        self.assertEqual(len(pi), 12)
+        self.assertEqual(pi, probes.probe_inputs(t))
+        suite_inputs = [c["input"] for c in bank.build_task(
+            next(f for f in bank.FAMILIES if f["family"] == "dedup_order"))["checks"]]
+        self.assertNotEqual(pi, suite_inputs[:12])
+
+    def test_candidate_records_feed_selector(self):
+        meta = [dict(code="c0", stop="eos", interface_ok=True, public_ok=True),
+                dict(code="c1", stop="eos", interface_ok=True, public_ok=True),
+                dict(code="c2", stop="eos", interface_ok=True, public_ok=True)]
+        vectors = [["a"], ["b"], ["b"]]
+        pp = [[False], [True], [True]]
+        recs = probes.candidate_records(meta, vectors, pp)
+        self.assertEqual(search.select(recs), 1)
+
+    def test_count_mismatch_rejected(self):
+        with self.assertRaises(ValueError):
+            probes.candidate_records([dict(code="c", stop="eos", interface_ok=True, public_ok=True)],
+                                     [], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
