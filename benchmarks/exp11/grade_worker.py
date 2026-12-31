@@ -39,7 +39,7 @@ for x in req["inputs"]:
         outs.append(None)
     finally:
         signal.alarm(0)
-print(json.dumps({"outputs": outs}))
+print(json.dumps({"outputs": outs}, default=lambda o: {"__nonjson__": type(o).__name__}))
 """
 
 
