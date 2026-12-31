@@ -54,6 +54,15 @@ class Grade11(unittest.TestCase):
             with self.assertRaises(ValueError):
                 grade11.aggregate(p, VERDICTS, K)
 
+    def test_bool_form_verdicts(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sel.json"
+            grade11.freeze(BANKS, p)
+            bools = {t: [all(v) for v in vs] for t, vs in VERDICTS.items()}
+            m = grade11.aggregate(p, bools, K)
+            self.assertEqual(m["false_vetoes"], 1)
+            self.assertEqual(m["C"], 100.0)
+
     def test_task_set_mismatch_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "sel.json"

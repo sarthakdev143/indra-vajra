@@ -26,7 +26,8 @@ def check(tasks_path, suites_path, freeze_path, config_path):
     for t in tasks:
         need(t["anchors"] == [], "011-S bank must be anchor-free")
         need(t["id"] not in DEV and not t["id"].split("/")[-1].isdigit(), "Contaminated id")
-        need(set(t) == {"id", "family", "prompt", "entry", "anchors"}, "Public task leaks answers")
+        need(set(t) == {"id", "family", "prompt", "entry", "signature", "anchors"},
+             "Public task leaks answers")
         s = suites[t["id"]]
         need(len(s["checks"]) >= 36, "Insufficient checks")
         need(s["suite_h"] == fingerprint(s["checks"]), "Suite hash mismatch")

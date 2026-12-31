@@ -503,12 +503,53 @@ FAMILIES += [
 ]
 
 
+SIG = {
+    "zip_add": "a single list [a, b] of two equal-length lists",
+    "dot_product": "a single list [a, b] of two equal-length lists",
+    "interleave": "a single list [a, b] of two lists",
+    "anagram": "a single list [a, b] of two strings",
+    "caesar": "a single list [s, k] of a string and an integer shift",
+    "rotate_left": "a single list [lst, k] of a list and an integer",
+    "chunk": "a single list [lst, n] of a list and a positive integer",
+    "take_while_less": "a single list [lst, t] of a list and a threshold",
+    "window_sum": "a single list [lst, k] of a list and a positive window size",
+    "moving_average": "a single list [lst, k] of a list and a positive window size",
+    "pad_left": "a single list [lst, n, v] of a list, target length and pad value",
+    "repeat_list": "a single list [lst, n] of a list and a non-negative count",
+    "cycle_take": "a single list [lst, n] of a list and a count",
+    "insert_at": "a single list [lst, i, v] of a list, index and value",
+    "swap_positions": "a single list [lst, i, j] of a list and two indices",
+    "split_at": "a single list [lst, i] of a list and an index",
+    "zip_longest_fill": "a single list [a, b, f] of two lists and a fill value",
+    "dict_filter_gt": "a single list [d, t] of a dict and a threshold",
+    "dict_from_lists": "a single list [keys, values] of two equal-length lists",
+    "merge_sum": "a single list [a, b] of two int-valued dicts",
+    "is_subset": "a single list [a, b] of two lists",
+    "set_union": "a single list [a, b] of two lists",
+    "set_intersection": "a single list [a, b] of two lists",
+    "set_difference": "a single list [a, b] of two lists",
+    "set_symdiff": "a single list [a, b] of two lists",
+    "count_sub": "a single list [s, sub] of two strings",
+    "strip_chars": "a single list [s, chars] of two strings",
+    "split_join": "a single list [s, a, b] of three strings",
+    "pad_center": "a single list [s, w, p] of a string, width and pad character",
+    "bsearch": "a single list [arr, t] of a sorted list and a target",
+    "days_in_month": "a single list [m, year] of month number and year",
+    "dow_offset": "a single list [day, offset] of two integers",
+    "hamming": "a single list [a, b] of two non-negative integers",
+    "reverse_bits": "a single list [n, w] of an integer and a bit width",
+    "clamp": "a single list [lst, lo, hi] of a list and two bounds",
+}
+DEFAULT_SIG = "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+
+
 def build_task(fam, seed=41090):
     r = random.Random(seed)
     inputs = list(fam["boundary"]) + fam["gen"](r)
     checks = [dict(check_id=f"c{i:03d}", input=x, expected=fam["ref"](x)) for i, x in enumerate(inputs)]
     return dict(id=f"vajra/011/{fam['family']}", family=fam["family"], prompt=fam["prompt"],
-                entry=fam["entry"], anchors=[], checks=checks,
+                entry=fam["entry"], signature=SIG.get(fam["family"], DEFAULT_SIG),
+                anchors=[], checks=checks,
                 props=[name for name, _ in fam["props"]])
 
 
@@ -531,7 +572,7 @@ def build_bank(seed=41090):
     for fam in FAMILIES:
         t = validate(fam, seed)
         need(t["id"] not in DEV and not t["id"].split("/")[-1].isdigit(), "Contaminated id")
-        tasks.append({k: t[k] for k in ("id", "family", "prompt", "entry", "anchors")})
+        tasks.append({k: t[k] for k in ("id", "family", "prompt", "entry", "signature", "anchors")})
         suites[t["id"]] = dict(checks=t["checks"], props=t["props"],
                                reference_h=sha256(fam["ref"].__code__.co_code).hexdigest(),
                                suite_h=fingerprint(t["checks"]))

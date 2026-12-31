@@ -28,6 +28,10 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def render(t):
+    return CFG["render"].format(prompt=t["prompt"], entry=t["entry"], signature=t["signature"])
+
+
 def main():
     import torch
     import vllm
@@ -39,10 +43,10 @@ def main():
     deadline = None
     if (HERE / "deadline.json").exists():
         deadline = json.loads((HERE / "deadline.json").read_text(encoding="utf-8"))["deadline"]
-    warm = [{"role": "user", "content": t["prompt"]} for t in TASKS[:8]]
+    warm = [{"role": "user", "content": render(t)} for t in TASKS[:8]]
     llm.chat(warm, SamplingParams(temperature=0.0, max_tokens=64),
              chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
-    probe = [{"role": "user", "content": t["prompt"]} for t in TASKS]
+    probe = [{"role": "user", "content": render(t)} for t in TASKS]
     tw = time.time()
     wo = llm.chat(probe, SamplingParams(temperature=0.0, max_tokens=128, ignore_eos=True),
                   chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
@@ -64,7 +68,7 @@ def main():
             continue
         sp = SamplingParams(temperature=a["temperature"], max_tokens=a["max_tokens"], n=a["samples"],
                             top_p=a.get("top_p", 1.0), top_k=a.get("top_k", -1))
-        chats = [[{"role": "user", "content": t["prompt"]}] for t in TASKS]
+        chats = [[{"role": "user", "content": render(t)}] for t in TASKS]
         ta = time.time()
         outs = llm.chat(chats, sp, chat_template_kwargs={"enable_thinking": a["thinking"]},
                         use_tqdm=False)

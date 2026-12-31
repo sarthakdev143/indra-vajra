@@ -59,6 +59,7 @@
     "no_blind_access": true,
     "no_teacher_at_inference": true
   },
-  "bank_fingerprint": "d5970478398ef85f5462137d4aabacc0b7f774e0d13c22c161e718f90ac0841d",
-  "n_tasks": 100
+  "bank_fingerprint": "4c5755bc1b4fb166ad4babf061d72877f760a698bece107af0eae95705ccb50d",
+  "n_tasks": 100,
+  "render": "{prompt}\n\nImplement a Python function named `{entry}` taking {signature}. Return the result; do not read input, print, or include examples. Output only one ```python code block containing the function."
 }

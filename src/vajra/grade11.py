@@ -24,7 +24,7 @@ def aggregate(selections_path, verdicts, k_by_task):
     need(set(verdicts) == set(sel["selections"]) == set(k_by_task), "Task set mismatch")
     tasks, veto, override = [], 0, 0
     for tid in sorted(sel["selections"]):
-        grades = [all(v) for v in verdicts[tid]]
+        grades = [(v if type(v) is bool else all(v)) for v in verdicts[tid]]
         s = sel["selections"][tid]
         need(len(grades) >= k_by_task[tid], "Verdicts shorter than K")
         tasks.append(dict(greedy=0, selected=s, grades=grades, k=k_by_task[tid]))
