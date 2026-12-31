@@ -6,7 +6,8 @@ Research on a single laptop-runnable "cognitive core" that solves unfamiliar pro
 |---|---|---|
 | 009 Stage 1 · Q4 · HumanEval+ 0–139 | Greedy 118 → Verify-K 126 → repair 126 / 140 | +10 rescues, −2 regressions; search with extra compute, not better weights |
 | 009 Stage 2–3 · BF16 · 40 MBPP tasks | Base 32 → LoRA 27 / 40 | −12.5 pp. Custom, example-visible scoring. **Rejected** |
-| 010 · development | No model result | Local checks only. Live isolated controls and public prompt review outstanding |
+| 010 · MBPP+ development, both suites | Pinned base 24 → 009 adapter 20 / 40 | 0 rescued, 4 lost; **rejected**. [Isolated score](reports/010/README.md) |
+| 011 · base-only diagnostic | Clean subset: greedy 55/65, selector 55/65, best-of-K 60/65 | [Search-first protocol + results](experiments/011/README.md) · [Trace contract](experiments/011/trace-v2.md). 35 multi-arg families protocol-invalid under old render; not capability evidence. No training |
 
 Start at [GOAL.md](GOAL.md). See the [experiment registry](experiments/registry.json), [performance table and rules](docs/indra_vajra_handoff.md), [research audit](reports/009/README.md), [roadmap](docs/roadmap.md) and [010 operating procedure](experiments/010/README.md).
 
@@ -29,7 +30,7 @@ GitHub Actions runs two workflows (`.github/workflows/`):
 - **CI** (`ci.yml`, on push/PR): compiles tracked Python, validates the experiment registry and frozen config, and shell-checks the worker launcher. These are public-safe checks only.
 - **Exp10 smoke controls** (`exp10-smoke.yml`, manual `workflow_dispatch`): the gated first external action of Experiment 010. It builds the isolated CPU evaluator image on a disposable runner and runs the offline reference/empty controls, exporting the five-file control bundle (and a best-effort saved image) as artifacts.
 
-The **full acceptance gate** — 42-file rollback, restored-kit audit, 31 tests and the mask check — runs **locally** via `python -B tools/verify.py`, because it requires private research files (archive, datasets, evidence, pinned tokenizer) that are intentionally never committed. See `.gitignore` for the repository boundary.
+The **full acceptance gate** — 42-file rollback, restored-kit audit, recorded mask fingerprint and current tests — runs **locally** via `python -B tools/verify.py`, because it requires private research files that are intentionally never committed. `python -B tools/check_masks.py` separately recomputes the historical tokenizer check. Neither validates a future 011 corpus.
 
 ## Layout
 

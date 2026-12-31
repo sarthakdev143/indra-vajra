@@ -179,5 +179,29 @@ scaffold `tools/run011s.py` (gitignored, not live-tested). **Live worker control
 id `dev11-check-001`): rebuild + preflight fingerprint bind + `all_pass=True` over 100 tasks /
 3600 checks. Selection-evidence chain complete: `probes.py` (spec-derived inputs + metamorphic
 properties, distinct seed from the suite) → `search.select` → `grade11.freeze` (write-once) →
-post-hoc `grade11.aggregate` (G/C/S + vetoes/overrides). Only remaining gate: an authorized
-MI300X lease for the batched generation.
+post-hoc `grade11.aggregate` (G/C/S + vetoes/overrides). The first batched generation lease was
+consumed on 2026-12-31; its grading results are below.
+
+## Diagnostic results · dev11-s-001, grading 006 (2026-12-31)
+
+The 1400 candidates from the second lease were re-graded with the fixed harness (unambiguous
+render, stop-reason acceptance, type-guarded total properties, fail-closed sandbox, total
+serialization, fingerprint clusters). Public probe evidence first, selections frozen and sealed
+(`10c91a7a…`), then independent grading of every candidate bound to that seal (CI run
+`52991142052`, success). Report: ignored-local `vajra_mi300x_out/dev11-s-001/report.json`.
+
+| Cohort | n | G | C | S | Headroom | Regret | Delivered | False vetoes | Overrides |
+|---|---|---|---|---|---|---|---|---|---|
+| All tasks | 100 | 58% | 84% | 75% | 26 pp | 9 pp | 17 pp | 0 | 17 |
+| Unambiguous-interface subset | 65 | 55/65 (84.6%) | 60/65 (92.3%) | 55/65 (84.6%) | 5 tasks (7.7 pp) | 7.7 pp | 0 | 0 | 0 |
+
+**35 tasks belong to multi-arg families whose generation was protocol-invalid under the old
+render** (missing interface). Their grades are reported for completeness but are not capability
+evidence; the all-task row must not be read as a model score. The 17 successful overrides all
+occurred in that invalid cohort, so the agreement override remains untested on valid data.
+
+On the clean subset the selector delivered nothing: `S = G` while `C − G = 5` tasks. The
+pre-registered decision rule applies — *"If C4 rises but S4 does not, study selection on the
+cached bank instead"* — so the next step is prefix-only selector analysis of those 5 rescuable
+misses, not a weight experiment. A corrected-render full-bank generation still needs one
+authorized lease to validate the 35 invalid families. No training, no promotion.
