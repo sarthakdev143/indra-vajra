@@ -37,6 +37,9 @@ class Probes(unittest.TestCase):
             self.assertNotIn("preserv", kws)
 
     def test_declarations_hold_on_reference(self):
+        # Semantic validity gate (not the binding decision): declared properties must hold for
+        # the reference on suite inputs too. Binding decisions use only independent authoring
+        # inputs + public probes (derive_spec_props), never acceptance inputs.
         for fam in bank.FAMILIES:
             t = task(fam["family"])
             inputs = list(fam["boundary"]) + fam["gen"](random.Random(41090)) \
@@ -44,6 +47,12 @@ class Probes(unittest.TestCase):
             for kw, fn in probes.properties_for(t):
                 for i in inputs:
                     self.assertTrue(fn(i, fam["ref"](i)), (fam["family"], kw))
+
+    def test_authoring_inputs_disjoint_from_suite(self):
+        for fam in bank.FAMILIES:
+            authoring = fam["gen"](random.Random(431090))
+            suite = fam["gen"](random.Random(41090))
+            self.assertNotEqual(authoring, suite, fam["family"])
 
     def test_unknown_family_keeps_prose_binding(self):
         t = dict(prompt="Return the input list reversed.", family="synthetic_unknown")

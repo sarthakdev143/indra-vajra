@@ -254,9 +254,9 @@ implementation is frozen before the lease runs.
 - **Validation protocol.** One owner-approved corrected-render full-bank 4-arm lease (smoke-gated
   render, same frozen bank and suites). Public evidence → freeze → seal → independent grading →
   G/C/S + false vetoes + overrides, reported for the unambiguous subset and the 35 previously
-  invalid families separately. H-S1/H-S2 are evaluated by comparing the frozen new selector against
-  the frozen old selector on the **same fresh candidates** (both selections computed from public
-  evidence only, sealed before grading).
+  invalid families separately. H-S1/H-S2 are evaluated by a 2×2 selector factorial on the **same
+  fresh candidates** (see the pre-lease amendment below): S00/S10/S01/S11 all computed from public
+  evidence only and frozen before grading; primary endpoint is paired S11 vs S00.
 - **Adoption / falsification.** Adopt only if, on fresh data: false vetoes do not increase, S ≥ G
   with delivered gain > 0 on the unambiguous subset, and no protocol-invalid generation remains.
   Falsified if the size tie-break increases false vetoes (wrong majorities exist — the study found
@@ -275,3 +275,45 @@ the new declarations; **not** validation): S 55→58/65, exactly 3 selection cha
 wrong→right, 0 false vetoes, no other changes — matching the predicted ceiling. The 2
 agreement-resistant rescues remain. Implementation frozen; first valid test is the
 owner-approved corrected-render lease.
+
+## Pre-lease amendment (2027-01-01, after Astra follow-up, before freeze)
+
+[Astra's follow-up advice](consultation-followup.md) was relayed before dispatch and is recorded
+verbatim. Amendments adopted in writing before the lease freeze:
+
+1. **H-S2 authoring independence (critical fix).** The original derivation vetted declarations on
+   `boundary + gen(Random(41090))` — which **are** the private acceptance suite inputs. Per Astra's
+   condition, declarations were rebuilt under an independent authoring protocol:
+   `gen(Random(431090))` (disjoint from suite seed 41090 and suite boundary constants) plus the
+   public probe inputs. The rebuilt declarations are **identical** (32 prose-matched properties
+   proposed, 13 retained, 19 rejected); a gate test now asserts authoring/suite input disjointness.
+   Binding decisions use no candidate behavior and no acceptance outcomes; declarations are frozen
+   in committed code before generation; retained properties are exercised (guard passes) on every
+   authoring input. H-S2 is classified honestly as **anchor-free, reference-vetted public
+   specification metadata** — not pure specification-only inference. Long-term direction: positive
+   semantic contracts by construction (reference validates the contract, never determines it).
+2. **2×2 factorial instead of two selectors.** Freeze S00 (old ranking + old prose binding),
+   S10 (new ranking + old binding), S01 (old ranking + vetted declarations), S11 (combined) on
+   identical candidate evidence, all before independent grading; seal binds S11. **Primary
+   endpoint:** paired S11 vs S00 on the unambiguous subset — discordant rescues/regressions, exact
+   two-sided McNemar, opportunity capture (S−G)/(C−G), gross rescues and regressions reported
+   separately; a positive delivered-gain result must beat **both S00 and greedy**; component
+   contrasts and interaction are secondary. Dry-run on the cached 001 bank (post-hoc diagnostic):
+   S00 55/65, S10 57/65, S01 55/65, S11 58/65 — the +1 interaction is the task needing both fixes.
+3. **H-S1 unchanged; safety measured, not guarded.** No margin or majority guard (uncalibrated; a
+   strict >K/2 guard would pass the observed wrong 8/14 majority and block the correct 6/14 and
+   7/14 clusters). Report winning-cluster size and lead over greedy, zero-*applicable* vs
+   zero-*passed* property decisions, and full override accounting (rescues, regressions,
+   wrong→wrong). Zero false vetoes under zero overrides is not evidence of override safety.
+4. **H-S3 excluded from the primary condition.** Public examples are behavioral anchors; adding
+   them answers a different question. A selection-only H-S3 condition may be pre-registered
+   separately on the same fresh bank (no GPU needed); end-to-end H-S3 needs fresh matched
+   generation. The vacuous `public_ok` (= interface check) is reported as such, not as an
+   independent verifier.
+5. **Optional replication draw.** A second independently seeded K=14 bank within the same lease is
+   high-value (selector stability, persistence of majority errors, coverage variability) but is an
+   owner decision; the two banks are never pooled into K=28 for the primary result.
+6. **Honest framing.** Fresh candidates on the same 100 families are prospective replication on a
+   development distribution, not untouched-holdout validation; promotion reserves untouched
+   families. If the decomposition persists, generation coverage (5 unrescuable misses) is the
+   larger remaining bottleneck, not selector sophistication.

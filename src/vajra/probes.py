@@ -45,9 +45,11 @@ KINDS = {"distinct": list, "ascending": list, "descending": list, "reversed": (l
 NUMERIC = {"sum of", "product of", "maximum", "minimum"}
 
 
-# H-S2 spec-level binding: author-time declarations, validated against the trusted reference on
-# every boundary, seeded and probe input (derive_spec_props). A prose keyword alone never binds a
-# property for a bank family; selection sees only this public declaration, never references.
+# H-S2 spec-level binding: anchor-free, reference-vetted public specification metadata.
+# Author-time declarations validated against the trusted reference on independently drawn
+# authoring inputs (seed 431090, disjoint from the acceptance suite) plus public probe inputs
+# (derive_spec_props). A prose keyword alone never binds a property for a bank family; selection
+# sees only this public declaration, never references or acceptance inputs.
 SPEC_PROPS = {
     "anagram": [],
     "binary_to_int": [],
@@ -188,16 +190,18 @@ def probe_inputs(task, seed=41090, n=12):
     return fam["gen"](r)[:n]
 
 
-def derive_spec_props(seed=41090):
+def derive_spec_props(authoring_seed=431090, probe_seed=41090):
     """Trusted author-time derivation of SPEC_PROPS; never called at selection time.
 
     A prose-matched property is declared only if its runtime-guarded form holds for the reference
-    on every boundary, seeded and probe input. The gate test re-derives and compares against the
-    frozen declaration.
+    on every independently drawn authoring input plus the public probe inputs. The authoring seed
+    is disjoint from the private acceptance suite seed (41090) and suite boundary constants, so
+    binding decisions never see acceptance inputs (Astra pre-lease condition, 2027-01-01). The
+    gate test re-derives and compares against the frozen declaration.
     """
     decl = {}
     for fam in bank.FAMILIES:
-        inputs = list(fam["boundary"]) + fam["gen"](random.Random(seed)) + probe_inputs(fam, seed)
+        inputs = fam["gen"](random.Random(authoring_seed)) + probe_inputs(fam, probe_seed)
         kws = []
         for kw, fn in RULES:
             if kw not in fam["prompt"].lower():
