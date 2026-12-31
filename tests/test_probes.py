@@ -1,5 +1,6 @@
 """011-S probe/property fixtures. No model, benchmark, execution or device use."""
 from pathlib import Path
+import random
 import sys
 import unittest
 
@@ -21,10 +22,32 @@ class Probes(unittest.TestCase):
         self.assertIn("ascending", kws)
 
     def test_properties_type_guarded(self):
-        for kw, fn in probes.properties_for(task("sum_squares")):
+        for kw, fn in probes.properties_for(task("sum_list")):
             self.assertFalse(fn(5, 14))
         rev = dict(probes.properties_for(task("reverse")))["reversed"]
         self.assertTrue(rev([1, 2], [2, 1]))
+
+    def test_spec_props_match_derivation(self):
+        self.assertEqual(probes.SPEC_PROPS, probes.derive_spec_props())
+
+    def test_preserv_dropped_where_semantically_invalid(self):
+        for fam in ("rot13", "title_case", "group_lengths", "group_parity",
+                    "partition_parity", "stable_sort"):
+            kws = [kw for kw, _ in probes.properties_for(task(fam))]
+            self.assertNotIn("preserv", kws)
+
+    def test_declarations_hold_on_reference(self):
+        for fam in bank.FAMILIES:
+            t = task(fam["family"])
+            inputs = list(fam["boundary"]) + fam["gen"](random.Random(41090)) \
+                + probes.probe_inputs(t)
+            for kw, fn in probes.properties_for(t):
+                for i in inputs:
+                    self.assertTrue(fn(i, fam["ref"](i)), (fam["family"], kw))
+
+    def test_unknown_family_keeps_prose_binding(self):
+        t = dict(prompt="Return the input list reversed.", family="synthetic_unknown")
+        self.assertIn("reversed", [kw for kw, _ in probes.properties_for(t)])
 
     def test_properties_total_over_all_families(self):
         for fam in bank.FAMILIES:

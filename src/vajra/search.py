@@ -33,7 +33,9 @@ def select(cands, trace_judge=None):
         c = cands[rep]
         if c["props_passed"] < c["props_total"]:
             continue
-        scored.append((len(members) * c["unit_passed"], key, members, c["vector"]))
+        # (score, size): agreement size breaks score ties; on zero-property tasks every score
+        # is 0, so size is the only ranking signal (H-S1).
+        scored.append(((len(members) * c["unit_passed"], len(members)), key, members, c["vector"]))
     if not scored:
         return 0 if survives(cands[0]) else None
     best = max(s[0] for s in scored)

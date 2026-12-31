@@ -236,13 +236,21 @@ implementation is frozen before the lease runs.
   0 false vetoes, no other selection changes.
 - **H-S2 — spec-level property binding.** Prose keywords no longer bind properties directly for
   bank families. Each family carries an author-time declaration: a prose-matched property is
-  declared only if it holds for the trusted reference on **every** boundary and seeded input
-  (validated in trusted author code, exactly like suite validation). The declaration is a frozen
-  per-family keyword list re-derived and checked by a gate test; selection uses only the public
-  declaration, never references or answers. The public task export is unchanged, so the frozen bank
-  fingerprint, freeze record, config and preflight are untouched. Expected effect: `preserv`
-  remains bound for `stable_sort` and is dropped for the 5 families where "preserving …" is
-  incidental (regrouped or transformed outputs).
+  declared only if its **runtime-guarded** form holds for the trusted reference on **every**
+  boundary, seeded and probe input (validated in trusted author code, exactly like suite
+  validation). The declaration is a frozen per-family keyword list re-derived and checked by a
+  gate test; selection uses only the public declaration, never references or answers. The public
+  task export is unchanged, so the frozen bank fingerprint, freeze record, config and preflight
+  are untouched.
+  *Correction (2027-01-01, derivation before implementation):* the original prediction that
+  `preserv` would remain bound for `stable_sort` was **wrong** — sorting reorders elements, so the
+  order-preserving subsequence property is invalid there too (the study's "valid for 1 of 6" was an
+  artifact of 12 probe draws that did not expose it; a boundary case fails). `preserv` is dropped
+  for all 6 prose-matching families. The guarded derivation also drops 13 further mis-bindings
+  across 13 families (`sum of` on digit_sum/sum_squares/zip_add/dict_values_sum, `product of` on
+  dot_product, `maximum` on running_max, `distinct` on the 4 set-op families, `ascending` on
+  bsearch/primes_below/dict_keys_sorted — the latter two fail the list type-guard at runtime).
+  19 removals total; no declaration adds a property that prose did not match.
 - **Validation protocol.** One owner-approved corrected-render full-bank 4-arm lease (smoke-gated
   render, same frozen bank and suites). Public evidence → freeze → seal → independent grading →
   G/C/S + false vetoes + overrides, reported for the unambiguous subset and the 35 previously
@@ -255,3 +263,15 @@ implementation is frozen before the lease runs.
   an 8/14 wrong majority) or the declarations drop properties that were semantically valid.
 - **Integrity.** Prefix isolation unchanged; grades never feed selection; no promotion from the
   diagnostic set; the 011 development bank never enters ingestion.
+
+## Implementation status (2027-01-01)
+
+H-S1/H-S2 implemented behind the test gate (`search.py` score tuple; `probes.py` `SPEC_PROPS` +
+`derive_spec_props` + shared `_guarded`); 105 local tests pass, including a gate test that
+re-derives the declarations and a gate test that every declared property holds for the reference
+on all inputs. The public worker needs no change (it calls `properties_for`). Post-hoc diagnostic
+of the implemented selector on the cached clean subset (restriction of cached property verdicts to
+the new declarations; **not** validation): S 55→58/65, exactly 3 selection changes, all
+wrong→right, 0 false vetoes, no other changes — matching the predicted ceiling. The 2
+agreement-resistant rescues remain. Implementation frozen; first valid test is the
+owner-approved corrected-render lease.

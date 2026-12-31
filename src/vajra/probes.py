@@ -45,26 +45,140 @@ KINDS = {"distinct": list, "ascending": list, "descending": list, "reversed": (l
 NUMERIC = {"sum of", "product of", "maximum", "minimum"}
 
 
+# H-S2 spec-level binding: author-time declarations, validated against the trusted reference on
+# every boundary, seeded and probe input (derive_spec_props). A prose keyword alone never binds a
+# property for a bank family; selection sees only this public declaration, never references.
+SPEC_PROPS = {
+    "anagram": [],
+    "binary_to_int": [],
+    "bsearch": [],
+    "c_to_f": [],
+    "caesar": [],
+    "char_counts": [],
+    "chunk": ['chunks'],
+    "clamp": [],
+    "collapse_runs": [],
+    "collatz": [],
+    "compress_spaces": [],
+    "concat_lists": [],
+    "count_bits": [],
+    "count_sub": [],
+    "count_vowels": [],
+    "cumulative_sum": [],
+    "cycle_take": [],
+    "days_in_month": [],
+    "dedup_order": ['distinct', 'first-occurrence'],
+    "dedup_sorted": ['distinct', 'ascending'],
+    "dict_filter_gt": [],
+    "dict_from_lists": [],
+    "dict_keys_sorted": [],
+    "dict_map_values": [],
+    "dict_values_sum": [],
+    "differences": [],
+    "digit_sum": [],
+    "dot_product": [],
+    "dow_offset": [],
+    "enumerate_pairs": [],
+    "extract_digits": [],
+    "f_to_c": [],
+    "factorial": [],
+    "fib": [],
+    "filter_positive": [],
+    "flatten_one": [],
+    "gcd": [],
+    "gray_code": [],
+    "group_lengths": [],
+    "group_parity": [],
+    "hamming": [],
+    "index_of_all": ['ascending'],
+    "insert_at": [],
+    "int_to_binary": [],
+    "int_to_roman": [],
+    "interleave": [],
+    "invert_dict": [],
+    "is_leap": [],
+    "is_numeric": [],
+    "is_power_two": [],
+    "is_subset": [],
+    "km_to_miles": [],
+    "max_list": ['maximum'],
+    "mean": [],
+    "median": [],
+    "merge_sum": [],
+    "min_list": ['minimum'],
+    "mode": [],
+    "moving_average": [],
+    "next_power_two": [],
+    "normalize_minmax": [],
+    "pad_center": [],
+    "pad_left": [],
+    "palindrome": [],
+    "partition_parity": [],
+    "primes_below": [],
+    "product_list": ['product of'],
+    "remove_value": [],
+    "repeat_list": [],
+    "replace_value": [],
+    "reverse": ['reversed'],
+    "reverse_bits": [],
+    "reverse_words": [],
+    "rle_decode": [],
+    "rle_encode": [],
+    "roman_to_int": [],
+    "rot13": [],
+    "rotate_left": [],
+    "round_half_up": [],
+    "running_max": [],
+    "set_difference": [],
+    "set_intersection": [],
+    "set_symdiff": [],
+    "set_union": [],
+    "sort_desc": ['descending'],
+    "split_at": [],
+    "split_join": [],
+    "stable_sort": ['ascending'],
+    "strip_chars": [],
+    "sum_list": ['sum of'],
+    "sum_squares": [],
+    "swap_positions": [],
+    "swapcase": [],
+    "take_while_less": [],
+    "title_case": [],
+    "transpose": [],
+    "triangular": [],
+    "window_sum": [],
+    "zip_add": [],
+    "zip_longest_fill": [],
+}
+
+
+def _guarded(kw, fn):
+    kind = KINDS[kw]
+
+    def safe(i, o):
+        if not isinstance(i, kind):
+            return False
+        if kw in NUMERIC and not all(isinstance(v, (int, float)) for v in i):
+            return False
+        if kw == "chunks" and not (len(i) == 2 and isinstance(i[0], list)):
+            return False
+        try:
+            return bool(fn(i, o))
+        except Exception:
+            return False
+    return safe
+
+
 def properties_for(task):
     prompt = task["prompt"].lower()
+    declared = SPEC_PROPS.get(task.get("family"))
     out = []
     for kw, fn in RULES:
         if kw not in prompt:
             continue
-        kind = KINDS[kw]
-
-        def safe(i, o, fn=fn, kind=kind, kw=kw):
-            if not isinstance(i, kind):
-                return False
-            if kw in NUMERIC and not all(isinstance(v, (int, float)) for v in i):
-                return False
-            if kw == "chunks" and not (len(i) == 2 and isinstance(i[0], list)):
-                return False
-            try:
-                return bool(fn(i, o))
-            except Exception:
-                return False
-        out.append((kw, safe))
+        if declared is not None and kw not in declared:
+            continue
+        out.append((kw, _guarded(kw, fn)))
     return out
 
 
@@ -72,6 +186,27 @@ def probe_inputs(task, seed=41090, n=12):
     fam = next(f for f in bank.FAMILIES if f["family"] == task["family"])
     r = random.Random(seed + 1000)
     return fam["gen"](r)[:n]
+
+
+def derive_spec_props(seed=41090):
+    """Trusted author-time derivation of SPEC_PROPS; never called at selection time.
+
+    A prose-matched property is declared only if its runtime-guarded form holds for the reference
+    on every boundary, seeded and probe input. The gate test re-derives and compares against the
+    frozen declaration.
+    """
+    decl = {}
+    for fam in bank.FAMILIES:
+        inputs = list(fam["boundary"]) + fam["gen"](random.Random(seed)) + probe_inputs(fam, seed)
+        kws = []
+        for kw, fn in RULES:
+            if kw not in fam["prompt"].lower():
+                continue
+            guarded = _guarded(kw, fn)
+            if all(guarded(x, fam["ref"](x)) for x in inputs):
+                kws.append(kw)
+        decl[fam["family"]] = kws
+    return decl
 
 
 def candidate_records(meta, vectors, prop_pass):

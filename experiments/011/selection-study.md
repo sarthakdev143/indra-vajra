@@ -13,16 +13,20 @@ Baseline: G 55/65, C 60/65, S 55/65 — 10 greedy misses, 5 rescuable, 0 false v
 
 1. **Public gates never filtered a wrong greedy.** All 10 independently-wrong greedy candidates
    survived stop-reason, interface and public-example checks; no independently-correct candidate
-   was rejected at any public gate. The public examples are too weak to separate right from wrong
-   greedy on this subset.
+   was rejected at any public gate. *(Correction, 2027-01-01: the worker's `public_ok` is identical
+   to the interface check — there are no public input/output examples at all, so this gate is
+   vacuous rather than merely weak. Candidate H-S3 for a later pass.)*
 2. **Property coverage is sparse.** 44/65 tasks bind **zero** spec-derived properties (21 bind ≥1).
    The cluster score is `size × property-passes`, so on zero-property tasks every cluster scores 0,
    all clusters tie, and the greedy-preference tie-break always wins. Agreement size is annihilated
    exactly where it is the only available evidence.
 3. **Keyword over-binding of properties.** The `preserv` (output-is-subsequence) rule binds on 6/65
-   tasks through incidental "preserving …" wording in prompts; it is semantically valid for only 1
-   of the 6. On the other 5 it rejects every candidate (correct ones included), no cluster remains
-   eligible, and the selector falls back to greedy. 14/65 tasks overall took that fallback path.
+   tasks through incidental "preserving …" wording in prompts. *(Correction, 2027-01-01: it is
+   semantically valid for **none** of the 6 — sorting reorders elements, so `stable_sort` fails the
+   order-preserving subsequence property on a boundary case; the original "valid for 1" was an
+   artifact of 12 probe draws.)* On 5 of the 6 it rejects every candidate (correct ones included),
+   no cluster remains eligible, and the selector falls back to greedy. 14/65 tasks overall took
+   that fallback path.
 4. **Decomposition of the 5 rescuable misses:** 3 lost on zero-score ties with an eligible correct
    cluster present; 2 lost to the false property binding above; 0 lost at public gates.
 
@@ -64,3 +68,13 @@ Recommended hypotheses to **pre-register** for the next corrected-render lease (
   re-tests the agreement override on valid data.
 
 Reproduce: `python -B tools/study011s.py` (private tool; reads ignored-local evidence only).
+
+## Addendum (2027-01-01): pre-registered and implemented
+
+H-S1/H-S2 were pre-registered and implemented behind the test gate the same day (see the
+[follow-up README](README.md#pre-registration--h-s1--h-s2-2027-01-01-before-implementation)).
+The guarded author-time derivation dropped 19 mis-bindings across 19 families (the 6 `preserv`
+cases plus 13 others, including two properties that could never pass their runtime type-guard).
+Post-hoc diagnostic of the implemented selector on this cached subset — **not** validation:
+S 55→58/65, exactly 3 selection changes (all wrong→right), 0 false vetoes, no other changes.
+First valid test awaits the owner-approved corrected-render lease.

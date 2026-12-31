@@ -31,6 +31,20 @@ class Search(unittest.TestCase):
         bank = [cand(["a"]), cand(["b"])]
         self.assertEqual(search.select(bank), 0)
 
+    def test_zero_property_tie_larger_cluster_wins(self):
+        bank = [cand(["a"], unit=0, pp=0, pt=0), cand(["b"], unit=0, pp=0, pt=0),
+                cand(["b"], unit=0, pp=0, pt=0)]
+        self.assertEqual(search.select(bank), 1)
+
+    def test_zero_property_equal_size_tie_prefers_greedy(self):
+        bank = [cand(["a"], unit=0, pp=0, pt=0), cand(["b"], unit=0, pp=0, pt=0)]
+        self.assertEqual(search.select(bank), 0)
+
+    def test_property_score_dominates_size(self):
+        bank = [cand(["a"], unit=1), cand(["b"], unit=0, pp=0, pt=0),
+                cand(["b"], unit=0, pp=0, pt=0), cand(["b"], unit=0, pp=0, pt=0)]
+        self.assertEqual(search.select(bank), 0)
+
     def test_trace_judge_tie_break(self):
         bank = [cand(["a"]), cand(["b"])]
         self.assertEqual(search.select(bank, trace_judge=lambda vecs: ["b"]), 1)
