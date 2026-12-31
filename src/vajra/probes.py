@@ -42,6 +42,9 @@ KINDS = {"distinct": list, "ascending": list, "descending": list, "reversed": (l
          "maximum": list, "minimum": list, "chunks": list, "palindrome": str}
 
 
+NUMERIC = {"sum of", "product of", "maximum", "minimum"}
+
+
 def properties_for(task):
     prompt = task["prompt"].lower()
     out = []
@@ -49,7 +52,19 @@ def properties_for(task):
         if kw not in prompt:
             continue
         kind = KINDS[kw]
-        out.append((kw, lambda i, o, fn=fn, kind=kind: isinstance(i, kind) and bool(fn(i, o))))
+
+        def safe(i, o, fn=fn, kind=kind, kw=kw):
+            if not isinstance(i, kind):
+                return False
+            if kw in NUMERIC and not all(isinstance(v, (int, float)) for v in i):
+                return False
+            if kw == "chunks" and not (len(i) == 2 and isinstance(i[0], list)):
+                return False
+            try:
+                return bool(fn(i, o))
+            except Exception:
+                return False
+        out.append((kw, safe))
     return out
 
 

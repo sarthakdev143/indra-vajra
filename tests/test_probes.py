@@ -26,6 +26,14 @@ class Probes(unittest.TestCase):
         rev = dict(probes.properties_for(task("reverse")))["reversed"]
         self.assertTrue(rev([1, 2], [2, 1]))
 
+    def test_properties_total_over_all_families(self):
+        for fam in bank.FAMILIES:
+            t = next(x for x in bank.build_bank()["tasks"] if x["family"] == fam["family"])
+            inputs = probes.probe_inputs(t)
+            for kw, fn in probes.properties_for(t):
+                for i in inputs:
+                    fn(i, fam["ref"](i))
+
     def test_probe_inputs_distinct_from_suite(self):
         t = task("dedup_order")
         pi = probes.probe_inputs(t)
