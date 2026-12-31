@@ -5,7 +5,7 @@
     "family": "dedup_order",
     "id": "vajra/011/dedup_order",
     "prompt": "Return the distinct elements of the input list in first-occurrence order.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -13,7 +13,7 @@
     "family": "dedup_sorted",
     "id": "vajra/011/dedup_sorted",
     "prompt": "Return the distinct elements of the input list in ascending order.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -21,7 +21,7 @@
     "family": "stable_sort",
     "id": "vajra/011/stable_sort",
     "prompt": "Stably sort a list of [key, value] pairs by key ascending, preserving input order for equal keys.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -29,7 +29,7 @@
     "family": "reverse",
     "id": "vajra/011/reverse",
     "prompt": "Return the input list reversed.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -37,7 +37,7 @@
     "family": "rotate_left",
     "id": "vajra/011/rotate_left",
     "prompt": "Rotate the list left by k positions (k may exceed length; empty list stays empty).",
-    "signature": "a single list [lst, k] of a list and an integer"
+    "signature": "a list of a list and an integer; unpack as lst, k = x"
   },
   {
     "anchors": [],
@@ -45,7 +45,7 @@
     "family": "chunk",
     "id": "vajra/011/chunk",
     "prompt": "Split the list into consecutive chunks of size n (n>=1); keep a final partial chunk.",
-    "signature": "a single list [lst, n] of a list and a positive integer"
+    "signature": "a list of a list and a positive integer; unpack as lst, n = x"
   },
   {
     "anchors": [],
@@ -53,7 +53,7 @@
     "family": "flatten_one",
     "id": "vajra/011/flatten_one",
     "prompt": "Flatten a list of lists by exactly one level.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -61,7 +61,7 @@
     "family": "interleave",
     "id": "vajra/011/interleave",
     "prompt": "Interleave two lists alternating elements, appending any remainder of the longer list.",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -69,7 +69,7 @@
     "family": "palindrome",
     "id": "vajra/011/palindrome",
     "prompt": "Return True iff the string reads the same forwards and backwards, case-sensitive.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -77,7 +77,7 @@
     "family": "anagram",
     "id": "vajra/011/anagram",
     "prompt": "Return True iff the two strings contain exactly the same characters with the same counts.",
-    "signature": "a single list [a, b] of two strings"
+    "signature": "a list of two strings; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -85,7 +85,7 @@
     "family": "caesar",
     "id": "vajra/011/caesar",
     "prompt": "Shift each ASCII letter forward by k with wraparound within its case; leave other characters unchanged.",
-    "signature": "a single list [s, k] of a string and an integer shift"
+    "signature": "a list of a string and an integer shift; unpack as s, k = x"
   },
   {
     "anchors": [],
@@ -93,7 +93,7 @@
     "family": "title_case",
     "id": "vajra/011/title_case",
     "prompt": "Uppercase the first letter of each space-separated word and lowercase the rest; preserve single spaces.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -101,7 +101,7 @@
     "family": "gcd",
     "id": "vajra/011/gcd",
     "prompt": "Return the greatest common divisor of two non-negative integers (gcd(0,0)=0).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -109,7 +109,7 @@
     "family": "primes_below",
     "id": "vajra/011/primes_below",
     "prompt": "Return the ascending list of primes strictly less than n.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -117,7 +117,7 @@
     "family": "fib",
     "id": "vajra/011/fib",
     "prompt": "Return the n-th Fibonacci number with fib(0)=0 and fib(1)=1.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -125,7 +125,7 @@
     "family": "collatz",
     "id": "vajra/011/collatz",
     "prompt": "Return the number of Collatz steps to reach 1 from n>=1 (even: n/2, odd: 3n+1).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -133,7 +133,7 @@
     "family": "digit_sum",
     "id": "vajra/011/digit_sum",
     "prompt": "Return the sum of the decimal digits of the absolute value of n.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -141,7 +141,7 @@
     "family": "invert_dict",
     "id": "vajra/011/invert_dict",
     "prompt": "Invert a dict with unique string values to {value: key}.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -149,7 +149,7 @@
     "family": "merge_sum",
     "id": "vajra/011/merge_sum",
     "prompt": "Merge two int-valued dicts, summing values for shared keys.",
-    "signature": "a single list [a, b] of two int-valued dicts"
+    "signature": "a list of two int-valued dicts; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -157,7 +157,7 @@
     "family": "group_parity",
     "id": "vajra/011/group_parity",
     "prompt": "Group integers into {'even': [...], 'odd': [...]} preserving input order within each group.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -165,7 +165,7 @@
     "family": "count_vowels",
     "id": "vajra/011/count_vowels",
     "prompt": "Count vowels (a,e,i,o,u) in the string, case-insensitive.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -173,7 +173,7 @@
     "family": "running_max",
     "id": "vajra/011/running_max",
     "prompt": "Return the running maximum of the input list (empty in, empty out).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -181,7 +181,7 @@
     "family": "bsearch",
     "id": "vajra/011/bsearch",
     "prompt": "Return the index of target in the ascending sorted list, or -1 if absent.",
-    "signature": "a single list [arr, t] of a sorted list and a target"
+    "signature": "a list of a sorted list and a target; unpack as arr, t = x"
   },
   {
     "anchors": [],
@@ -189,7 +189,7 @@
     "family": "transpose",
     "id": "vajra/011/transpose",
     "prompt": "Transpose a non-empty rectangular matrix (list of equal-length rows).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -197,7 +197,7 @@
     "family": "sort_desc",
     "id": "vajra/011/sort_desc",
     "prompt": "Return the input list sorted in descending order.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -205,7 +205,7 @@
     "family": "sum_list",
     "id": "vajra/011/sum_list",
     "prompt": "Return the sum of the input list (empty sum is 0).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -213,7 +213,7 @@
     "family": "product_list",
     "id": "vajra/011/product_list",
     "prompt": "Return the product of the input list (empty product is 1).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -221,7 +221,7 @@
     "family": "max_list",
     "id": "vajra/011/max_list",
     "prompt": "Return the maximum of a non-empty input list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -229,7 +229,7 @@
     "family": "min_list",
     "id": "vajra/011/min_list",
     "prompt": "Return the minimum of a non-empty input list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -237,7 +237,7 @@
     "family": "mean",
     "id": "vajra/011/mean",
     "prompt": "Return the arithmetic mean of a non-empty input list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -245,7 +245,7 @@
     "family": "median",
     "id": "vajra/011/median",
     "prompt": "Return the median of a non-empty list (average of the two middle values for even length).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -253,7 +253,7 @@
     "family": "mode",
     "id": "vajra/011/mode",
     "prompt": "Return the most frequent value of a non-empty list; on a tie return the smallest tied value.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -261,7 +261,7 @@
     "family": "cumulative_sum",
     "id": "vajra/011/cumulative_sum",
     "prompt": "Return the running (prefix) sums of the input list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -269,7 +269,7 @@
     "family": "differences",
     "id": "vajra/011/differences",
     "prompt": "Return consecutive differences x[i+1]-x[i] (empty or single input gives empty).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -277,7 +277,7 @@
     "family": "zip_add",
     "id": "vajra/011/zip_add",
     "prompt": "Element-wise sum of two equal-length lists.",
-    "signature": "a single list [a, b] of two equal-length lists"
+    "signature": "a list of two equal-length lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -285,7 +285,7 @@
     "family": "dot_product",
     "id": "vajra/011/dot_product",
     "prompt": "Return the dot product of two equal-length lists.",
-    "signature": "a single list [a, b] of two equal-length lists"
+    "signature": "a list of two equal-length lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -293,7 +293,7 @@
     "family": "clamp",
     "id": "vajra/011/clamp",
     "prompt": "Clamp every element of the list into the inclusive range [lo, hi].",
-    "signature": "a single list [lst, lo, hi] of a list and two bounds"
+    "signature": "a list of a list and two bounds; unpack as lst, lo, hi = x"
   },
   {
     "anchors": [],
@@ -301,7 +301,7 @@
     "family": "normalize_minmax",
     "id": "vajra/011/normalize_minmax",
     "prompt": "Min-max normalize a non-empty list to [0,1]; a constant list maps to all zeros.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -309,7 +309,7 @@
     "family": "filter_positive",
     "id": "vajra/011/filter_positive",
     "prompt": "Keep only elements strictly greater than zero, in order.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -317,7 +317,7 @@
     "family": "partition_parity",
     "id": "vajra/011/partition_parity",
     "prompt": "Return [evens, odds] as two lists preserving input order within each.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -325,7 +325,7 @@
     "family": "take_while_less",
     "id": "vajra/011/take_while_less",
     "prompt": "Return the longest prefix of elements strictly less than t.",
-    "signature": "a single list [lst, t] of a list and a threshold"
+    "signature": "a list of a list and a threshold; unpack as lst, t = x"
   },
   {
     "anchors": [],
@@ -333,7 +333,7 @@
     "family": "collapse_runs",
     "id": "vajra/011/collapse_runs",
     "prompt": "Collapse consecutive duplicate runs to a single occurrence (keep first of each run).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -341,7 +341,7 @@
     "family": "rle_encode",
     "id": "vajra/011/rle_encode",
     "prompt": "Run-length encode the list as [value, count] pairs for consecutive runs.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -349,7 +349,7 @@
     "family": "rle_decode",
     "id": "vajra/011/rle_decode",
     "prompt": "Decode [value, count] run pairs back into the flat list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -357,7 +357,7 @@
     "family": "window_sum",
     "id": "vajra/011/window_sum",
     "prompt": "Return sums of every consecutive window of size k (empty if len<k).",
-    "signature": "a single list [lst, k] of a list and a positive window size"
+    "signature": "a list of a list and a positive window size; unpack as lst, k = x"
   },
   {
     "anchors": [],
@@ -365,7 +365,7 @@
     "family": "moving_average",
     "id": "vajra/011/moving_average",
     "prompt": "Return means of every consecutive window of size k (empty if len<k).",
-    "signature": "a single list [lst, k] of a list and a positive window size"
+    "signature": "a list of a list and a positive window size; unpack as lst, k = x"
   },
   {
     "anchors": [],
@@ -373,7 +373,7 @@
     "family": "pad_left",
     "id": "vajra/011/pad_left",
     "prompt": "Left-pad the list with value v to total length n (truncate from the right if already longer).",
-    "signature": "a single list [lst, n, v] of a list, target length and pad value"
+    "signature": "a list of a list, target length and pad value; unpack as lst, n, v = x"
   },
   {
     "anchors": [],
@@ -381,7 +381,7 @@
     "family": "repeat_list",
     "id": "vajra/011/repeat_list",
     "prompt": "Concatenate n copies of the list (n>=0).",
-    "signature": "a single list [lst, n] of a list and a non-negative count"
+    "signature": "a list of a list and a non-negative count; unpack as lst, n = x"
   },
   {
     "anchors": [],
@@ -389,7 +389,7 @@
     "family": "cycle_take",
     "id": "vajra/011/cycle_take",
     "prompt": "Return the first n elements of the list cycled infinitely (empty list gives empty).",
-    "signature": "a single list [lst, n] of a list and a count"
+    "signature": "a list of a list and a count; unpack as lst, n = x"
   },
   {
     "anchors": [],
@@ -397,7 +397,7 @@
     "family": "enumerate_pairs",
     "id": "vajra/011/enumerate_pairs",
     "prompt": "Return [index, value] pairs with 0-based indices.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -405,7 +405,7 @@
     "family": "index_of_all",
     "id": "vajra/011/index_of_all",
     "prompt": "Return all indices where the value occurs, ascending (empty if absent).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -413,7 +413,7 @@
     "family": "replace_value",
     "id": "vajra/011/replace_value",
     "prompt": "Replace every occurrence of a with b in the list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -421,7 +421,7 @@
     "family": "remove_value",
     "id": "vajra/011/remove_value",
     "prompt": "Remove every occurrence of the value from the list.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -429,7 +429,7 @@
     "family": "insert_at",
     "id": "vajra/011/insert_at",
     "prompt": "Insert value v at index i (i within [0, len]).",
-    "signature": "a single list [lst, i, v] of a list, index and value"
+    "signature": "a list of a list, index and value; unpack as lst, i, v = x"
   },
   {
     "anchors": [],
@@ -437,7 +437,7 @@
     "family": "swap_positions",
     "id": "vajra/011/swap_positions",
     "prompt": "Swap the elements at indices i and j.",
-    "signature": "a single list [lst, i, j] of a list and two indices"
+    "signature": "a list of a list and two indices; unpack as lst, i, j = x"
   },
   {
     "anchors": [],
@@ -445,7 +445,7 @@
     "family": "split_at",
     "id": "vajra/011/split_at",
     "prompt": "Split the list into [prefix, suffix] at index i.",
-    "signature": "a single list [lst, i] of a list and an index"
+    "signature": "a list of a list and an index; unpack as lst, i = x"
   },
   {
     "anchors": [],
@@ -453,7 +453,7 @@
     "family": "concat_lists",
     "id": "vajra/011/concat_lists",
     "prompt": "Concatenate a list of lists into one flat list (one level).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -461,7 +461,7 @@
     "family": "zip_longest_fill",
     "id": "vajra/011/zip_longest_fill",
     "prompt": "Zip two lists into pairs, filling missing positions with f (length = max).",
-    "signature": "a single list [a, b, f] of two lists and a fill value"
+    "signature": "a list of two lists and a fill value; unpack as a, b, f = x"
   },
   {
     "anchors": [],
@@ -469,7 +469,7 @@
     "family": "dict_keys_sorted",
     "id": "vajra/011/dict_keys_sorted",
     "prompt": "Return the dict's keys sorted ascending.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -477,7 +477,7 @@
     "family": "dict_values_sum",
     "id": "vajra/011/dict_values_sum",
     "prompt": "Return the sum of the dict's values (empty is 0).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -485,7 +485,7 @@
     "family": "dict_filter_gt",
     "id": "vajra/011/dict_filter_gt",
     "prompt": "Keep only entries whose value is strictly greater than t.",
-    "signature": "a single list [d, t] of a dict and a threshold"
+    "signature": "a list of a dict and a threshold; unpack as d, t = x"
   },
   {
     "anchors": [],
@@ -493,7 +493,7 @@
     "family": "dict_map_values",
     "id": "vajra/011/dict_map_values",
     "prompt": "Return a new dict with every value doubled.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -501,7 +501,7 @@
     "family": "dict_from_lists",
     "id": "vajra/011/dict_from_lists",
     "prompt": "Build a dict zipping keys to values (equal length).",
-    "signature": "a single list [keys, values] of two equal-length lists"
+    "signature": "a list of two equal-length lists (keys, values); unpack as keys, values = x"
   },
   {
     "anchors": [],
@@ -509,7 +509,7 @@
     "family": "char_counts",
     "id": "vajra/011/char_counts",
     "prompt": "Return a dict of character counts for the string.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -517,7 +517,7 @@
     "family": "group_lengths",
     "id": "vajra/011/group_lengths",
     "prompt": "Group strings by length into [length, [strings]] pairs sorted by length, preserving order within each group.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -525,7 +525,7 @@
     "family": "set_union",
     "id": "vajra/011/set_union",
     "prompt": "Return the sorted union of two lists (distinct).",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -533,7 +533,7 @@
     "family": "set_intersection",
     "id": "vajra/011/set_intersection",
     "prompt": "Return the sorted intersection of two lists (distinct).",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -541,7 +541,7 @@
     "family": "set_difference",
     "id": "vajra/011/set_difference",
     "prompt": "Return the sorted elements of the first list not in the second (distinct).",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -549,7 +549,7 @@
     "family": "set_symdiff",
     "id": "vajra/011/set_symdiff",
     "prompt": "Return the sorted symmetric difference of two lists (distinct).",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -557,7 +557,7 @@
     "family": "is_subset",
     "id": "vajra/011/is_subset",
     "prompt": "Return True iff every element of the first list is in the second.",
-    "signature": "a single list [a, b] of two lists"
+    "signature": "a list of two lists; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -565,7 +565,7 @@
     "family": "reverse_words",
     "id": "vajra/011/reverse_words",
     "prompt": "Reverse the order of space-separated words (single spaces).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -573,7 +573,7 @@
     "family": "count_sub",
     "id": "vajra/011/count_sub",
     "prompt": "Count non-overlapping occurrences of the substring in the string.",
-    "signature": "a single list [s, sub] of two strings"
+    "signature": "a list of two strings; unpack as s, sub = x"
   },
   {
     "anchors": [],
@@ -581,7 +581,7 @@
     "family": "strip_chars",
     "id": "vajra/011/strip_chars",
     "prompt": "Strip any of the given characters from both ends of the string.",
-    "signature": "a single list [s, chars] of two strings"
+    "signature": "a list of two strings; unpack as s, chars = x"
   },
   {
     "anchors": [],
@@ -589,7 +589,7 @@
     "family": "split_join",
     "id": "vajra/011/split_join",
     "prompt": "Split on separator a and rejoin with separator b.",
-    "signature": "a single list [s, a, b] of three strings"
+    "signature": "a list of three strings; unpack as s, a, b = x"
   },
   {
     "anchors": [],
@@ -597,7 +597,7 @@
     "family": "is_numeric",
     "id": "vajra/011/is_numeric",
     "prompt": "Return True iff the string is non-empty and all characters are digits.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -605,7 +605,7 @@
     "family": "pad_center",
     "id": "vajra/011/pad_center",
     "prompt": "Center the string to width w with pad char p (extra pad on the right for odd gaps).",
-    "signature": "a single list [s, w, p] of a string, width and pad character"
+    "signature": "a list of a string, width and pad character; unpack as s, w, p = x"
   },
   {
     "anchors": [],
@@ -613,7 +613,7 @@
     "family": "swapcase",
     "id": "vajra/011/swapcase",
     "prompt": "Swap the case of every ASCII letter; leave others unchanged.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -621,7 +621,7 @@
     "family": "rot13",
     "id": "vajra/011/rot13",
     "prompt": "Apply ROT13 to ASCII letters, preserving case; leave others unchanged.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -629,7 +629,7 @@
     "family": "compress_spaces",
     "id": "vajra/011/compress_spaces",
     "prompt": "Collapse runs of whitespace to a single space and strip leading/trailing spaces.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -637,7 +637,7 @@
     "family": "extract_digits",
     "id": "vajra/011/extract_digits",
     "prompt": "Return only the digit characters of the string, in order.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -645,7 +645,7 @@
     "family": "int_to_binary",
     "id": "vajra/011/int_to_binary",
     "prompt": "Return the binary representation of n>=0 without a prefix (0 gives '0').",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -653,7 +653,7 @@
     "family": "binary_to_int",
     "id": "vajra/011/binary_to_int",
     "prompt": "Parse a binary string (no prefix) to an integer.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -661,7 +661,7 @@
     "family": "int_to_roman",
     "id": "vajra/011/int_to_roman",
     "prompt": "Convert an integer 1..3999 to standard subtractive Roman numerals.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -669,7 +669,7 @@
     "family": "roman_to_int",
     "id": "vajra/011/roman_to_int",
     "prompt": "Parse a standard Roman numeral string to an integer.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -677,7 +677,7 @@
     "family": "is_power_two",
     "id": "vajra/011/is_power_two",
     "prompt": "Return True iff n is a positive power of two.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -685,7 +685,7 @@
     "family": "next_power_two",
     "id": "vajra/011/next_power_two",
     "prompt": "Return the smallest power of two >= n (n>=1).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -693,7 +693,7 @@
     "family": "factorial",
     "id": "vajra/011/factorial",
     "prompt": "Return n! for n>=0 (0! = 1).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -701,7 +701,7 @@
     "family": "triangular",
     "id": "vajra/011/triangular",
     "prompt": "Return the n-th triangular number n*(n+1)/2 for n>=0.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -709,7 +709,7 @@
     "family": "sum_squares",
     "id": "vajra/011/sum_squares",
     "prompt": "Return the sum of i*i for i from 1 to n (0 gives 0).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -717,7 +717,7 @@
     "family": "count_bits",
     "id": "vajra/011/count_bits",
     "prompt": "Return the number of 1 bits in n>=0.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -725,7 +725,7 @@
     "family": "reverse_bits",
     "id": "vajra/011/reverse_bits",
     "prompt": "Reverse the bits of n within a fixed width w (zero-padded).",
-    "signature": "a single list [n, w] of an integer and a bit width"
+    "signature": "a list of an integer and a bit width; unpack as n, w = x"
   },
   {
     "anchors": [],
@@ -733,7 +733,7 @@
     "family": "gray_code",
     "id": "vajra/011/gray_code",
     "prompt": "Return the Gray code of n>=0 (n xor n>>1).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -741,7 +741,7 @@
     "family": "hamming",
     "id": "vajra/011/hamming",
     "prompt": "Return the Hamming distance (differing bit count) of two non-negative ints.",
-    "signature": "a single list [a, b] of two non-negative integers"
+    "signature": "a list of two non-negative integers; unpack as a, b = x"
   },
   {
     "anchors": [],
@@ -749,7 +749,7 @@
     "family": "is_leap",
     "id": "vajra/011/is_leap",
     "prompt": "Return True iff the year is a Gregorian leap year.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -757,7 +757,7 @@
     "family": "days_in_month",
     "id": "vajra/011/days_in_month",
     "prompt": "Return the number of days in month m (1-12) of the given year.",
-    "signature": "a single list [m, year] of month number and year"
+    "signature": "a list of month number and year; unpack as m, year = x"
   },
   {
     "anchors": [],
@@ -765,7 +765,7 @@
     "family": "dow_offset",
     "id": "vajra/011/dow_offset",
     "prompt": "Return (day + offset) mod 7 for day 0-6 and offset>=0.",
-    "signature": "a single list [day, offset] of two integers"
+    "signature": "a list of two integers; unpack as day, offset = x"
   },
   {
     "anchors": [],
@@ -773,7 +773,7 @@
     "family": "c_to_f",
     "id": "vajra/011/c_to_f",
     "prompt": "Convert Celsius to Fahrenheit (c*9/5+32).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -781,7 +781,7 @@
     "family": "f_to_c",
     "id": "vajra/011/f_to_c",
     "prompt": "Convert Fahrenheit to Celsius ((f-32)*5/9).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -789,7 +789,7 @@
     "family": "km_to_miles",
     "id": "vajra/011/km_to_miles",
     "prompt": "Convert kilometers to miles rounded to 2 decimals (1 km = 0.621371 mi).",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   },
   {
     "anchors": [],
@@ -797,6 +797,6 @@
     "family": "round_half_up",
     "id": "vajra/011/round_half_up",
     "prompt": "Round to the nearest integer with halves away from zero.",
-    "signature": "a single argument: the input value described in the specification (list, string, integer or dict as stated)"
+    "signature": "the input value described in the specification (a list, string, integer or dict); use x directly"
   }
 ]

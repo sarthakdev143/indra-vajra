@@ -9,7 +9,8 @@ from protocol import need
 
 
 def survives(c):
-    return c["stop"] == "eos" and bool(c["code"].strip()) and c["interface_ok"] and c["public_ok"]
+    return c["stop"] in ("eos", "stop") and bool(c["code"].strip()) \
+        and c["interface_ok"] and c["public_ok"]
 
 
 def select(cands, trace_judge=None):

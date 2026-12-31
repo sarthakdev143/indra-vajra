@@ -5,6 +5,7 @@ batching, native thinking as an arm, equal per-candidate budgets. Calibrates dec
 first and aborts below the configured floor. Writes candidates.jsonl / run.json / complete.json.
 No training, no benchmark data, no teacher calls.
 """
+import ast
 import hashlib
 import json
 import re
@@ -54,6 +55,21 @@ def main():
     warm_tps = warm_tokens / max(1e-6, time.time() - tw)
     print(f"CALIB warm_tokens={warm_tokens} warm_tps={warm_tps:.1f} (informational only)", flush=True)
 
+    sm = llm.chat([[{"role": "user", "content": render(t)}] for t in TASKS[:3]],
+                  SamplingParams(temperature=0.0, max_tokens=512),
+                  chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
+    okc = 0
+    for t, o in zip(TASKS[:3], sm):
+        try:
+            tree = ast.parse(extract(o.outputs[0].text))
+            okc += any(isinstance(n, ast.FunctionDef) and n.name == t["entry"]
+                       for n in ast.walk(tree))
+        except SyntaxError:
+            pass
+    print(f"SMOKE interface_ok={okc}/3", flush=True)
+    if okc < 2:
+        raise SystemExit("FAILED interface smoke; render contract rejected by model")
+
     rows = []
     arm_stats = {}
     skipped = []
@@ -77,7 +93,8 @@ def main():
             for si, cand in enumerate(o.outputs):
                 ntok += len(cand.token_ids)
                 rows.append(dict(task_id=t["id"], arm=arm, sample=si, raw=cand.text,
-                                 code=extract(cand.text), stop=cand.finish_reason,
+                                 code=extract(cand.text),
+                                 stop="eos" if cand.finish_reason == "stop" else cand.finish_reason,
                                  out_tokens=len(cand.token_ids)))
         dt = time.time() - ta
         arm_stats[arm] = dict(seconds=round(dt, 1), tokens=ntok, tps=round(ntok / max(1e-6, dt), 1))

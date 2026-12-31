@@ -50,6 +50,8 @@ def sandbox(code, entry, inputs):
                         "python:3.12-slim", "python", "-c", HARNESS],
                        input=json.dumps({"code": code, "entry": entry, "inputs": inputs}),
                        capture_output=True, text=True, timeout=120)
+    if p.returncode != 0:
+        raise SystemExit(f"FAILED sandbox rc={p.returncode}: {p.stderr[:300]}")
     try:
         return json.loads(p.stdout)["outputs"]
     except Exception:
@@ -76,7 +78,8 @@ def public(candidates_path, out_path):
         t = tasks[r["task_id"]]
         inputs = probes.probe_inputs(t)
         props = probes.properties_for(t)
-        ok = r["stop"] == "eos" and bool(r["code"].strip()) and interface_ok(r["code"], t["entry"])
+        ok = r["stop"] in ("eos", "stop") and bool(r["code"].strip()) \
+            and interface_ok(r["code"], t["entry"])
         outs = sandbox(r["code"], t["entry"], inputs) if ok else [None] * len(inputs)
         vec = outs if ok and all(o is not None for o in outs) else None
         pp = [bool(fn(i, o)) if o is not None else False for (kw, fn), i, o in zip(props, inputs, outs)] \
@@ -100,7 +103,7 @@ def independent(candidates_path, suites_path, selections_path, seal_fp, out_path
     for r in rows:
         t = tasks[r["task_id"]]
         checks = suites[r["task_id"]]["checks"]
-        ok = r["stop"] == "eos" and bool(r["code"].strip())
+        ok = r["stop"] in ("eos", "stop") and bool(r["code"].strip())
         outs = sandbox(r["code"], t["entry"], [c["input"] for c in checks]) if ok else []
         passed = ok and len(outs) == len(checks) and all(o == c["expected"] for o, c in zip(outs, checks))
         grades.setdefault(r["task_id"], []).append(bool(passed))

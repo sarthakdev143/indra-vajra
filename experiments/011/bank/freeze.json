@@ -1,5 +1,5 @@
 {
-  "bank_fingerprint": "4c5755bc1b4fb166ad4babf061d72877f760a698bece107af0eae95705ccb50d",
+  "bank_fingerprint": "d8cabc409e1b925db8e4ac874ccd54163c6829726d56ad7295c189abfc956a44",
   "checks_per_task": {
     "vajra/011/anagram": 36,
     "vajra/011/binary_to_int": 36,
