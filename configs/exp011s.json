@@ -42,11 +42,12 @@
     "precision": "bf16"
   },
   "calibration": {
-    "decode_tokens_per_s_min": 300,
+    "decode_tokens_per_s_min": 150,
     "train_tokens_per_s_abort_below": 500,
     "train_tokens_per_s_viable": 1500,
     "require_chunked_deltanet_kernel": true,
-    "max_generation_minutes": 40
+    "max_generation_minutes": 40,
+    "floor_amendment": "2026-12-31 dev11-s-001: floor 300->150 with lease time-guard skipping unaffordable arms"
   },
   "selection": {
     "selector": "search.select",

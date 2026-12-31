@@ -12,6 +12,7 @@ GPU_ACCESS*
 tools/pod_exec.py
 tools/replay_gpu.py
 tools/run011s.py
+tools/grade011s.py
 **/private/
 .jarvis/
 .opencode/
