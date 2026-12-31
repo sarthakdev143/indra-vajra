@@ -205,3 +205,14 @@ pre-registered decision rule applies — *"If C4 rises but S4 does not, study se
 cached bank instead"* — so the next step is prefix-only selector analysis of those 5 rescuable
 misses, not a weight experiment. A corrected-render full-bank generation still needs one
 authorized lease to validate the 35 invalid families. No training, no promotion.
+
+## Cached-bank selector study (2027-01-01)
+
+That analysis is complete: [selection-study.md](selection-study.md). The headroom is a
+selection-evidence defect, not a weight deficit — zero-property tasks make every cluster score 0
+(so greedy-preference wins all ties), and a prose-keyword property (`preserv`) mis-binds on 6/65
+tasks, rejecting all candidates and forcing the greedy fallback. Post-hoc counterfactuals
+(diagnostic only): a size-aware tie-break rescues 2/5 with zero harm; the strict-majority override
+rescues 0/5. Two hypotheses (H-S1 size tie-break, H-S2 spec-level property binding) are queued for
+pre-registration and first valid testing on the corrected-render lease. No selector change has
+been adopted from the diagnostic set.
