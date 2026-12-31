@@ -1,0 +1,86 @@
+"""In-pod 011-S batched 4-arm generation (runs ONLY on the authorized MI300X pod).
+
+Self-contained: reads tasks.json + exp011s.json next to it in /workspace. Uses vLLM continuous
+batching, native thinking as an arm, equal per-candidate budgets. Calibrates decode throughput
+first and aborts below the configured floor. Writes candidates.jsonl / run.json / complete.json.
+No training, no benchmark data, no teacher calls.
+"""
+import hashlib
+import json
+import re
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CFG = json.loads((HERE / "exp011s.json").read_text(encoding="utf-8"))
+TASKS = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
+
+
+def extract(raw):
+    s = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+    if "<think>" in s:
+        s = s.split("<think>")[0].strip()
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", s, re.I | re.S)
+    return (blocks[-1] if blocks else s).strip()
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def main():
+    import torch
+    import vllm
+    from vllm import LLM, SamplingParams
+    t0 = time.time()
+    llm = LLM(model=CFG["base"], revision=CFG["base_revision"], dtype="bfloat16",
+              max_model_len=8192, gpu_memory_utilization=0.90, trust_remote_code=True)
+    cal = CFG["calibration"]
+    warm = [{"role": "user", "content": t["prompt"]} for t in TASKS[:8]]
+    tw = time.time()
+    wo = llm.chat(warm, SamplingParams(temperature=0.0, max_tokens=256),
+                  chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
+    warm_tokens = sum(len(o.outputs[0].token_ids) for o in wo)
+    warm_tps = warm_tokens / max(1e-6, time.time() - tw)
+    print(f"CALIB warm_tokens={warm_tokens} warm_tps={warm_tps:.1f}", flush=True)
+    if warm_tps < cal["decode_tokens_per_s_min"]:
+        raise SystemExit(f"FAILED decode calibration {warm_tps:.1f} below floor")
+
+    rows = []
+    arm_stats = {}
+    for arm, a in CFG["arms"].items():
+        sp = SamplingParams(temperature=a["temperature"], max_tokens=a["max_tokens"], n=a["samples"],
+                            top_p=a.get("top_p", 1.0), top_k=a.get("top_k", -1))
+        chats = [[{"role": "user", "content": t["prompt"]}] for t in TASKS]
+        ta = time.time()
+        outs = llm.chat(chats, sp, chat_template_kwargs={"enable_thinking": a["thinking"]},
+                        use_tqdm=False)
+        ntok = 0
+        for t, o in zip(TASKS, outs):
+            for si, cand in enumerate(o.outputs):
+                ntok += len(cand.token_ids)
+                rows.append(dict(task_id=t["id"], arm=arm, sample=si, raw=cand.text,
+                                 code=extract(cand.text), stop=cand.finish_reason,
+                                 out_tokens=len(cand.token_ids)))
+        dt = time.time() - ta
+        arm_stats[arm] = dict(seconds=round(dt, 1), tokens=ntok, tps=round(ntok / max(1e-6, dt), 1))
+        print(f"ARM {arm} {arm_stats[arm]}", flush=True)
+
+    with (HERE / "candidates.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, sort_keys=True) + "\n")
+    run = dict(schema="run-011s-v1", base=CFG["base"], revision=CFG["base_revision"],
+               vllm=vllm.__version__, torch=torch.__version__, hip=getattr(torch.version, "hip", None),
+               n_tasks=len(TASKS), n_candidates=len(rows), warm_tps=round(warm_tps, 1),
+               arms=arm_stats, elapsed_s=round(time.time() - t0, 1),
+               candidates_sha256=sha(HERE / "candidates.jsonl"))
+    (HERE / "run.json").write_text(json.dumps(run, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    complete = dict(schema="complete-011s-v1", run_sha256=sha(HERE / "run.json"),
+                    candidates_sha256=run["candidates_sha256"], n_candidates=len(rows))
+    (HERE / "complete.json").write_text(json.dumps(complete, indent=2, sort_keys=True) + "\n",
+                                       encoding="utf-8")
+    print("=== DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,71 @@
+name: Exp11 candidate grading
+
+# Gated two-stage candidate grading on a disposable Linux CPU worker (no GPU).
+# public: probe vectors + property verdicts (selection evidence). independent: acceptance-suite
+# grades, bound to the frozen selections fingerprint. Untrusted candidates run in offline,
+# non-root, read-only, capability-dropped, resource-limited containers. Manual dispatch only.
+on:
+  workflow_dispatch:
+    inputs:
+      gist_id:
+        description: "Secret gist holding candidates.jsonl (+ suites.json/selections.json for independent)"
+        required: true
+      mode:
+        description: "public | independent"
+        required: true
+        default: public
+      seal_fp:
+        description: "Frozen selections fingerprint (independent only)"
+        required: false
+        default: ""
+      run_id:
+        description: "Fresh unique grading run id"
+        required: true
+        default: dev11-grade-001
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    name: Isolated 011 grading (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GIST_ID: ${{ inputs.gist_id }}
+      MODE: ${{ inputs.mode }}
+      SEAL_FP: ${{ inputs.seal_fp }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Pull sandbox image
+        run: docker pull python:3.12-slim
+
+      - name: Fetch grading inputs from secret gist
+        run: |
+          mkdir -p input
+          base="https://gist.githubusercontent.com/sarthakdev143/$GIST_ID/raw"
+          curl -fsSL "$base/candidates.jsonl" -o input/candidates.jsonl
+          if [ "$MODE" = "independent" ]; then
+            curl -fsSL "$base/suites.json" -o input/suites.json
+            curl -fsSL "$base/selections.json" -o input/selections.json
+          fi
+          ls -l input
+
+      - name: Grade in isolated containers
+        run: |
+          mkdir -p "$RUN_ID"
+          if [ "$MODE" = "public" ]; then
+            python3 -B benchmarks/exp11/grade_worker.py public input/candidates.jsonl "$RUN_ID/public_evidence.json"
+          else
+            python3 -B benchmarks/exp11/grade_worker.py independent input/candidates.jsonl input/suites.json input/selections.json "$SEAL_FP" "$RUN_ID/grades.json"
+          fi
+
+      - name: Upload grading bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.run_id }}-${{ inputs.mode }}
+          path: ${{ inputs.run_id }}/
+          if-no-files-found: error
+          retention-days: 30
