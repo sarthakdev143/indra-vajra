@@ -213,6 +213,45 @@ selection-evidence defect, not a weight deficit — zero-property tasks make eve
 (so greedy-preference wins all ties), and a prose-keyword property (`preserv`) mis-binds on 6/65
 tasks, rejecting all candidates and forcing the greedy fallback. Post-hoc counterfactuals
 (diagnostic only): a size-aware tie-break rescues 2/5 with zero harm; the strict-majority override
-rescues 0/5. Two hypotheses (H-S1 size tie-break, H-S2 spec-level property binding) are queued for
-pre-registration and first valid testing on the corrected-render lease. No selector change has
+rescues 0/5. Two hypotheses (H-S1 size tie-break, H-S2 spec-level property binding) are
+pre-registered below for first valid testing on the corrected-render lease. No selector change has
 been adopted from the diagnostic set.
+
+Additional observation (not a hypothesis yet): the worker's `public_ok` is currently identical to
+the interface check — there are **no public input/output examples** in the pipeline, so the
+"public examples" gate is vacuous. This explains why no wrong greedy was ever public-gate-rejected.
+Real public examples are a candidate H-S3 for a later pass; they are out of scope here.
+
+## Pre-registration · H-S1 / H-S2 (2027-01-01, before implementation)
+
+Frozen hypotheses for the next corrected-render full-bank lease. The diagnostic set
+(`dev11-s-001`) motivates them but is **not** validation data; nothing is tuned on it, and the
+implementation is frozen before the lease runs.
+
+- **H-S1 — size-aware tie-break.** Cluster ranking becomes `(size × property-passes, size)`
+  lexicographic: property score stays primary; agreement size breaks score ties (in particular the
+  all-zero ties on zero-property tasks). Greedy-preference among fully-tied clusters, the hard
+  filter, property eligibility, the injected trace-judge tie-break and the seal chain are unchanged.
+  Diagnostic prediction (post-hoc, not evidence): rescues 2 of the 5 clean-subset rescuable misses,
+  0 false vetoes, no other selection changes.
+- **H-S2 — spec-level property binding.** Prose keywords no longer bind properties directly for
+  bank families. Each family carries an author-time declaration: a prose-matched property is
+  declared only if it holds for the trusted reference on **every** boundary and seeded input
+  (validated in trusted author code, exactly like suite validation). The declaration is a frozen
+  per-family keyword list re-derived and checked by a gate test; selection uses only the public
+  declaration, never references or answers. The public task export is unchanged, so the frozen bank
+  fingerprint, freeze record, config and preflight are untouched. Expected effect: `preserv`
+  remains bound for `stable_sort` and is dropped for the 5 families where "preserving …" is
+  incidental (regrouped or transformed outputs).
+- **Validation protocol.** One owner-approved corrected-render full-bank 4-arm lease (smoke-gated
+  render, same frozen bank and suites). Public evidence → freeze → seal → independent grading →
+  G/C/S + false vetoes + overrides, reported for the unambiguous subset and the 35 previously
+  invalid families separately. H-S1/H-S2 are evaluated by comparing the frozen new selector against
+  the frozen old selector on the **same fresh candidates** (both selections computed from public
+  evidence only, sealed before grading).
+- **Adoption / falsification.** Adopt only if, on fresh data: false vetoes do not increase, S ≥ G
+  with delivered gain > 0 on the unambiguous subset, and no protocol-invalid generation remains.
+  Falsified if the size tie-break increases false vetoes (wrong majorities exist — the study found
+  an 8/14 wrong majority) or the declarations drop properties that were semantically valid.
+- **Integrity.** Prefix isolation unchanged; grades never feed selection; no promotion from the
+  diagnostic set; the 011 development bank never enters ingestion.
