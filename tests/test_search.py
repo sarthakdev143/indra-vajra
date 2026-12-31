@@ -33,7 +33,11 @@ class Search(unittest.TestCase):
 
     def test_trace_judge_tie_break(self):
         bank = [cand(["a"]), cand(["b"])]
-        self.assertEqual(search.select(bank, trace_judge=lambda vecs: ("b",)), 1)
+        self.assertEqual(search.select(bank, trace_judge=lambda vecs: ["b"]), 1)
+
+    def test_dict_vectors_cluster(self):
+        bank = [cand([{"k": 1}]), cand([{"k": 2}]), cand([{"k": 2}])]
+        self.assertEqual(search.select(bank), 1)
 
     def test_no_survivors_unsolved(self):
         bank = [cand(["a"], public=False), cand(["b"], interface=False)]

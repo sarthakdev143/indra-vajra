@@ -5,7 +5,7 @@ probes and properties, and execution agreement (CodeT-style dual consensus). Ind
 correctness grades are applied AFTER selections are frozen, solely to measure G/C/S; they never
 feed selection. The optional differential-trace judge is a model call and is injected, not run here.
 """
-from protocol import need
+from protocol import need, fingerprint
 
 
 def survives(c):
@@ -26,24 +26,25 @@ def select(cands, trace_judge=None):
         v = cands[i]["vector"]
         if v is None:
             continue
-        clusters.setdefault(tuple(v), []).append(i)
+        clusters.setdefault(fingerprint(v), []).append(i)
     scored = []
-    for vec, members in clusters.items():
+    for key, members in clusters.items():
         rep = members[0]
         c = cands[rep]
         if c["props_passed"] < c["props_total"]:
             continue
-        scored.append((len(members) * c["unit_passed"], vec, members))
+        scored.append((len(members) * c["unit_passed"], key, members, c["vector"]))
     if not scored:
         return 0 if survives(cands[0]) else None
     best = max(s[0] for s in scored)
     tied = [s for s in scored if s[0] == best]
     if len(tied) > 1 and trace_judge is not None:
-        pick = trace_judge([s[1] for s in tied])
+        pick = trace_judge([s[3] for s in tied])
         if pick is not None:
-            tied = [s for s in tied if s[1] == pick] or tied
+            tied = [s for s in tied if s[1] == fingerprint(pick)] or tied
     greedy_vec = cands[0]["vector"]
-    chosen = next((s for s in tied if greedy_vec is not None and tuple(greedy_vec) == s[1]), tied[0])
+    chosen = next((s for s in tied if greedy_vec is not None
+                   and fingerprint(greedy_vec) == s[1]), tied[0])
     members = chosen[2]
     return 0 if 0 in members else min(members)
 
