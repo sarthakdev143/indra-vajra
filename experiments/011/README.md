@@ -310,9 +310,13 @@ verbatim. Amendments adopted in writing before the lease freeze:
    separately on the same fresh bank (no GPU needed); end-to-end H-S3 needs fresh matched
    generation. The vacuous `public_ok` (= interface check) is reported as such, not as an
    independent verifier.
-5. **Optional replication draw.** A second independently seeded K=14 bank within the same lease is
-   high-value (selector stability, persistence of majority errors, coverage variability) but is an
-   owner decision; the two banks are never pooled into K=28 for the primary result.
+5. **Replication draw — owner-approved 2027-01-01.** A second independently seeded K=14 bank
+   (seed 41091; primary bank A seed 41090) is generated in the same lease with the same loaded
+   model, sequential arms, identical budgets and per-arm deadline guards. Separate files
+   (`candidates_b.jsonl`), separate grading stages (`dev11-grade-pub-007b` / `dev11-grade-ind-007b`)
+   and report (`report_b.json`, role=replication). Bank B measures selector stability across draws,
+   persistence of majority errors and coverage variability; it is secondary and the two banks are
+   **never pooled into K=28** for the primary result.
 6. **Honest framing.** Fresh candidates on the same 100 families are prospective replication on a
    development distribution, not untouched-holdout validation; promotion reserves untouched
    families. If the decomposition persists, generation coverage (5 unrescuable misses) is the

@@ -2,8 +2,11 @@
 
 Self-contained: reads tasks.json + exp011s.json next to it in /workspace. Uses vLLM continuous
 batching, native thinking as an arm, equal per-candidate budgets. Calibrates decode throughput
-first and aborts below the configured floor. Writes candidates.jsonl / run.json / complete.json.
-No training, no benchmark data, no teacher calls.
+first and aborts below the configured floor. Generates the primary bank (primary_seed) and, when
+replication_seed is configured, a second independently seeded bank with the same loaded model;
+banks are written to separate files and never pooled. Writes candidates.jsonl / run.json /
+complete.json (+ candidates_b.jsonl for the replication bank). No training, no benchmark data,
+no teacher calls.
 """
 import ast
 import hashlib
@@ -15,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CFG = json.loads((HERE / "exp011s.json").read_text(encoding="utf-8"))
 TASKS = json.loads((HERE / "tasks.json").read_text(encoding="utf-8"))
+ARMS = ["G-nothink", "K8-nothink", "G-think", "K4-think"]
 
 
 def extract(raw):
@@ -31,6 +35,47 @@ def sha(p):
 
 def render(t):
     return CFG["render"].format(prompt=t["prompt"], entry=t["entry"], signature=t["signature"])
+
+
+def bank_file(tag):
+    return HERE / ("candidates.jsonl" if tag == "a" else f"candidates_{tag}.jsonl")
+
+
+def run_bank(llm, SamplingParams, tag, seed, deadline, tps_est, means):
+    rows, arm_stats, skipped = [], {}, []
+    for arm in ARMS:
+        a = CFG["arms"][arm]
+        est = len(TASKS) * a["samples"] * means[a["thinking"]]
+        if deadline is not None and time.time() + est / tps_est > deadline:
+            skipped.append(arm)
+            print(f"SKIP bank={tag} {arm} est_tokens={est:.0f} tps_est={tps_est:.0f} "
+                  "would exceed lease", flush=True)
+            continue
+        sp = SamplingParams(temperature=a["temperature"], max_tokens=a["max_tokens"], n=a["samples"],
+                            top_p=a.get("top_p", 1.0), top_k=a.get("top_k", -1), seed=seed)
+        chats = [[{"role": "user", "content": render(t)}] for t in TASKS]
+        ta = time.time()
+        outs = llm.chat(chats, sp, chat_template_kwargs={"enable_thinking": a["thinking"]},
+                        use_tqdm=False)
+        ntok = 0
+        for t, o in zip(TASKS, outs):
+            for si, cand in enumerate(o.outputs):
+                ntok += len(cand.token_ids)
+                rows.append(dict(task_id=t["id"], bank=tag, arm=arm, sample=si, raw=cand.text,
+                                 code=extract(cand.text),
+                                 stop="eos" if cand.finish_reason == "stop" else cand.finish_reason,
+                                 out_tokens=len(cand.token_ids)))
+        dt = time.time() - ta
+        arm_stats[arm] = dict(seconds=round(dt, 1), tokens=ntok, tps=round(ntok / max(1e-6, dt), 1))
+        means[a["thinking"]] = ntok / max(1, len(TASKS) * a["samples"])
+        tps_est = arm_stats[arm]["tps"]
+        print(f"ARM bank={tag} {arm} {arm_stats[arm]}", flush=True)
+        if tps_est < CFG["calibration"]["decode_tokens_per_s_min"]:
+            raise SystemExit(f"FAILED bank={tag} arm decode {tps_est:.1f} below floor")
+    with bank_file(tag).open("w", encoding="utf-8", newline="\n") as f:
+        for r in rows:
+            f.write(json.dumps(r, sort_keys=True) + "\n")
+    return rows, arm_stats, skipped, tps_est, means
 
 
 def main():
@@ -70,52 +115,34 @@ def main():
     if okc < 2:
         raise SystemExit("FAILED interface smoke; render contract rejected by model")
 
-    rows = []
-    arm_stats = {}
-    skipped = []
+    banks = [("a", CFG.get("primary_seed", 41090))]
+    if CFG.get("replication_seed") is not None:
+        banks.append(("b", CFG["replication_seed"]))
     means = {False: 250.0, True: 1200.0}
     tps_est = warm_tps
-    for arm in ["G-nothink", "K8-nothink", "G-think", "K4-think"]:
-        a = CFG["arms"][arm]
-        est = len(TASKS) * a["samples"] * means[a["thinking"]]
-        if deadline is not None and time.time() + est / tps_est > deadline:
-            skipped.append(arm)
-            print(f"SKIP {arm} est_tokens={est:.0f} tps_est={tps_est:.0f} would exceed lease", flush=True)
-            continue
-        sp = SamplingParams(temperature=a["temperature"], max_tokens=a["max_tokens"], n=a["samples"],
-                            top_p=a.get("top_p", 1.0), top_k=a.get("top_k", -1))
-        chats = [[{"role": "user", "content": render(t)}] for t in TASKS]
-        ta = time.time()
-        outs = llm.chat(chats, sp, chat_template_kwargs={"enable_thinking": a["thinking"]},
-                        use_tqdm=False)
-        ntok = 0
-        for t, o in zip(TASKS, outs):
-            for si, cand in enumerate(o.outputs):
-                ntok += len(cand.token_ids)
-                rows.append(dict(task_id=t["id"], arm=arm, sample=si, raw=cand.text,
-                                 code=extract(cand.text),
-                                 stop="eos" if cand.finish_reason == "stop" else cand.finish_reason,
-                                 out_tokens=len(cand.token_ids)))
-        dt = time.time() - ta
-        arm_stats[arm] = dict(seconds=round(dt, 1), tokens=ntok, tps=round(ntok / max(1e-6, dt), 1))
-        means[a["thinking"]] = ntok / max(1, len(TASKS) * a["samples"])
-        tps_est = arm_stats[arm]["tps"]
-        print(f"ARM {arm} {arm_stats[arm]}", flush=True)
-        if tps_est < cal["decode_tokens_per_s_min"]:
-            raise SystemExit(f"FAILED arm decode {tps_est:.1f} below floor")
+    bank_rows, bank_stats, bank_skipped, seeds = {}, {}, {}, {}
+    for tag, seed in banks:
+        seeds[tag] = seed
+        rows, stats, skipped, tps_est, means = run_bank(
+            llm, SamplingParams, tag, seed, deadline, tps_est, means)
+        bank_rows[tag], bank_stats[tag], bank_skipped[tag] = rows, stats, skipped
+        print(f"BANK {tag} candidates={len(rows)} skipped={skipped}", flush=True)
 
-    with (HERE / "candidates.jsonl").open("w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps(r, sort_keys=True) + "\n")
-    run = dict(schema="run-011s-v1", base=CFG["base"], revision=CFG["base_revision"],
+    run = dict(schema="run-011s-v2", base=CFG["base"], revision=CFG["base_revision"],
                vllm=vllm.__version__, torch=torch.__version__, hip=getattr(torch.version, "hip", None),
-               n_tasks=len(TASKS), n_candidates=len(rows), warm_tps=round(warm_tps, 1),
-               arms=arm_stats, skipped_arms=skipped, deadline=deadline,
+               n_tasks=len(TASKS), n_candidates=sum(len(r) for r in bank_rows.values()),
+               warm_tps=round(warm_tps, 1), seeds=seeds, banks=bank_stats,
+               skipped_arms=bank_skipped, deadline=deadline,
                elapsed_s=round(time.time() - t0, 1),
-               candidates_sha256=sha(HERE / "candidates.jsonl"))
+               candidates_sha256=sha(bank_file("a")))
+    if "b" in bank_rows:
+        run["candidates_b_sha256"] = sha(bank_file("b"))
     (HERE / "run.json").write_text(json.dumps(run, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    complete = dict(schema="complete-011s-v1", run_sha256=sha(HERE / "run.json"),
-                    candidates_sha256=run["candidates_sha256"], n_candidates=len(rows))
+    complete = dict(schema="complete-011s-v2", run_sha256=sha(HERE / "run.json"),
+                    candidates_sha256=run["candidates_sha256"],
+                    n_candidates=run["n_candidates"])
+    if "candidates_b_sha256" in run:
+        complete["candidates_b_sha256"] = run["candidates_b_sha256"]
     (HERE / "complete.json").write_text(json.dumps(complete, indent=2, sort_keys=True) + "\n",
                                        encoding="utf-8")
     print("=== DONE", flush=True)
