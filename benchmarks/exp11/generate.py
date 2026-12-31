@@ -48,20 +48,19 @@ def main():
                   chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
     warm_tokens = sum(len(o.outputs[0].token_ids) for o in wo)
     warm_tps = warm_tokens / max(1e-6, time.time() - tw)
-    print(f"CALIB warm_tokens={warm_tokens} warm_tps={warm_tps:.1f}", flush=True)
-    if warm_tps < cal["decode_tokens_per_s_min"]:
-        raise SystemExit(f"FAILED decode calibration {warm_tps:.1f} below floor")
+    print(f"CALIB warm_tokens={warm_tokens} warm_tps={warm_tps:.1f} (informational only)", flush=True)
 
     rows = []
     arm_stats = {}
     skipped = []
     means = {False: 250.0, True: 1200.0}
+    tps_est = warm_tps
     for arm in ["G-nothink", "K8-nothink", "G-think", "K4-think"]:
         a = CFG["arms"][arm]
         est = len(TASKS) * a["samples"] * means[a["thinking"]]
-        if deadline is not None and time.time() + est / warm_tps > deadline:
+        if deadline is not None and time.time() + est / tps_est > deadline:
             skipped.append(arm)
-            print(f"SKIP {arm} est_tokens={est:.0f} would exceed lease", flush=True)
+            print(f"SKIP {arm} est_tokens={est:.0f} tps_est={tps_est:.0f} would exceed lease", flush=True)
             continue
         sp = SamplingParams(temperature=a["temperature"], max_tokens=a["max_tokens"], n=a["samples"],
                             top_p=a.get("top_p", 1.0), top_k=a.get("top_k", -1))
@@ -79,7 +78,10 @@ def main():
         dt = time.time() - ta
         arm_stats[arm] = dict(seconds=round(dt, 1), tokens=ntok, tps=round(ntok / max(1e-6, dt), 1))
         means[a["thinking"]] = ntok / max(1, len(TASKS) * a["samples"])
+        tps_est = arm_stats[arm]["tps"]
         print(f"ARM {arm} {arm_stats[arm]}", flush=True)
+        if tps_est < cal["decode_tokens_per_s_min"]:
+            raise SystemExit(f"FAILED arm decode {tps_est:.1f} below floor")
 
     with (HERE / "candidates.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for r in rows:
