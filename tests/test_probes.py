@@ -20,6 +20,12 @@ class Probes(unittest.TestCase):
         self.assertIn("distinct", kws)
         self.assertIn("ascending", kws)
 
+    def test_properties_type_guarded(self):
+        for kw, fn in probes.properties_for(task("sum_squares")):
+            self.assertFalse(fn(5, 14))
+        rev = dict(probes.properties_for(task("reverse")))["reversed"]
+        self.assertTrue(rev([1, 2], [2, 1]))
+
     def test_probe_inputs_distinct_from_suite(self):
         t = task("dedup_order")
         pi = probes.probe_inputs(t)

@@ -37,9 +37,20 @@ def _prod(x):
     return p
 
 
+KINDS = {"distinct": list, "ascending": list, "descending": list, "reversed": (list, str),
+         "first-occurrence": list, "preserv": list, "sum of": list, "product of": list,
+         "maximum": list, "minimum": list, "chunks": list, "palindrome": str}
+
+
 def properties_for(task):
     prompt = task["prompt"].lower()
-    return [(kw, fn) for kw, fn in RULES if kw in prompt]
+    out = []
+    for kw, fn in RULES:
+        if kw not in prompt:
+            continue
+        kind = KINDS[kw]
+        out.append((kw, lambda i, o, fn=fn, kind=kind: isinstance(i, kind) and bool(fn(i, o))))
+    return out
 
 
 def probe_inputs(task, seed=41090, n=12):
