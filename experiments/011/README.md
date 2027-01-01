@@ -366,3 +366,16 @@ candidate in the bank; residual selector headroom is only 2 (A) / 3 (B) tasks. N
 follow-up advice: diversified generation strategies vs homogeneous resampling at matched token
 budget, with oracle coverage C as the primary diagnostic endpoint — a separate pre-registered,
 owner-approved lease.
+
+## H-C1 coverage experiment — pre-registered and staged (2027-01-01)
+
+[coverage-prereg.md](coverage-prereg.md) fixes the hypothesis, conditions, endpoints and adoption
+criteria before any generation: one lease, two banks on the same frozen bank — control (seed
+41092, lease-3 arms) vs diversified (seed 41093, four task-independent strategy prompts splitting
+the K-arms), matched ceiling budget, paired coverage C as the primary endpoint. Implementation
+staged behind the test gate: `configs/exp011c.json`, strategy-aware `generate.py` (backward
+compatible with the exp011s shape), parameterized runner/orchestrator (`dev11-c-001`, stages
+`008/008b`), coverage-comparison endpoint (paired McNemar, gross gains/losses, realized-budget and
+interface-validity checks). Stub rehearsal passed (per-bank arms, 4×2 / 4×1 strategy splits,
+contiguous sample indices). **No generation has run under this protocol; the lease awaits owner
+authorization.**
