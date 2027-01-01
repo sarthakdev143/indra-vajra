@@ -73,3 +73,34 @@ No strategy references any task family, candidate behavior, or acceptance conten
 - Lease ops per standing protocol: smoke-gated render, per-arm deadline guards, hash-verified
   pull into ignored-local `vajra_mi300x_out/<run-id>/`, pod shutdown + token invalidation +
   temporary-gist deletion at lease end. Expected generation ~12–14 min (2 × 1400 candidates).
+
+## Protocol deviation — lease 4, run dev11-c-001 (2027-01-01, recorded before results)
+
+**What happened:** the deadline guard skipped bank B's `D4-think` arm. Bank A (control) completed
+1400 candidates; bank B (diversified) completed **1000** (G-nothink, D8-nothink, G-think only).
+Pull hash-verified; pod shut down; token invalidated; generation elapsed 465.5 s.
+
+**Cause:** the lease clock starts at pod provisioning (11:57:54 UTC), but generation began
+~12:44 UTC — ~46 min elapsed in the provisioning→dispatch handoff gap. The guard correctly
+refused an arm whose estimated finish (~12:55) exceeded the lease deadline (12:53:54). The guard
+worked as designed; the operational lesson is to dispatch immediately after provisioning.
+
+**Consequence for the pre-registered design:** the primary 14-vs-14 paired coverage comparison is
+**not evaluable as pre-registered** — the diversified bank is missing exactly its diversified
+thinking arm, so any full-bank coverage difference is confounded by candidate count and arm
+composition. **No adoption/falsification verdict will be issued from this run.** The pre-registered
+"realized budget ≤10%" criterion is also moot for the full banks (D8-nothink alone realized +78%
+tokens vs K8-nothink: strategy prompts lengthen outputs; ceiling budget was matched).
+
+**What will be reported instead (clearly labeled):**
+1. Descriptive full-bank numbers (control 14 vs diversified 10) with the confound stated — not a
+   hypothesis test.
+2. A **post-hoc balanced diagnostic**: both banks contain the same 10-candidate skeleton
+   (G-nothink + K8/D8-nothink + G-think). The D8-vs-K8 coverage contrast on that skeleton is
+   balanced and isolates nothink diversification; it was not pre-registered and is reported as a
+   diagnostic only.
+3. Selector factorial and interface validity per bank, as usual.
+
+**Recovery (requires new owner authorization):** a fresh lease regenerating both banks with prompt
+dispatch (generation needs ~12 min of the hour), or a redesigned token-capped D4 arm. Nothing from
+this run may be laundered into the pre-registered verdict.

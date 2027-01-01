@@ -379,3 +379,44 @@ compatible with the exp011s shape), parameterized runner/orchestrator (`dev11-c-
 interface-validity checks). Stub rehearsal passed (per-bank arms, 4×2 / 4×1 strategy splits,
 contiguous sample indices). **No generation has run under this protocol; the lease awaits owner
 authorization.**
+
+## Lease 4 results · dev11-c-001 (2027-01-01) — protocol-deviant, no pre-registered verdict
+
+Owner-authorized lease executed; **the deadline guard skipped bank B's D4-think arm** (pod
+provisioned 11:57:54 UTC, generation started ~12:44 — ~46 min handoff gap). Bank A (control)
+1400 candidates; bank B (diversified) 1000. Pull hash-verified, pod shut down, token invalidated,
+gists deleted. Deviation recorded in [coverage-prereg.md](coverage-prereg.md) before results.
+**The pre-registered 14-vs-14 primary is not evaluable; no adoption/falsification verdict is
+issued.** Reports: ignored-local `vajra_mi300x_out/dev11-c-001/` (registered artifacts).
+
+**Selector factorial (clean 65-task subset) — H-S1 replicates on both fresh draws:**
+
+| Bank | G | C | S00 | S11 | S11 vs S00 |
+|---|---|---|---|---|---|
+| A control (41092, 14 cand.) | 56 | 61 | 56 | 57 | +1 rescue / 0 regressions, p=1.0 |
+| B diversified (41093, 10 cand.) | 56 | 61 | 58 | 59 | +1 rescue / 0 regressions, p=1.0 |
+
+Zero false vetoes everywhere; development-screen evidence only.
+
+**Coverage (descriptive, confounded by arm composition):** C 61 (control, 14 cand.) = C 61
+(diversified, 10 cand.); 0 discordant pairs. Realized tokens 1.95M vs 0.51M (−74%, the missing
+think arm dominates); D8-nothink alone realized +78% tokens vs K8-nothink.
+
+**Balanced skeleton diagnostic (post-hoc, NOT pre-registered):** both banks share the identical
+10-candidate skeleton (G-nothink + K8/D8-nothink + G-think). Coverage 61 = 61, **0 gains /
+0 losses** — nothink strategy diversification bought no coverage at matched ceiling budget, and
+cost more realized tokens. Interface validity on the balanced skeleton: control **90.15%** vs
+diversified **87.38%** — the raw full-bank contrast (72.6% vs 90.8%) was an arm-composition
+artifact (control's K4-think arm has low interface validity), not a strategy benefit.
+
+**Stable coverage failures (strongest finding):** `index_of_all`, `remove_value`, `replace_value`,
+`transpose` are uncovered in **all four independent draws** (lease 3 A/B + lease 4 A/B; 56
+candidates per family across draws, never a correct one). These are stable capability gaps of the
+4B base on this bank, not sampling noise — the right target for any future targeted generation
+work, or an accepted boundary. (`gcd` was additionally uncovered in lease-3 bank B only.)
+
+**Implications:** (1) plain prompt-strategy diversification of nothink sampling is a null lever
+for coverage here; (2) the think-K diversification contrast remains untested (the skipped arm);
+(3) the coverage ceiling is concentrated in four stable families. Recovery options require a new
+owner authorization: complete H-C1 as designed with prompt dispatch (~12 min generation), or
+pivot to a pre-registered targeted protocol for the four stable-failure families.
