@@ -78,3 +78,16 @@ cases plus 13 others, including two properties that could never pass their runti
 Post-hoc diagnostic of the implemented selector on this cached subset — **not** validation:
 S 55→58/65, exactly 3 selection changes (all wrong→right), 0 false vetoes, no other changes.
 First valid test awaits the owner-approved corrected-render lease.
+
+## Validation outcome (2027-01-01, lease 3 · dev11-s-002)
+
+The corrected-render lease ran with two independently seeded banks and the pre-registered 2×2
+factorial. On fresh data the size tie-break (H-S1) delivered +3 (bank A) and +1 (bank B) over
+greedy on the clean subset, with **zero false vetoes and zero regressions** in every selector;
+the declaration fix (H-S2) changed no selection (S01≡S00, S11≡S10) — neutral here, kept for the
+defect class it removes. Paired S11-vs-S00: +1 rescue / 0 regressions per bank, McNemar p=1.0
+(underpowered). All adoption criteria passed; adopted as a **development-screen result only**, not
+promotion. The study's core conclusion held — the headroom was a selection-evidence defect — and
+the remaining bottleneck is now generation coverage (4–5 tasks/bank with no correct candidate).
+Full numbers: [follow-up README](README.md) and ignored-local
+`vajra_mi300x_out/dev11-s-002/{report.json,report_b.json}`.

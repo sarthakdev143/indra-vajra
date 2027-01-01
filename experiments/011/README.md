@@ -321,3 +321,48 @@ verbatim. Amendments adopted in writing before the lease freeze:
    development distribution, not untouched-holdout validation; promotion reserves untouched
    families. If the decomposition persists, generation coverage (5 unrescuable misses) is the
    larger remaining bottleneck, not selector sophistication.
+
+## Lease 3 results · dev11-s-002 (2027-01-01)
+
+One authorized MI300X lease, pod `…270101071106`: both banks generated in **605.9 s**, 1400
+candidates each, **zero skipped arms**, interface smoke 3/3; pull SHA-256-verified; pod shut down,
+token invalidated. The corrected render restored protocol validity for the 35 multi-arg families:
+interface-OK 420/490 (bank A) and 421/490 (bank B) versus ~0 under the old render; the remaining
+failures are genuine contract-following failures, not protocol defects. Grading: public stages
+`dev11-grade-pub-007/007b`, all four selectors frozen before the sealed independent stages
+`dev11-grade-ind-007/007b`; temporary gists deleted. Reports: ignored-local
+`vajra_mi300x_out/dev11-s-002/{report.json,report_b.json}` (registered artifacts).
+
+**Unambiguous subset (65 tasks), task counts:**
+
+| Bank | G | C | S00 = S01 | S10 = S11 | S11 overrides (rescue / wrong→wrong / regression) |
+|---|---|---|---|---|---|
+| A (primary, 41090) | 56 | 61 | 58 | **59** | 3 / 0 / 0 |
+| B (replication, 41091) | 56 | 60 | 56 | **57** | 1 / 2 / 0 |
+
+All-task rows (100): A — G 86, C 95, S00 88, S11 91; B — G 86, C 94, S00 86, S11 89.
+**Zero false vetoes and zero regressions for every selector in both banks.**
+
+**Primary endpoint (paired S11 vs S00, clean subset):** +1 discordant rescue, 0 regressions in
+each bank; exact two-sided McNemar p = 1.0 in both (one discordant pair per bank — directionally
+consistent, **not** statistically significant); opportunity capture 0.60 (A) and 0.25 (B).
+S11 beats both S00 and greedy in both banks.
+
+**Attribution:** S01 ≡ S00 and S11 ≡ S10 exactly (identical selection fingerprints in both banks).
+**H-S1 carries the entire delivered effect on fresh data; H-S2 is neutral here** — it removes a
+real mis-binding class (19 declarations) with zero harm, but changed no selection on these draws.
+The cached-bank interaction (+1 needing both fixes) did not reproduce. Agreement behavior varies
+by draw: bank A's old selector already rescued 2; bank B's old selector made 2 wrong→wrong
+overrides — the replication draw was worth its cost.
+
+**Pre-registered adoption criteria — all pass:** false vetoes did not increase (0 everywhere);
+delivered gain > 0 on the unambiguous subset (+3 A, +1 B); S11 beats S00 and greedy; no
+protocol-invalid generation remains. **Adopted as a development-screen result only.** This is
+prospective replication on the development distribution with p = 1.0 — not promotion; the
+roadmap's untouched confirmation sets remain required for any weight or system claim.
+
+**Remaining bottleneck is generation coverage, as predicted:** 4 (A) / 5 (B) tasks have no correct
+candidate in the bank; residual selector headroom is only 2 (A) / 3 (B) tasks. Next lever per the
+follow-up advice: diversified generation strategies vs homogeneous resampling at matched token
+budget, with oracle coverage C as the primary diagnostic endpoint — a separate pre-registered,
+owner-approved lease.

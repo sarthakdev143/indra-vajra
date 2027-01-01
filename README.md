@@ -7,7 +7,7 @@ Research on a single laptop-runnable "cognitive core" that solves unfamiliar pro
 | 009 Stage 1 · Q4 · HumanEval+ 0–139 | Greedy 118 → Verify-K 126 → repair 126 / 140 | +10 rescues, −2 regressions; search with extra compute, not better weights |
 | 009 Stage 2–3 · BF16 · 40 MBPP tasks | Base 32 → LoRA 27 / 40 | −12.5 pp. Custom, example-visible scoring. **Rejected** |
 | 010 · MBPP+ development, both suites | Pinned base 24 → 009 adapter 20 / 40 | 0 rescued, 4 lost; **rejected**. [Isolated score](reports/010/README.md) |
-| 011 · base-only diagnostic | Clean subset: greedy 55/65, selector 55/65, best-of-K 60/65 | [Search-first protocol + results](experiments/011/README.md) · [Trace contract](experiments/011/trace-v2.md). 35 multi-arg families protocol-invalid under old render; not capability evidence. No training |
+| 011 · selector screen adopted (dev only) | Lease 3, two seeded banks, clean subset: A greedy 56 → S11 59/65 (C 61); B greedy 56 → S11 57/65 (C 60) | [Search-first protocol + results](experiments/011/README.md) · [Trace contract](experiments/011/trace-v2.md). 0 false vetoes/regressions; size tie-break carries the gain; McNemar p=1.0 — development-screen adoption, **not promotion**. Bottleneck now generation coverage. No training |
 
 Start at [GOAL.md](GOAL.md). See the [experiment registry](experiments/registry.json), [performance table and rules](docs/indra_vajra_handoff.md), [research audit](reports/009/README.md), [roadmap](docs/roadmap.md) and [010 operating procedure](experiments/010/README.md).
 
